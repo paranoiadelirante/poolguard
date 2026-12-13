@@ -1,0 +1,15 @@
+{
+  "name": "poolguard",
+  "version": "1.0.0",
+  "description": "Autonomous risk-scout agent for Solana long-tail DEX pools, powered by CoinGecko onchain data.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

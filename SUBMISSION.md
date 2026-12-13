@@ -1,0 +1,87 @@
+# Superteam Earn submission — Long Tail Hackathon
+
+**Track:** AI Agents (alternative fit: Analytics, Data & Media)
+**Deadline:** December 15, 2026, 23:59 UTC
+
+## Project name
+
+PoolGuard — Solana Long-Tail Risk Agent
+
+## Short description (one line)
+
+An autonomous agent that scans Solana's trending and newly launched DEX
+pools via the CoinGecko Onchain API, scores each pool's risk from 0–100,
+and explains why in plain English and Portuguese.
+
+## Long description
+
+Every day, thousands of new tokens launch on Solana and most go to zero
+within hours. The onchain data needed to spot the traps — liquidity depth,
+pool age, volume churn, FDV vs real depth, buy/sell flow — exists, but
+almost nobody reads raw pool metrics before aping in.
+
+PoolGuard is an autonomous risk-scout agent built on the CoinGecko
+Onchain API. It continuously pulls Solana's trending pools and newly
+created pools, runs each one through a six-factor scoring engine
+(liquidity, age, volume/liquidity churn, volatility, FDV vs liquidity, and
+buy/sell flow), and produces a 0–100 risk score with a band — Healthier,
+Caution, or High risk — plus a written report explaining every factor in
+plain language, in both English and Portuguese.
+
+The dashboard is bilingual (EN/PT toggle), dark, and mobile-friendly, with
+search, minimum-liquidity and pool-age filters, and sorting by risk,
+volume, liquidity, or age. It is deliberately read-only: no wallet
+connection, no orders, no custody, and a clear "not investment advice"
+disclaimer. The goal is to help people — especially the underserved
+Brazilian trading community — avoid the traps in Solana's long tail, not to
+tell them what to buy.
+
+The scoring engine is deterministic and auditable: every point in the score
+is explained from the pool's own numbers, with unit tests covering extreme,
+mid, and healthy pools. Responses are cached to respect Demo plan rate
+limits, errors (invalid key, rate limit) are surfaced clearly, and a
+clearly labeled demo mode lets anyone explore the agent without an API key.
+
+## How it uses the CoinGecko API
+
+CoinGecko's Onchain API is the core data source, called server-side with a
+Demo key (`x-cg-demo-api-key` header, key from environment variable, never
+hardcoded or exposed to the browser):
+
+- `GET /api/v3/onchain/networks/solana/trending_pools?include=base_token,quote_token,dex`
+- `GET /api/v3/onchain/networks/solana/new_pools?include=base_token,quote_token,dex`
+
+Fields used per pool: `reserve_in_usd`, `volume_usd.h24`,
+`pool_created_at`, `price_change_percentage.h24`, `fdv_usd`,
+`market_cap_usd`, `base_token_price_usd`, and `transactions.h24`
+(buys/sells/unique traders). "Data by CoinGecko" attribution is shown in
+the UI footer.
+
+## How it uses Solana
+
+All data is Solana onchain DEX pool data (Raydium, Orca, Meteora, PumpSwap
+and others) for the `solana` network: pool addresses, base/quote token
+mints, reserves, and transaction flow. Each pool links out to GeckoTerminal
+for onchain verification. The agent is read-only by design — it analyzes
+Solana pools without custody or order execution.
+
+## What was built during the hackathon
+
+Everything: the CoinGecko onchain integration, the six-factor risk agent
+with bilingual report generation, the bilingual dashboard with filters and
+detail view, demo mode, 60-second caching and error handling, and the unit
+test suite. Zero-dependency Node.js (18+) so it runs anywhere with
+`npm start`.
+
+## Links (fill in before submitting)
+
+- Live demo: [PASTE LIVE URL OR "runs locally with npm start — see README"]
+- GitHub repo (public): [PASTE GITHUB URL]
+- Demo video (≤ 3 min): [PASTE YOUTUBE/LOOM URL]
+- X / Twitter: [PASTE HANDLE]
+
+## Team
+
+- Jessey — builder (Brazil)
+- Built with AI coding assistance for development,
+  testing, and documentation.

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PoolGuard — A plain-spoken risk check for Solana long-tail pools</title>
+  <meta name="description" content="An autonomous risk-scout agent for Solana long-tail DEX pools, powered by CoinGecko onchain data." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">◎</div>
+      <div>
+        <h1>PoolGuard</h1>
+        <p class="tagline" data-i18n="tagline">A plain-spoken risk check for Solana long-tail pools</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="mode-badge" class="badge badge-demo">…</span>
+      <button id="lang-toggle" class="btn btn-ghost" type="button">PT</button>
+      <button id="refresh" class="btn" type="button" data-i18n="refresh">Refresh</button>
+    </div>
+  </header>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <section class="summary" id="summary" aria-label="Market summary"></section>
+
+  <section class="controls" aria-label="Filters">
+    <div class="tabs" role="tablist">
+      <button id="tab-trending" class="tab active" type="button" data-i18n="trending">Trending pools</button>
+      <button id="tab-new" class="tab" type="button" data-i18n="newPools">New pools</button>
+    </div>
+    <div class="control-row">
+      <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search token or pool…" />
+      <label>
+        <span data-i18n="minLiquidity">Min. liquidity</span>
+        <select id="min-liquidity">
+          <option value="0">$0</option>
+          <option value="10000">$10k</option>
+          <option value="50000">$50k</option>
+          <option value="250000">$250k</option>
+          <option value="1000000">$1M</option>
+        </select>
+      </label>
+      <label>
+        <span data-i18n="sortBy">Sort by</span>
+        <select id="sort">
+          <option value="score-desc" data-i18n="sortRiskHigh">Risk: high → low</option>
+          <option value="score-asc" data-i18n="sortRiskLow">Risk: low → high</option>
+          <option value="volume" data-i18n="sortVolume">Volume 24h</option>
+          <option value="liquidity" data-i18n="sortLiquidity">Liquidity</option>
+          <option value="age" data-i18n="sortAge">Newest first</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="only-new" type="checkbox" />
+        <span data-i18n="onlyNew">Only &lt; 24h old</span>
+      </label>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="pool-list" id="pool-list" aria-live="polite"></section>
+    <aside class="detail" id="detail"></aside>
+  </main>
+
+  <footer>
+    <p>
+      <strong>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko</a></strong>
+      · <span data-i18n="footerData">Onchain DEX pool data for the Solana network.</span>
+    </p>
+    <p class="disclaimer" data-i18n="disclaimer">
+      Read-only research tool. No wallet, no orders, no custody. Risk scores are
+      heuristic and this is not investment advice. Most long-tail tokens go to zero.
+    </p>
+    <p>Built by Jessey in Brazil. Feedback welcome on GitHub.</p>
+    <p class="updated" id="updated"></p>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
