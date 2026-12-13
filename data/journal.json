@@ -1,8 +1,80 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T15:02:12.395Z",
+  "updatedAt": "2026-12-13T15:08:20.245Z",
   "note": "Public paper-signal journal. Recorded hourly by GitHub Actions (scripts/update-journal.mjs) from the live Daily Brief; checkpoints filled from CoinGecko data. First record stands, disappearing counts. Paper only, not financial advice.",
   "signals": [
+    {
+      "id": "2026-12-13:riskiest:83xvCos7Enzcjp1Ha8KrQDsRKR8EAhZR6poKCGbWw2PL",
+      "kind": "riskiest",
+      "name": "Tcam / SOL",
+      "address": "83xvCos7Enzcjp1Ha8KrQDsRKR8EAhZR6poKCGbWw2PL",
+      "dex": "Pump.fun",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:08:20.732Z",
+      "entryPriceUsd": 7.722320441426534e-8,
+      "entryLiquidityUsd": 79.9406,
+      "entryScore": 71,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:riskiest:FW8Wv2ZgF3kvuy4Xz77RgmiyQj1gzQrjw1ZrVMXb98Av",
+      "kind": "riskiest",
+      "name": "PULSE / SOL",
+      "address": "FW8Wv2ZgF3kvuy4Xz77RgmiyQj1gzQrjw1ZrVMXb98Av",
+      "dex": "PumpSwap",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:08:20.732Z",
+      "entryPriceUsd": 0.000005009427496999033,
+      "entryLiquidityUsd": 3898.9626,
+      "entryScore": 68,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:riskiest:A98T6KbEJwYEdeQu9D5xr8nXraRRhR8PrivxSZiTssFm",
+      "kind": "riskiest",
+      "name": "BRUME / SOL",
+      "address": "A98T6KbEJwYEdeQu9D5xr8nXraRRhR8PrivxSZiTssFm",
+      "dex": "PumpSwap",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:08:20.732Z",
+      "entryPriceUsd": 0.00015012313329137086,
+      "entryLiquidityUsd": 26322.3358,
+      "entryScore": 67,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
     {
       "id": "2026-12-13:healthier:B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
       "kind": "healthier",

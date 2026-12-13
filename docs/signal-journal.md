@@ -29,12 +29,15 @@ The question this journal answers over time: do the pools the agent flags as
 Until there are dozens of measured signals, treat every row as anecdote.
 
 - Healthier picks recorded: 6 (0 measured at +24h, 0 disappeared)
-- Riskiest flags recorded: 6 (0 measured at +24h, 0 disappeared)
+- Riskiest flags recorded: 9 (0 measured at +24h, 0 disappeared)
 
 ## Entries
 
 | Recorded (UTC) | Kind | Pool | Risk at entry | Price at entry | Liquidity at entry | +1h | +6h | +24h |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-13T15:08:20.732Z | riskiest | [Tcam / SOL](https://poolguard-theta.vercel.app/?pool=83xvCos7Enzcjp1Ha8KrQDsRKR8EAhZR6poKCGbWw2PL) | 71/100 (high) | $7.72e-8 | $79.94 | — | — | — |
+| 2026-12-13T15:08:20.732Z | riskiest | [PULSE / SOL](https://poolguard-theta.vercel.app/?pool=FW8Wv2ZgF3kvuy4Xz77RgmiyQj1gzQrjw1ZrVMXb98Av) | 68/100 (high) | $0.00000501 | $3.9k | — | — | — |
+| 2026-12-13T15:08:20.732Z | riskiest | [BRUME / SOL](https://poolguard-theta.vercel.app/?pool=A98T6KbEJwYEdeQu9D5xr8nXraRRhR8PrivxSZiTssFm) | 67/100 (high) | $0.000150 | $26.3k | — | — | — |
 | 2026-12-13T15:02:04.683Z | healthier | [ACT / SOL](https://poolguard-theta.vercel.app/?pool=B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX) | 11/100 (healthier) | $0.00912 | $1.05M | — | — | — |
 | 2026-12-13T15:02:04.683Z | healthier | [TripleT / SOL](https://poolguard-theta.vercel.app/?pool=3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD) | 12/100 (healthier) | $0.00204 | $251.4k | — | — | — |
 | 2026-12-13T15:02:04.683Z | healthier | [CLAUDIA / SOL](https://poolguard-theta.vercel.app/?pool=Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr) | 15/100 (healthier) | $0.01186 | $501.6k | — | — | — |
@@ -52,4 +55,4 @@ Rows without a link were seeded by hand on 2026-12-13, before the hourly
 job existed; they carry no pool address, so their checkpoints stay blank.
 Every row after that is recorded and followed up automatically.
 
-Last updated by the journal job: 2026-12-13T15:02:12.395Z. Data by CoinGecko.
+Last updated by the journal job: 2026-12-13T15:08:20.245Z. Data by CoinGecko.
