@@ -18,6 +18,8 @@ track, December 2026.
 
 **Live demo:** https://poolguard-theta.vercel.app/ (live Solana data)
 
+**Demo video (2:31):** https://youtu.be/UTYa4bsZ9xw
+
 ## Screenshots
 
 The scanner, with live CoinGecko data — trending pools ranked by risk,

@@ -91,7 +91,7 @@ test suite (16 tests). Zero-dependency Node.js (18+) so it runs anywhere with
 
 - Live demo: https://poolguard-theta.vercel.app/
 - GitHub repo (public): https://github.com/paranoiadelirante/poolguard
-- Demo video (≤ 3 min): [PASTE YOUTUBE/LOOM URL]
+- Demo video (2:31, public): https://youtu.be/UTYa4bsZ9xw
 - X / Twitter: @AugustoJessey
 
 ## Team
@@ -99,3 +99,35 @@ test suite (16 tests). Zero-dependency Node.js (18+) so it runs anywhere with
 - Jessey — builder (Brazil)
 - Built with AI coding assistance for development,
   testing, and documentation.
+
+---
+
+## Final form fields (copy-paste for Superteam Earn)
+
+**Title / project name:**
+PoolGuard — Solana Long-Tail Risk Agent
+
+**Track:** AI Agents
+
+**Short description:**
+An autonomous agent that scans Solana's trending and newly launched DEX pools via the CoinGecko Onchain API, scores each pool's risk from 0–100, and explains why in plain English and Portuguese.
+
+**Long description:** use the "Long description" section above, verbatim.
+
+**Live demo URL:**
+https://poolguard-theta.vercel.app/
+
+**GitHub repo URL:**
+https://github.com/paranoiadelirante/poolguard
+
+**Demo video URL (2:31, public):**
+https://youtu.be/UTYa4bsZ9xw
+
+**X / Twitter handle:**
+@AugustoJessey
+
+**How CoinGecko API is used:**
+CoinGecko's Onchain API is the core data source, called server-side with a Demo key (`x-cg-demo-api-key` header, key from environment variable, never hardcoded or exposed to the browser): `GET /api/v3/onchain/networks/solana/trending_pools?include=base_token,quote_token,dex` and `GET /api/v3/onchain/networks/solana/new_pools?include=base_token,quote_token,dex`. Fields used per pool: `reserve_in_usd`, `volume_usd.h24`, `pool_created_at`, `price_change_percentage.h24`, `fdv_usd`, `market_cap_usd`, `base_token_price_usd`, and `transactions.h24` (buys/sells/unique traders). Every risk factor, the Daily Brief, and the signal journal are computed from these fields. "Data by CoinGecko" attribution is shown in the UI footer and README.
+
+**How Solana is used:**
+All data is Solana onchain DEX pool data (Raydium, Orca, Meteora, PumpSwap and others) for the `solana` network: pool addresses, base/quote token mints, reserves, and transaction flow. The agent is tuned for Solana's long tail — tokens launching every minute, thin liquidity, bot churn — and each pool links out to GeckoTerminal for onchain verification. Read-only by design: no wallet, no custody, no order execution.
