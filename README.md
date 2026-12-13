@@ -20,6 +20,36 @@ track, December 2026.
 
 **Demo video (2:31):** https://youtu.be/UTYa4bsZ9xw
 
+## For judges: the 30-second version
+
+- **Problem:** Solana launches thousands of long-tail tokens a day; most
+  pools are traps (thin liquidity, wash volume, minutes old) and retail
+  users have no plain-language way to tell.
+- **Agent:** PoolGuard works autonomously — it scans trending + new pools
+  from CoinGecko Onchain data, scores risk 0–100 with six explained
+  factors, writes a dated Daily Brief, and records its highlights in a
+  public paper-signal journal that an hourly job follows up at 1h/6h/24h.
+  Nobody has to poke it; the git history is the audit trail.
+- **Verifiable:** every sentence is computed from CoinGecko fields shown
+  next to it (no external LLM, nothing invented), reports have shareable
+  links, and the track record includes pools that disappeared.
+- **Safe by design:** read-only. No wallet, no orders, no custody, no
+  return promises. It helps people avoid traps; it does not pick winners.
+- **For other agents:** a machine-readable agent card at
+  [`/api/agent`](https://poolguard-theta.vercel.app/api/agent) lists every
+  endpoint, so tools and agents can call PoolGuard without scraping the UI.
+
+```mermaid
+flowchart LR
+  CG[CoinGecko Onchain API<br/>Solana trending + new pools] --> S[Scanner<br/>60s cache, server-side key]
+  S --> R[Risk engine<br/>6 explained factors + watch flags]
+  R --> UI[Dashboard EN/PT<br/>shareable pool reports]
+  R --> B[Daily Brief<br/>autonomous daily report]
+  B --> J[Public journal<br/>hourly job, 1h/6h/24h checks]
+  J --> GIT[(Git history<br/>audit trail)]
+  R --> API[Public API + agent card<br/>for other agents]
+```
+
 ## Screenshots
 
 The scanner, with live CoinGecko data — trending pools ranked by risk,
@@ -193,7 +223,7 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests (23) cover the scoring engine (extreme pool → high risk, deep
+Unit tests (25) cover the scoring engine (extreme pool → high risk, deep
 calm pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), watch flags, normalization of a real-shaped
 CoinGecko onchain payload, pool-by-address lookup, the demo dataset,
@@ -221,8 +251,16 @@ docs/signal-journal.md  Public paper-trading journal (generated)
 test/              Unit tests (node:test)
 ```
 
-API exposed by the server:
+API exposed by the server (also discoverable via the agent card):
 
+```bash
+curl https://poolguard-theta.vercel.app/api/agent    # agent card: capabilities + endpoints
+curl https://poolguard-theta.vercel.app/api/brief    # today's brief as JSON
+curl "https://poolguard-theta.vercel.app/api/pool?address=<pool address>"
+```
+
+- `GET /api/agent` → machine-readable agent card (capabilities, endpoints,
+  safety properties) for other agents and tools
 - `GET /api/health` → `{ ok, mode: "live" | "demo" }`
 - `GET /api/pools?source=trending|new` → pools with agent analysis
   (`&force=1` bypasses the 60s cache)

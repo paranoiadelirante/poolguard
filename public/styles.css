@@ -271,3 +271,7 @@ footer {
   margin-top: 18px;
 }
 .brief-entry .pool-name a { color: inherit; text-decoration: underline; }
+
+/* How the agent works strip */
+.how { max-width: 1100px; margin: 0 auto; padding: 4px 20px 0; }
+.how p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; border-left: 3px solid var(--ink, #1d1a14); padding-left: 12px; }

@@ -239,6 +239,10 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/api/brief") return handleBrief(url, req, res);
   if (url.pathname === "/api/pool") return handlePool(url, res);
   if (url.pathname === "/api/journal") return handleJournal(res);
+  if (url.pathname === "/api/agent") {
+    const { agentCard } = await import("./lib/agent-card.js");
+    return sendJson(res, 200, agentCard(`http://${req.headers.host}`));
+  }
   return serveStatic(url.pathname, res);
 });
 

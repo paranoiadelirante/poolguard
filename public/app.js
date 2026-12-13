@@ -1,6 +1,7 @@
 const I18N = {
   en: {
     tagline: "A plain-spoken risk check for Solana long-tail pools",
+    howItWorks: "How the agent works: it scans Solana's trending and newly launched pools on its own, scores each one's risk 0–100 from live CoinGecko data, explains why in plain language, writes a daily brief, and records its highlights in a public track record checked at 1h / 6h / 24h. Read-only — no wallet, no orders.",
     refresh: "Refresh",
     trending: "Trending pools",
     newPools: "New pools",
@@ -91,6 +92,7 @@ const I18N = {
   },
   pt: {
     tagline: "Uma checagem de risco direta, sem enrolação, pras pools long-tail da Solana",
+    howItWorks: "Como o agente funciona: ele varre sozinho as pools em alta e recém-lançadas da Solana, dá nota de risco 0–100 com dados ao vivo da CoinGecko, explica o porquê em linguagem simples, escreve um resumo diário e registra os destaques num histórico público conferido em 1h / 6h / 24h. Só leitura — sem carteira, sem ordens.",
     refresh: "Atualizar",
     trending: "Pools em tendência",
     newPools: "Pools novos",
