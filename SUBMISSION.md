@@ -78,7 +78,7 @@ test suite. Zero-dependency Node.js (18+) so it runs anywhere with
 - Live demo: https://poolguard-theta.vercel.app/
 - GitHub repo (public): https://github.com/paranoiadelirante/poolguard
 - Demo video (≤ 3 min): [PASTE YOUTUBE/LOOM URL]
-- X / Twitter: [PASTE HANDLE]
+- X / Twitter: @AugustoJessey
 
 ## Team
 
