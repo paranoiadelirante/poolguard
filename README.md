@@ -83,9 +83,9 @@ PoolGuard is not just a dashboard you poke — the agent works a daily shift:
 - **Track record** (signal journal): every day's highlighted pools
   (healthier + riskiest) are recorded as paper signals — timestamp, price,
   liquidity, risk score — and followed up at 1h / 6h / 24h. The record is
-  automatic and public: a scheduled GitHub Actions job
-  ([`.github/workflows/journal.yml`](.github/workflows/journal.yml), hourly,
-  free) runs [`scripts/update-journal.mjs`](scripts/update-journal.mjs),
+  automatic and public: an hourly GitHub Actions job (free; setup in
+  [`docs/journal-automation.md`](docs/journal-automation.md)) runs
+  [`scripts/update-journal.mjs`](scripts/update-journal.mjs),
   which records the day's highlights from the live brief, fills due
   checkpoints from CoinGecko data (looking pools up by address, so a pool
   that disappears is recorded as gone), and commits
@@ -214,7 +214,7 @@ lib/journal.js     Paper signal journal: recording, follow-up, summary
 lib/journal-server.js  Public journal: checkpoints, summary, markdown
 data/journal.json  The public paper-signal record (committed by the job)
 scripts/update-journal.mjs  Hourly journal job (record + fill checkpoints)
-.github/workflows/journal.yml  GitHub Actions schedule for the journal
+docs/journal-automation.md  How the hourly journal job is scheduled
 public/            Vanilla JS/CSS frontend (EN/PT, mobile-friendly)
 docs/screenshots/  README screenshots of the live app
 docs/signal-journal.md  Public paper-trading journal (generated)
@@ -241,8 +241,7 @@ Everything in this repository was built during the hackathon window
 pools and pool-by-address lookup, the six-factor risk agent with bilingual
 explanations and watch flags, the bilingual dashboard with filters and
 detail reports, shareable pool report links, the autonomous Daily Brief,
-the paper signal journal / Track record with its hourly GitHub Actions
-recording job, demo mode, caching and error handling, and the test suite.
+the paper signal journal / Track record with its hourly recording job, demo mode, caching and error handling, and the test suite.
 
 ## Limitations
 
