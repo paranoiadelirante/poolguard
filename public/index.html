@@ -31,8 +31,10 @@
     <div class="tabs" role="tablist">
       <button id="tab-trending" class="tab active" type="button" data-i18n="trending">Trending pools</button>
       <button id="tab-new" class="tab" type="button" data-i18n="newPools">New pools</button>
+      <button id="tab-brief" class="tab" type="button" data-i18n="dailyBrief">Daily brief</button>
+      <button id="tab-journal" class="tab" type="button" data-i18n="trackRecord">Track record</button>
     </div>
-    <div class="control-row">
+    <div class="control-row" id="control-row">
       <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search token or pool…" />
       <label>
         <span data-i18n="minLiquidity">Min. liquidity</span>
@@ -61,7 +63,11 @@
     </div>
   </section>
 
-  <main class="layout">
+  <section class="brief-view" id="brief-view" hidden></section>
+
+  <section class="journal-view" id="journal-view" hidden></section>
+
+  <main class="layout" id="scanner-layout">
     <section class="pool-list" id="pool-list" aria-live="polite"></section>
     <aside class="detail" id="detail"></aside>
   </main>

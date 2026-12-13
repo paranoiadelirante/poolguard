@@ -15,6 +15,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPools, demoPools, withAnalysis } from "./lib/pools.js";
+import { buildBrief } from "./lib/brief.js";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
 const PUBLIC_DIR = join(ROOT, "public");
@@ -94,6 +95,54 @@ async function handlePools(url, res) {
   }
 }
 
+let briefCache = null;
+async function handleBrief(url, req, res) {
+  const force = url.searchParams.get("force") === "1";
+  const siteUrl = `http://${req.headers.host}/`;
+  if (!API_KEY) {
+    return sendJson(res, 200, {
+      mode: "demo",
+      fetchedAt: new Date().toISOString(),
+      notice:
+        "DEMO MODE: sample data, not real pools. Add COINGECKO_API_KEY to .env for live Solana data from CoinGecko.",
+      brief: buildBrief({
+        trending: withAnalysis(demoPools("trending")),
+        newPools: withAnalysis(demoPools("new")),
+        siteUrl,
+      }),
+    });
+  }
+  if (!force && briefCache && Date.now() - briefCache.at < CACHE_MS) {
+    return sendJson(res, 200, { ...briefCache.body, cached: true });
+  }
+  try {
+    const [trendingRaw, newRaw] = await Promise.all([
+      fetchPools("trending", API_KEY),
+      fetchPools("new", API_KEY),
+    ]);
+    const body = {
+      mode: "live",
+      fetchedAt: new Date().toISOString(),
+      brief: buildBrief({
+        trending: withAnalysis(trendingRaw),
+        newPools: withAnalysis(newRaw),
+        siteUrl,
+      }),
+    };
+    briefCache = { at: Date.now(), body };
+    return sendJson(res, 200, body);
+  } catch (error) {
+    if (briefCache) {
+      return sendJson(res, 200, {
+        ...briefCache.body,
+        cached: true,
+        warning: `Live refresh failed (${error.message}). Showing last good brief.`,
+      });
+    }
+    return sendJson(res, 502, { error: error.message });
+  }
+}
+
 async function serveStatic(pathname, res) {
   const relative = pathname === "/" ? "index.html" : pathname.slice(1);
   const filePath = normalize(join(PUBLIC_DIR, relative));
@@ -122,6 +171,7 @@ const server = createServer(async (req, res) => {
     });
   }
   if (url.pathname === "/api/pools") return handlePools(url, res);
+  if (url.pathname === "/api/brief") return handleBrief(url, req, res);
   return serveStatic(url.pathname, res);
 });
 

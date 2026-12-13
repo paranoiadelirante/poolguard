@@ -28,6 +28,19 @@ buy/sell flow), and produces a 0–100 risk score with a band — Healthier,
 Caution, or High risk — plus a written report explaining every factor in
 plain language, in both English and Portuguese.
 
+The agent also acts on its own, daily. The **Daily Brief** scans
+trending + new pools without being asked and writes a dated,
+plain-language report: scan summary, the 3 riskiest pools with reasons,
+the 3 healthier pools with reasons, fresh launches under 1 hour old
+flagged, and a one-line market takeaway — every claim computed from the
+CoinGecko numbers shown beside it, in EN and PT, with a shareable text
+version. And it keeps itself honest: a **Track record** signal journal
+records each day's highlighted pools as paper signals (timestamp, price,
+liquidity, risk score) and follows them up at 1h / 6h / 24h, in the app
+and in a public journal file seeded from the live scan. Paper only — the
+point is to prove or disprove, in public, whether the risk filter has
+value before anyone risks money on it.
+
 The dashboard is bilingual (EN/PT toggle) and mobile-friendly, with
 search, minimum-liquidity and pool-age filters, and sorting by risk,
 volume, liquidity, or age. It is deliberately read-only: no wallet
@@ -68,9 +81,10 @@ Solana pools without custody or order execution.
 ## What was built during the hackathon
 
 Everything: the CoinGecko onchain integration, the six-factor risk agent
-with bilingual report generation, the bilingual dashboard with filters and
+with bilingual report generation, the autonomous Daily Brief, the paper
+signal journal / Track record, the bilingual dashboard with filters and
 detail view, demo mode, 60-second caching and error handling, and the unit
-test suite. Zero-dependency Node.js (18+) so it runs anywhere with
+test suite (16 tests). Zero-dependency Node.js (18+) so it runs anywhere with
 `npm start`.
 
 ## Links

@@ -60,6 +60,24 @@ bilingual (EN/PT toggle) and mobile-friendly, with search, minimum
 liquidity filter, "only < 24h old" filter, and sorting by risk, volume,
 liquidity, or age.
 
+### The agent acts on its own: Daily Brief + Track record
+
+PoolGuard is not just a dashboard you poke — the agent works a daily shift:
+
+- **Daily Brief** (`/api/brief`, "Daily brief" tab): the agent scans
+  trending + new Solana pools by itself and writes a dated, plain-language
+  report — scan summary, the 3 riskiest pools with reasons, the 3 healthier
+  pools with reasons, fresh launches under 1 hour old flagged, and a
+  one-line market takeaway. Every claim is computed from the CoinGecko
+  numbers shown next to it. EN/PT, with a copy-to-clipboard share text
+  (no auto-posting, no auto-tags — a human decides what gets posted).
+- **Track record** (signal journal): every day's highlighted pools
+  (healthier + riskiest) are recorded as paper signals — timestamp, price,
+  liquidity, risk score — and followed up at 1h / 6h / 24h in the app and
+  in [`docs/signal-journal.md`](docs/signal-journal.md). Paper only: no
+  real trades, no wallet. The journal exists to prove or disprove, in
+  public, whether the risk filter has value before anyone risks money.
+
 ## How CoinGecko API is used
 
 CoinGecko's **Onchain API** is the core data source — without it there is
@@ -149,17 +167,24 @@ npm test
 Unit tests cover the scoring engine (extreme pool → high risk, deep calm
 pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), normalization of a real-shaped CoinGecko
-onchain payload, and the demo dataset.
+onchain payload, the demo dataset, Daily Brief generation (dedupe, band
+counts, ordered/disjoint riskiest vs healthier, fresh-launch flags, share
+text), and the signal journal (once-per-day recording, follow-up math,
+disappeared pools).
 
 ## Architecture
 
 ```
-server.js          Zero-dependency Node HTTP server: static UI + /api/pools
+server.js          Zero-dependency Node HTTP server: static UI + API
+api/               Vercel serverless versions of the API endpoints
 lib/pools.js       CoinGecko Onchain client, response normalization, demo data
 lib/agent.js       Risk-scoring engine + bilingual report generation
+lib/brief.js       Daily Brief generation (deterministic, grounded in data)
+lib/journal.js     Paper signal journal: recording, follow-up, summary
 public/            Vanilla JS/CSS frontend (EN/PT, mobile-friendly)
 docs/screenshots/  README screenshots of the live app
-test/agent.test.js Unit tests (node:test)
+docs/signal-journal.md  Public paper-trading journal (seeded from live scan)
+test/              Unit tests (node:test)
 ```
 
 API exposed by the server:
@@ -167,13 +192,17 @@ API exposed by the server:
 - `GET /api/health` → `{ ok, mode: "live" | "demo" }`
 - `GET /api/pools?source=trending|new` → pools with agent analysis
   (`&force=1` bypasses the 60s cache)
+- `GET /api/brief` → the agent's Daily Brief: summary counts, riskiest /
+  healthier highlights with reasons, fresh launches, takeaway, and EN/PT
+  share text (`&force=1` bypasses the 60s cache)
 
 ## What was built for the hackathon
 
 Everything in this repository was built during the hackathon window
 (December 2026): the CoinGecko onchain integration for Solana trending/new
 pools, the six-factor risk agent with bilingual explanations, the bilingual
-dashboard with filters and detail reports, demo mode, caching and error
+dashboard with filters and detail reports, the autonomous Daily Brief,
+the paper signal journal / Track record, demo mode, caching and error
 handling, and the test suite.
 
 ## Limitations

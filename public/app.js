@@ -51,6 +51,34 @@ const I18N = {
       valuation: "FDV vs liquidity",
       flow: "Buy / sell flow",
     },
+    dailyBrief: "Daily brief",
+    trackRecord: "Track record",
+    briefTitle: "Daily brief",
+    briefIntro: "Every day the agent scans trending + new Solana pools on its own and writes this report. Every number below comes straight from CoinGecko data — no invented claims.",
+    briefTakeaway: "Agent's takeaway",
+    briefRiskiest: "Riskiest right now — watch, don't touch",
+    briefHealthier: "Healthier right now — still speculative",
+    briefFresh: "Fresh launches (< 1h old)",
+    briefFreshNone: "No launches under 1 hour old in this scan.",
+    briefCopy: "Copy share text",
+    briefCopied: "Copied ✓",
+    briefLoading: "Agent is writing today's brief…",
+    briefError: "Could not load the brief",
+    journalTitle: "Track record — paper signals",
+    journalIntro: "Dogfooding, on the record: every day the agent's highlighted pools (healthier + riskiest) are recorded here with price, liquidity and risk score, then followed up at 1h / 6h / 24h. Paper tracking only — no real trades, no wallet, not financial advice. If the filter has no value, this page will show it.",
+    journalEmpty: "No signals recorded yet. Open the Daily brief and today's highlights will be recorded automatically.",
+    journalRecorded: "recorded",
+    journalMeasured: "still in scan",
+    journalGone: "left the scan",
+    journalMedianChange: "median change since recorded",
+    journalSince: "since recorded",
+    journalNotInScan: "not in current scan",
+    journalEntry: "entry",
+    journalNow: "now",
+    journalClear: "Clear journal",
+    journalSmallSample: "Small sample — treat as anecdote, not proof.",
+    kindHealthier: "healthier pick",
+    kindRiskiest: "riskiest flag",
     selectPool: "Select a pool to read the agent's full report.",
     errorPrefix: "Could not load pools",
   },
@@ -106,6 +134,34 @@ const I18N = {
       valuation: "FDV vs liquidez",
       flow: "Fluxo de compras / vendas",
     },
+    dailyBrief: "Resumo do dia",
+    trackRecord: "Histórico",
+    briefTitle: "Resumo do dia",
+    briefIntro: "Todo dia o agente escaneia sozinho as pools em tendência + novas da Solana e escreve este relatório. Cada número abaixo vem direto dos dados da CoinGecko — nada inventado.",
+    briefTakeaway: "Leitura do agente",
+    briefRiskiest: "Mais arriscados agora — observar, não tocar",
+    briefHealthier: "Mais saudáveis agora — ainda especulativos",
+    briefFresh: "Lançamentos frescos (< 1h)",
+    briefFreshNone: "Nenhum lançamento com menos de 1 hora neste scan.",
+    briefCopy: "Copiar texto pra compartilhar",
+    briefCopied: "Copiado ✓",
+    briefLoading: "O agente está escrevendo o resumo de hoje…",
+    briefError: "Não foi possível carregar o resumo",
+    journalTitle: "Histórico — sinais em papel",
+    journalIntro: "Dogfooding registrado: todo dia as pools destacadas pelo agente (mais saudáveis + mais arriscadas) são gravadas aqui com preço, liquidez e score de risco, e acompanhadas em 1h / 6h / 24h. Só acompanhamento em papel — sem trades reais, sem carteira, não é recomendação financeira. Se o filtro não tiver valor, esta página vai mostrar.",
+    journalEmpty: "Nenhum sinal registrado ainda. Abra o Resumo do dia e os destaques de hoje serão registrados automaticamente.",
+    journalRecorded: "registrados",
+    journalMeasured: "ainda no scan",
+    journalGone: "saíram do scan",
+    journalMedianChange: "variação mediana desde o registro",
+    journalSince: "desde o registro",
+    journalNotInScan: "fora do scan atual",
+    journalEntry: "entrada",
+    journalNow: "agora",
+    journalClear: "Limpar histórico",
+    journalSmallSample: "Amostra pequena — trate como anedota, não prova.",
+    kindHealthier: "destaque saudável",
+    kindRiskiest: "alerta de risco",
     selectPool: "Selecione um pool para ler o relatório completo do agente.",
     errorPrefix: "Não foi possível carregar os pools",
   },
@@ -119,6 +175,9 @@ const state = {
   mode: null,
   fetchedAt: null,
   cached: false,
+  view: "scanner",
+  brief: null,
+  briefMode: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -351,23 +410,269 @@ async function load(force = false) {
 
 function setSource(source) {
   state.source = source;
-  $("tab-trending").classList.toggle("active", source === "trending");
-  $("tab-new").classList.toggle("active", source === "new");
+  setView("scanner");
   load();
 }
 
 $("tab-trending").addEventListener("click", () => setSource("trending"));
 $("tab-new").addEventListener("click", () => setSource("new"));
-$("refresh").addEventListener("click", () => load(true));
+$("tab-brief").addEventListener("click", () => setView("brief"));
+$("tab-journal").addEventListener("click", () => setView("journal"));
+$("refresh").addEventListener("click", () => {
+  if (state.view === "brief" || state.view === "journal") loadBrief(true);
+  else load(true);
+});
 $("lang-toggle").addEventListener("click", () => {
   state.lang = state.lang === "en" ? "pt" : "en";
   localStorage.setItem("poolguard-lang", state.lang);
   applyI18n();
   renderAll();
+  if (state.view === "brief") renderBrief();
+  if (state.view === "journal") renderJournal();
 });
 for (const id of ["search", "min-liquidity", "sort", "only-new"]) {
   $(id).addEventListener("input", () => { renderList(); renderDetail(); });
 }
+
+
+// ---------------------------------------------------------------------------
+// Daily Brief + signal journal (paper-trading dogfooding).
+// Journal logic mirrors lib/journal.js (tested there); storage is
+// localStorage for the MVP, one signal per pool/kind/day, first record
+// stands. No real trades, no wallet — measurement only.
+// ---------------------------------------------------------------------------
+const JOURNAL_KEY = "poolguard-journal-v1";
+
+function loadJournal() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(JOURNAL_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function recordBriefSignals(brief) {
+  const recordedAt = brief.generatedAt;
+  const incoming = [
+    ...brief.healthier.map((e) => ({ ...e, kind: "healthier" })),
+    ...brief.riskiest.map((e) => ({ ...e, kind: "riskiest" })),
+  ].map((e) => ({
+    id: `${recordedAt.slice(0, 10)}:${e.kind}:${e.address || e.id}`,
+    kind: e.kind,
+    name: e.name,
+    address: e.address ?? null,
+    dex: e.dex ?? null,
+    demo: Boolean(e.demo),
+    recordedAt,
+    entryPriceUsd: Number(e.priceUsd) || null,
+    entryLiquidityUsd: Number(e.reserveInUsd) || null,
+    entryScore: e.score ?? null,
+    entryBand: e.band ?? null,
+  }));
+  const existing = loadJournal();
+  const seen = new Set(existing.map((s) => s.id));
+  const merged = [...existing, ...incoming.filter((s) => !seen.has(s.id))];
+  merged.sort((a, b) => Date.parse(b.recordedAt) - Date.parse(a.recordedAt));
+  localStorage.setItem(JOURNAL_KEY, JSON.stringify(merged.slice(0, 500)));
+  return merged;
+}
+
+function briefEntryHtml(entry) {
+  const lang = state.lang;
+  return `
+  <article class="brief-entry">
+    <div class="score-ring band-${entry.band}"><div>${entry.score}<small>${t().riskScore}</small></div></div>
+    <div class="brief-entry-main">
+      <div class="pool-name">${escapeHtml(entry.name)}${entry.demo ? " · DEMO" : ""}</div>
+      <div class="pool-meta">${escapeHtml(entry.dex)} · ${t().age}: ${fmtAge(entry.ageHours)} · ${t().liquidity} ${fmtUsd(entry.reserveInUsd)} · ${t().volume24h} ${fmtUsd(entry.volume24hUsd)} · ${fmtChange(entry.priceChange24hPct)} 24h</div>
+      ${entry.reasons.map((r) => `<p class="brief-reason">${escapeHtml(r[lang])}</p>`).join("")}
+    </div>
+    <span class="band-chip chip-${entry.band}">${t().bands[entry.band]}</span>
+  </article>`;
+}
+
+function renderBrief() {
+  const view = $("brief-view");
+  const brief = state.brief;
+  if (!brief) {
+    view.innerHTML = `<div class="loading">${t().briefLoading}</div>`;
+    return;
+  }
+  const s = brief.summary;
+  const lang = state.lang;
+  view.innerHTML = `
+    <div class="brief-head">
+      <div>
+        <h2>${t().briefTitle} — ${escapeHtml(brief.date)}</h2>
+        <p class="brief-intro">${t().briefIntro}</p>
+      </div>
+      <button id="brief-copy" class="btn" type="button">${t().briefCopy}</button>
+    </div>
+    <div class="summary brief-summary">
+      <div class="stat"><div class="value">${s.scanned}</div><div class="label">${t().poolsScanned}</div></div>
+      <div class="stat"><div class="value danger">${s.counts.high}</div><div class="label">${t().highRisk}</div></div>
+      <div class="stat"><div class="value warn">${s.counts.caution}</div><div class="label">${t().caution}</div></div>
+      <div class="stat"><div class="value ok">${s.counts.healthier}</div><div class="label">${t().healthier}</div></div>
+      <div class="stat"><div class="value">${s.medianScore ?? "—"}</div><div class="label">${t().medianScore} (0–100)</div></div>
+    </div>
+    <div class="verdict brief-takeaway"><strong>${t().briefTakeaway}:</strong> ${escapeHtml(brief.takeaway[lang])}</div>
+    <h3 class="brief-h3">${t().briefRiskiest}</h3>
+    ${brief.riskiest.map(briefEntryHtml).join("")}
+    <h3 class="brief-h3">${t().briefHealthier}</h3>
+    ${brief.healthier.map(briefEntryHtml).join("")}
+    <h3 class="brief-h3">${t().briefFresh}</h3>
+    ${brief.freshLaunches.length ? brief.freshLaunches.map(briefEntryHtml).join("") : `<p class="brief-none">${t().briefFreshNone}</p>`}
+  `;
+  $("brief-copy").addEventListener("click", async (event) => {
+    try {
+      await navigator.clipboard.writeText(brief.shareText[lang]);
+      event.target.textContent = t().briefCopied;
+      setTimeout(() => { event.target.textContent = t().briefCopy; }, 2000);
+    } catch {
+      window.prompt(t().briefCopy, brief.shareText[lang]);
+    }
+  });
+}
+
+async function loadBrief(force = false) {
+  renderBrief();
+  try {
+    const response = await fetch(`/api/brief${force ? "?force=1" : ""}`);
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
+    state.brief = body.brief;
+    state.briefMode = body.mode;
+    state.mode = body.mode;
+    state.fetchedAt = body.fetchedAt;
+    state.cached = Boolean(body.cached);
+    const messages = [body.notice, body.warning].filter(Boolean);
+    const notice = $("notice");
+    notice.hidden = messages.length === 0;
+    notice.className = "notice";
+    notice.textContent = messages.join(" ");
+    recordBriefSignals(body.brief);
+    renderModeBadge();
+    renderBrief();
+    if (state.view === "journal") renderJournal();
+  } catch (error) {
+    $("brief-view").innerHTML = `<div class="empty">${t().briefError}: ${escapeHtml(error.message)}</div>`;
+  }
+}
+
+function currentPoolIndex() {
+  const index = new Map();
+  for (const pool of state.pools) {
+    if (pool.address) index.set(pool.address, { priceUsd: pool.priceUsd, score: pool.analysis.score });
+  }
+  if (state.brief) {
+    for (const entry of [...state.brief.riskiest, ...state.brief.healthier, ...state.brief.freshLaunches]) {
+      if (entry.address && !index.has(entry.address)) {
+        index.set(entry.address, { priceUsd: entry.priceUsd, score: entry.score });
+      }
+    }
+  }
+  return index;
+}
+
+function renderJournal() {
+  const view = $("journal-view");
+  const signals = loadJournal();
+  const current = currentPoolIndex();
+  const now = Date.now();
+  const enriched = signals.map((signal) => {
+    const cur = signal.address ? current.get(signal.address) : null;
+    const entry = Number(signal.entryPriceUsd);
+    const nowPrice = cur ? Number(cur.priceUsd) : null;
+    const changePct =
+      cur && entry > 0 && Number.isFinite(nowPrice)
+        ? ((nowPrice - entry) / entry) * 100
+        : null;
+    return {
+      ...signal,
+      ageHours: Math.max(0, (now - Date.parse(signal.recordedAt)) / 3_600_000),
+      inScan: Boolean(cur),
+      currentPriceUsd: nowPrice,
+      currentScore: cur?.score ?? null,
+      changePct,
+    };
+  });
+
+  const groupStats = (kind) => {
+    const group = enriched.filter((s) => s.kind === kind);
+    const measured = group.filter((s) => s.changePct !== null);
+    const changes = measured.map((s) => s.changePct).sort((a, b) => a - b);
+    return {
+      recorded: group.length,
+      measured: measured.length,
+      gone: group.filter((s) => !s.inScan).length,
+      median: changes.length ? changes[Math.floor(changes.length / 2)] : null,
+    };
+  };
+  const healthy = groupStats("healthier");
+  const risky = groupStats("riskiest");
+  const statLine = (label, g) =>
+    `<div class="stat"><div class="value">${g.recorded}</div><div class="label">${label} · ${t().journalRecorded} · ${g.measured} ${t().journalMeasured} · ${g.gone} ${t().journalGone}${g.median !== null ? ` · ${t().journalMedianChange}: ${fmtChange(g.median)}` : ""}</div></div>`;
+
+  view.innerHTML = `
+    <div class="brief-head">
+      <div>
+        <h2>${t().journalTitle}</h2>
+        <p class="brief-intro">${t().journalIntro}</p>
+      </div>
+      ${signals.length ? `<button id="journal-clear" class="btn btn-ghost" type="button">${t().journalClear}</button>` : ""}
+    </div>
+    ${signals.length ? `
+    <div class="summary brief-summary">
+      ${statLine(t().kindHealthier, healthy)}
+      ${statLine(t().kindRiskiest, risky)}
+    </div>
+    ${enriched.length < 12 ? `<p class="brief-none">${t().journalSmallSample}</p>` : ""}
+    ${enriched.map((s) => `
+      <article class="brief-entry">
+        <div class="score-ring band-${s.entryBand ?? "caution"}"><div>${s.entryScore ?? "—"}<small>${t().riskScore}</small></div></div>
+        <div class="brief-entry-main">
+          <div class="pool-name">${escapeHtml(s.name)}${s.demo ? " · DEMO" : ""}</div>
+          <div class="pool-meta">${s.kind === "healthier" ? t().kindHealthier : t().kindRiskiest} · ${new Date(s.recordedAt).toLocaleString(state.lang === "pt" ? "pt-BR" : "en-US")} · ${fmtAge(s.ageHours)} ${t().journalSince}</div>
+          <div class="pool-numbers">
+            <span>${t().journalEntry} <strong>${fmtPrice(s.entryPriceUsd)}</strong></span>
+            <span>${t().journalNow} <strong>${s.inScan ? fmtPrice(s.currentPriceUsd) : t().journalNotInScan}</strong></span>
+            ${s.changePct !== null ? `<span class="${s.changePct >= 0 ? "up" : "down"}"><strong>${fmtChange(s.changePct)}</strong></span>` : ""}
+            <span>${t().liquidity} <strong>${fmtUsd(s.entryLiquidityUsd)}</strong></span>
+          </div>
+        </div>
+        <span class="band-chip chip-${s.entryBand ?? "caution"}">${t().bands[s.entryBand] ?? ""}</span>
+      </article>`).join("")}
+    ` : `<div class="empty">${t().journalEmpty}</div>`}
+  `;
+  const clearBtn = $("journal-clear");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      localStorage.removeItem(JOURNAL_KEY);
+      renderJournal();
+    });
+  }
+}
+
+function setView(view) {
+  state.view = view;
+  $("tab-trending").classList.toggle("active", view === "scanner" && state.source === "trending");
+  $("tab-new").classList.toggle("active", view === "scanner" && state.source === "new");
+  $("tab-brief").classList.toggle("active", view === "brief");
+  $("tab-journal").classList.toggle("active", view === "journal");
+  $("scanner-layout").hidden = view !== "scanner";
+  $("control-row").hidden = view !== "scanner";
+  $("summary").hidden = view !== "scanner";
+  $("brief-view").hidden = view !== "brief";
+  $("journal-view").hidden = view !== "journal";
+  if (view === "brief" && !state.brief) loadBrief();
+  if (view === "brief") renderBrief();
+  if (view === "journal") {
+    renderJournal();
+    if (!state.brief) loadBrief();
+  }
+}
+
 
 applyI18n();
 load();
