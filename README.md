@@ -27,19 +27,26 @@ with a scan summary on top:
 
 ![PoolGuard scanner showing trending Solana pools ranked by risk score](docs/screenshots/scanner-trending-pools.svg)
 
-A pool's full risk report: the agent's verdict, the numbers behind it, and
-each of the six factors explained in plain language:
+A pool's full risk report: the agent's verdict, the numbers behind it,
+each of the six factors explained in plain language, extra watch flags,
+and a copyable link to this exact report (`?pool=<address>`):
 
-![Risk report for a high-risk pool, with factor-by-factor explanation](docs/screenshots/pool-risk-report.svg)
+![Risk report for a pool, with factor-by-factor explanation and shareable link](docs/screenshots/pool-risk-report.svg)
 
-The "New pools" tab watches pools created minutes ago, where most traps
-are set:
+The Daily Brief: every day the agent scans trending + new pools on its
+own and writes a dated report — summary, riskiest and healthier pools
+with reasons, fresh launches flagged, one-line takeaway:
 
-![New pools tab showing pools created one minute ago, mostly high risk](docs/screenshots/new-pools.svg)
+![PoolGuard Daily Brief with scan summary and riskiest pools](docs/screenshots/daily-brief.svg)
 
-The whole interface and every report also work in Portuguese:
+The Track record: highlighted pools recorded as paper signals and
+followed up at 1h / 6h / 24h, automatically, in public:
 
-![PoolGuard in Portuguese mode](docs/screenshots/portuguese-mode.svg)
+![PoolGuard track record with recorded paper signals and checkpoints](docs/screenshots/track-record.svg)
+
+The whole interface and every report also work in Portuguese (EN/PT
+toggle), and the "New pools" tab watches pools created minutes ago,
+where most traps are set.
 
 ## What the agent does
 
@@ -75,10 +82,29 @@ PoolGuard is not just a dashboard you poke — the agent works a daily shift:
   (no auto-posting, no auto-tags — a human decides what gets posted).
 - **Track record** (signal journal): every day's highlighted pools
   (healthier + riskiest) are recorded as paper signals — timestamp, price,
-  liquidity, risk score — and followed up at 1h / 6h / 24h in the app and
-  in [`docs/signal-journal.md`](docs/signal-journal.md). Paper only: no
-  real trades, no wallet. The journal exists to prove or disprove, in
-  public, whether the risk filter has value before anyone risks money.
+  liquidity, risk score — and followed up at 1h / 6h / 24h. The record is
+  automatic and public: a scheduled GitHub Actions job
+  ([`.github/workflows/journal.yml`](.github/workflows/journal.yml), hourly,
+  free) runs [`scripts/update-journal.mjs`](scripts/update-journal.mjs),
+  which records the day's highlights from the live brief, fills due
+  checkpoints from CoinGecko data (looking pools up by address, so a pool
+  that disappears is recorded as gone), and commits
+  [`data/journal.json`](data/journal.json) +
+  [`docs/signal-journal.md`](docs/signal-journal.md). The git history is
+  the audit trail — entries cannot be quietly rewritten. The app's Track
+  record tab reads the same record via `/api/journal`. Paper only: no real
+  trades, no wallet. The journal exists to prove or disprove, in public,
+  whether the risk filter has value before anyone risks money.
+- **Shareable pool reports**: every report has a stable link
+  (`https://poolguard-theta.vercel.app/?pool=<pool address>`) with a
+  copy-link button; opening it loads that pool's full report directly,
+  even if the pool is no longer in the trending/new scan
+  (`/api/pool?address=…`, CoinGecko pool-by-address endpoint).
+- **Watch flags**: beyond the six scored factors, the agent flags 1h
+  price spikes, high volume from very few unique traders (a handful of
+  wallets moving or faking the market), wash-trading patterns, and low
+  float (market cap far below FDV). Flags are warnings only — they do
+  not change the 0–100 score, so scores stay comparable over time.
 
 ## How CoinGecko API is used
 
@@ -87,10 +113,11 @@ no product. The server calls, for the `solana` network:
 
 - `GET https://api.coingecko.com/api/v3/onchain/networks/solana/trending_pools?include=base_token,quote_token,dex`
 - `GET https://api.coingecko.com/api/v3/onchain/networks/solana/new_pools?include=base_token,quote_token,dex`
+- `GET https://api.coingecko.com/api/v3/onchain/networks/solana/pools/{address}?include=base_token,quote_token,dex` (single pool by address, for shareable report links and journal checkpoint follow-up)
 
 with the `x-cg-demo-api-key` header. From each pool the agent uses
 `reserve_in_usd`, `volume_usd.h24`, `pool_created_at`,
-`price_change_percentage.h24`, `fdv_usd`, `market_cap_usd`,
+`price_change_percentage.h24`/`h1`, `fdv_usd`, `market_cap_usd`,
 `base_token_price_usd`, and `transactions.h24` (buys, sells, unique
 traders), plus the included base/quote token and DEX metadata. Every risk
 factor is computed from these fields.
@@ -166,13 +193,14 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests cover the scoring engine (extreme pool → high risk, deep calm
-pool → healthier, mid pool → caution, missing data, monotonicity in
-liquidity, band thresholds), normalization of a real-shaped CoinGecko
-onchain payload, the demo dataset, Daily Brief generation (dedupe, band
-counts, ordered/disjoint riskiest vs healthier, fresh-launch flags, share
-text), and the signal journal (once-per-day recording, follow-up math,
-disappeared pools).
+Unit tests (23) cover the scoring engine (extreme pool → high risk, deep
+calm pool → healthier, mid pool → caution, missing data, monotonicity in
+liquidity, band thresholds), watch flags, normalization of a real-shaped
+CoinGecko onchain payload, pool-by-address lookup, the demo dataset,
+Daily Brief generation (dedupe, band counts, ordered/disjoint riskiest vs
+healthier, fresh-launch flags, share text), and the signal journal
+(once-per-day recording, checkpoint filling, disappeared pools, public
+markdown rendering).
 
 ## Architecture
 
@@ -183,9 +211,13 @@ lib/pools.js       CoinGecko Onchain client, response normalization, demo data
 lib/agent.js       Risk-scoring engine + bilingual report generation
 lib/brief.js       Daily Brief generation (deterministic, grounded in data)
 lib/journal.js     Paper signal journal: recording, follow-up, summary
+lib/journal-server.js  Public journal: checkpoints, summary, markdown
+data/journal.json  The public paper-signal record (committed by the job)
+scripts/update-journal.mjs  Hourly journal job (record + fill checkpoints)
+.github/workflows/journal.yml  GitHub Actions schedule for the journal
 public/            Vanilla JS/CSS frontend (EN/PT, mobile-friendly)
 docs/screenshots/  README screenshots of the live app
-docs/signal-journal.md  Public paper-trading journal (seeded from live scan)
+docs/signal-journal.md  Public paper-trading journal (generated)
 test/              Unit tests (node:test)
 ```
 
@@ -197,15 +229,20 @@ API exposed by the server:
 - `GET /api/brief` → the agent's Daily Brief: summary counts, riskiest /
   healthier highlights with reasons, fresh launches, takeaway, and EN/PT
   share text (`&force=1` bypasses the 60s cache)
+- `GET /api/pool?address=<solana pool address>` → one pool's full risk
+  report by address (shareable `?pool=` links, journal follow-up)
+- `GET /api/journal` → the public paper-signal record with checkpoints
+  and summary (same data as `data/journal.json`)
 
 ## What was built for the hackathon
 
 Everything in this repository was built during the hackathon window
 (December 2026): the CoinGecko onchain integration for Solana trending/new
-pools, the six-factor risk agent with bilingual explanations, the bilingual
-dashboard with filters and detail reports, the autonomous Daily Brief,
-the paper signal journal / Track record, demo mode, caching and error
-handling, and the test suite.
+pools and pool-by-address lookup, the six-factor risk agent with bilingual
+explanations and watch flags, the bilingual dashboard with filters and
+detail reports, shareable pool report links, the autonomous Daily Brief,
+the paper signal journal / Track record with its hourly GitHub Actions
+recording job, demo mode, caching and error handling, and the test suite.
 
 ## Limitations
 

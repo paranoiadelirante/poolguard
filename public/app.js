@@ -80,6 +80,13 @@ const I18N = {
     kindHealthier: "healthier pick",
     kindRiskiest: "riskiest flag",
     selectPool: "Select a pool to read the agent's full report.",
+    copyLink: "Copy link to this report",
+    linkCopied: "Link copied ✓",
+    flagsTitle: "Agent watch flags",
+    flagsNote: "Extra warnings from 1h momentum, trader count and float. Flags do not change the score.",
+    journalPublic: "Public record: recorded automatically every day and followed up hourly on GitHub — the git history is the audit trail.",
+    journalCheckpoint: "checkpoints",
+    poolNotFound: "That pool link could not be loaded",
     errorPrefix: "Could not load pools",
   },
   pt: {
@@ -163,6 +170,13 @@ const I18N = {
     kindHealthier: "destaque saudável",
     kindRiskiest: "alerta de risco",
     selectPool: "Selecione um pool para ler o relatório completo do agente.",
+    copyLink: "Copiar link deste relatório",
+    linkCopied: "Link copiado ✓",
+    flagsTitle: "Alertas do agente",
+    flagsNote: "Avisos extras de momentum de 1h, número de traders e float. Alertas não mudam o score.",
+    journalPublic: "Registro público: gravado automaticamente todo dia e acompanhado de hora em hora no GitHub — o histórico do git é a auditoria.",
+    journalCheckpoint: "checkpoints",
+    poolNotFound: "Não foi possível carregar o pool desse link",
     errorPrefix: "Não foi possível carregar os pools",
   },
 };
@@ -178,6 +192,9 @@ const state = {
   view: "scanner",
   brief: null,
   briefMode: null,
+  serverJournal: null,
+  sharedPoolAddress: new URLSearchParams(location.search).get("pool"),
+  sharedPoolTried: false,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -308,14 +325,52 @@ function renderList() {
 
   list.querySelectorAll(".pool-card").forEach((card) => {
     card.addEventListener("click", () => {
-      state.selectedId = card.dataset.id;
-      renderList();
-      renderDetail();
+      selectPool(card.dataset.id);
       if (window.innerWidth <= 920) {
         $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
   });
+}
+
+function poolShareUrl(pool) {
+  return `${location.origin}${location.pathname}?pool=${encodeURIComponent(pool.address)}`;
+}
+
+function selectPool(id, { updateUrl = true } = {}) {
+  state.selectedId = id;
+  const pool = state.pools.find((p) => p.id === id);
+  if (pool && updateUrl && pool.address) {
+    history.replaceState(null, "", `?pool=${encodeURIComponent(pool.address)}`);
+  }
+  renderList();
+  renderDetail();
+}
+
+// Open a shared ?pool=<address> link: select it from the scan when
+// present, otherwise fetch that single pool from the server.
+async function openSharedPool() {
+  const address = state.sharedPoolAddress;
+  if (!address || state.sharedPoolTried) return;
+  state.sharedPoolTried = true;
+  const inScan = state.pools.find((p) => p.address === address);
+  if (inScan) {
+    selectPool(inScan.id, { updateUrl: false });
+    return;
+  }
+  try {
+    const response = await fetch(`/api/pool?address=${encodeURIComponent(address)}`);
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
+    state.pools = [body.pool, ...state.pools];
+    selectPool(body.pool.id, { updateUrl: false });
+    renderSummary();
+  } catch (error) {
+    const notice = $("notice");
+    notice.hidden = false;
+    notice.className = "notice error";
+    notice.textContent = `${t().poolNotFound}: ${error.message}`;
+  }
 }
 
 function renderDetail() {
@@ -326,7 +381,12 @@ function renderDetail() {
     return;
   }
   state.selectedId = pool.id;
-  const { score, band, factors, verdict, ageHours } = pool.analysis;
+  const { score, band, factors, verdict, ageHours, flags = [] } = pool.analysis;
+  document.title = `${pool.name} — risk ${score}/100 · PoolGuard`;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) {
+    metaDesc.content = `${pool.name} on ${pool.dex}: PoolGuard risk score ${score}/100 (${t().bands[band]}). ${verdict[state.lang]} Data by CoinGecko. Not investment advice.`;
+  }
   const lang = state.lang;
   const geckoUrl = pool.demo
     ? null
@@ -365,8 +425,25 @@ function renderDetail() {
       <div class="cell"><div class="k">${t().poolAddress}</div><div class="v" style="font-size:11px">${escapeHtml(pool.address)}</div></div>
       <div class="cell"><div class="k">${t().baseToken}</div><div class="v" style="font-size:11px">${escapeHtml(pool.baseToken?.address ?? "n/a")}</div></div>
     </div>
-    ${geckoUrl ? `<p><a href="${geckoUrl}" target="_blank" rel="noreferrer">${t().viewOnGeckoTerminal}</a></p>` : ""}
+    ${flags.length ? `
+    <h3 class="brief-h3">${t().flagsTitle}</h3>
+    <p class="brief-none">${t().flagsNote}</p>
+    ${flags.map((flag) => `<div class="verdict flag-${flag.severity}">${escapeHtml(flag[lang])}</div>`).join("")}` : ""}
+    <p class="detail-actions">
+      <button id="copy-pool-link" class="btn" type="button">${t().copyLink}</button>
+      ${geckoUrl ? `<a href="${geckoUrl}" target="_blank" rel="noreferrer">${t().viewOnGeckoTerminal}</a>` : ""}
+    </p>
   `;
+  $("copy-pool-link").addEventListener("click", async (event) => {
+    const link = poolShareUrl(pool);
+    try {
+      await navigator.clipboard.writeText(link);
+      event.target.textContent = t().linkCopied;
+      setTimeout(() => { event.target.textContent = t().copyLink; }, 2000);
+    } catch {
+      window.prompt(t().copyLink, link);
+    }
+  });
 }
 
 function renderAll() {
@@ -400,6 +477,7 @@ async function load(force = false) {
     notice.className = "notice";
     notice.textContent = messages.join(" ");
     renderAll();
+    openSharedPool();
   } catch (error) {
     notice.hidden = false;
     notice.className = "notice error";
@@ -419,7 +497,8 @@ $("tab-new").addEventListener("click", () => setSource("new"));
 $("tab-brief").addEventListener("click", () => setView("brief"));
 $("tab-journal").addEventListener("click", () => setView("journal"));
 $("refresh").addEventListener("click", () => {
-  if (state.view === "brief" || state.view === "journal") loadBrief(true);
+  if (state.view === "journal") { loadServerJournal(); loadBrief(true); }
+  else if (state.view === "brief") loadBrief(true);
   else load(true);
 });
 $("lang-toggle").addEventListener("click", () => {
@@ -481,7 +560,7 @@ function recordBriefSignals(brief) {
 function briefEntryHtml(entry) {
   const lang = state.lang;
   return `
-  <article class="brief-entry">
+  <article class="brief-entry" ${entry.address ? `data-pool-address="${escapeHtml(entry.address)}" title="${t().copyLink}"` : ""}>
     <div class="score-ring band-${entry.band}"><div>${entry.score}<small>${t().riskScore}</small></div></div>
     <div class="brief-entry-main">
       <div class="pool-name">${escapeHtml(entry.name)}${entry.demo ? " · DEMO" : ""}</div>
@@ -524,6 +603,15 @@ function renderBrief() {
     <h3 class="brief-h3">${t().briefFresh}</h3>
     ${brief.freshLaunches.length ? brief.freshLaunches.map(briefEntryHtml).join("") : `<p class="brief-none">${t().briefFreshNone}</p>`}
   `;
+  view.querySelectorAll("[data-pool-address]").forEach((el) => {
+    el.style.cursor = "pointer";
+    el.addEventListener("click", () => {
+      state.sharedPoolAddress = el.dataset.poolAddress;
+      state.sharedPoolTried = false;
+      setView("scanner");
+      openSharedPool();
+    });
+  });
   $("brief-copy").addEventListener("click", async (event) => {
     try {
       await navigator.clipboard.writeText(brief.shareText[lang]);
@@ -575,8 +663,71 @@ function currentPoolIndex() {
   return index;
 }
 
+async function loadServerJournal() {
+  try {
+    const response = await fetch("/api/journal");
+    const body = await response.json();
+    if (response.ok && Array.isArray(body.signals) && body.signals.length) {
+      state.serverJournal = body;
+      if (state.view === "journal") renderJournal();
+    }
+  } catch {
+    // Offline or older deployment: local journal remains the fallback.
+  }
+}
+
+function checkpointHtml(signal) {
+  const cell = (hours) => {
+    const cp = signal.checkpoints?.[hours];
+    if (!cp || cp.status === "pending") return `+${hours}h —`;
+    if (cp.status === "disappeared") return `+${hours}h gone`;
+    if (cp.status === "not-in-scan") return `+${hours}h left scan`;
+    return `+${hours}h <strong class="${cp.changePct >= 0 ? "up" : "down"}">${fmtChange(cp.changePct)}</strong>`;
+  };
+  return `<span>${t().journalCheckpoint}: ${cell(1)} · ${cell(6)} · ${cell(24)}</span>`;
+}
+
+function renderServerJournal(view) {
+  const { signals, summary, updatedAt } = state.serverJournal;
+  const statLine = (label, g) =>
+    `<div class="stat"><div class="value">${g.recorded}</div><div class="label">${label} · ${t().journalRecorded} · ${g.measured24h} +24h${g.medianChange24hPct !== null ? ` · ${t().journalMedianChange}: ${fmtChange(g.medianChange24hPct)}` : ""} · ${g.disappeared} ${t().journalGone}</div></div>`;
+  view.innerHTML = `
+    <div class="brief-head">
+      <div>
+        <h2>${t().journalTitle}</h2>
+        <p class="brief-intro">${t().journalIntro}</p>
+        <p class="brief-none">${t().journalPublic}${updatedAt ? ` ${t().updated}: ${new Date(updatedAt).toLocaleString(state.lang === "pt" ? "pt-BR" : "en-US")}.` : ""}</p>
+      </div>
+    </div>
+    <div class="summary brief-summary">
+      ${statLine(t().kindHealthier, summary.healthier)}
+      ${statLine(t().kindRiskiest, summary.riskiest)}
+    </div>
+    ${signals.length < 12 ? `<p class="brief-none">${t().journalSmallSample}</p>` : ""}
+    ${signals.map((signal) => `
+      <article class="brief-entry">
+        <div class="score-ring band-${signal.entryBand ?? "caution"}"><div>${signal.entryScore ?? "—"}<small>${t().riskScore}</small></div></div>
+        <div class="brief-entry-main">
+          <div class="pool-name">${signal.address ? `<a href="?pool=${encodeURIComponent(signal.address)}">${escapeHtml(signal.name)}</a>` : escapeHtml(signal.name)}${signal.demo ? " · DEMO" : ""}</div>
+          <div class="pool-meta">${signal.kind === "healthier" ? t().kindHealthier : t().kindRiskiest} · ${new Date(signal.recordedAt).toLocaleString(state.lang === "pt" ? "pt-BR" : "en-US")}</div>
+          <div class="pool-numbers">
+            <span>${t().journalEntry} <strong>${fmtPrice(signal.entryPriceUsd)}</strong></span>
+            <span>${t().liquidity} <strong>${fmtUsd(signal.entryLiquidityUsd)}</strong></span>
+            ${checkpointHtml(signal)}
+          </div>
+        </div>
+        <span class="band-chip chip-${signal.entryBand ?? "caution"}">${t().bands[signal.entryBand] ?? ""}</span>
+      </article>`).join("")}
+  `;
+}
+
+
 function renderJournal() {
   const view = $("journal-view");
+  if (state.serverJournal) {
+    renderServerJournal(view);
+    return;
+  }
   const signals = loadJournal();
   const current = currentPoolIndex();
   const now = Date.now();
@@ -669,6 +820,7 @@ function setView(view) {
   if (view === "brief") renderBrief();
   if (view === "journal") {
     renderJournal();
+    loadServerJournal();
     if (!state.brief) loadBrief();
   }
 }
@@ -676,3 +828,4 @@ function setView(view) {
 
 applyI18n();
 load();
+loadServerJournal();

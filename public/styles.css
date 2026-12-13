@@ -262,3 +262,12 @@ footer {
 }
 
 [hidden] { display: none !important; }
+
+/* Watch flags + shareable report link */
+.flag-warn { border-left: 3px solid var(--amber, #b7791f); }
+.flag-danger { border-left: 3px solid var(--red, #b3261e); }
+.detail-actions {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin-top: 18px;
+}
+.brief-entry .pool-name a { color: inherit; text-decoration: underline; }

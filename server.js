@@ -14,7 +14,8 @@ import { readFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchPools, demoPools, withAnalysis } from "./lib/pools.js";
+import { fetchPools, fetchPoolByAddress, demoPools, withAnalysis } from "./lib/pools.js";
+import { summarizeJournal } from "./lib/journal-server.js";
 import { buildBrief } from "./lib/brief.js";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
@@ -143,6 +144,70 @@ async function handleBrief(url, req, res) {
   }
 }
 
+
+const poolCache = new Map();
+async function handlePool(url, res) {
+  const address = url.searchParams.get("address") || "";
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address) && !address.startsWith("DEMO")) {
+    return sendJson(res, 400, { error: "Invalid Solana pool address." });
+  }
+  if (!API_KEY) {
+    const demo = [...demoPools("trending"), ...demoPools("new")].find(
+      (pool) => pool.address === address,
+    );
+    if (!demo) {
+      return sendJson(res, 404, {
+        error: "Pool not found in demo data. Add COINGECKO_API_KEY for live lookups.",
+      });
+    }
+    return sendJson(res, 200, {
+      mode: "demo",
+      fetchedAt: new Date().toISOString(),
+      pool: withAnalysis([demo])[0],
+    });
+  }
+  const cached = poolCache.get(address);
+  if (cached && Date.now() - cached.at < CACHE_MS) {
+    return sendJson(res, 200, { ...cached.body, cached: true });
+  }
+  try {
+    const pool = withAnalysis([await fetchPoolByAddress(address, API_KEY)])[0];
+    const body = { mode: "live", fetchedAt: new Date().toISOString(), pool };
+    poolCache.set(address, { at: Date.now(), body });
+    return sendJson(res, 200, body);
+  } catch (error) {
+    if (error.status === 404) return sendJson(res, 404, { error: error.message });
+    if (cached) {
+      return sendJson(res, 200, {
+        ...cached.body,
+        cached: true,
+        warning: `Live refresh failed (${error.message}). Showing last good snapshot.`,
+      });
+    }
+    return sendJson(res, 502, { error: error.message });
+  }
+}
+
+async function handleJournal(res) {
+  try {
+    const raw = await readFile(join(ROOT, "data", "journal.json"), "utf8");
+    const journal = JSON.parse(raw);
+    return sendJson(res, 200, {
+      mode: "public-record",
+      updatedAt: journal.updatedAt ?? null,
+      signals: journal.signals ?? [],
+      summary: summarizeJournal(journal.signals ?? []),
+    });
+  } catch {
+    return sendJson(res, 200, {
+      mode: "public-record",
+      updatedAt: null,
+      signals: [],
+      summary: summarizeJournal([]),
+    });
+  }
+}
+
 async function serveStatic(pathname, res) {
   const relative = pathname === "/" ? "index.html" : pathname.slice(1);
   const filePath = normalize(join(PUBLIC_DIR, relative));
@@ -172,6 +237,8 @@ const server = createServer(async (req, res) => {
   }
   if (url.pathname === "/api/pools") return handlePools(url, res);
   if (url.pathname === "/api/brief") return handleBrief(url, req, res);
+  if (url.pathname === "/api/pool") return handlePool(url, res);
+  if (url.pathname === "/api/journal") return handleJournal(res);
   return serveStatic(url.pathname, res);
 });
 

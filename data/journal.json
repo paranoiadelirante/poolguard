@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13T15:02:12.395Z",
+  "note": "Public paper-signal journal. Recorded hourly by GitHub Actions (scripts/update-journal.mjs) from the live Daily Brief; checkpoints filled from CoinGecko data. First record stands, disappearing counts. Paper only, not financial advice.",
+  "signals": [
+    {
+      "id": "2026-12-13:healthier:B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+      "kind": "healthier",
+      "name": "ACT / SOL",
+      "address": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+      "dex": "Raydium",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:02:04.683Z",
+      "entryPriceUsd": 0.00911860723792016,
+      "entryLiquidityUsd": 1053804.0808,
+      "entryScore": 11,
+      "entryBand": "healthier",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:healthier:3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
+      "kind": "healthier",
+      "name": "TripleT / SOL",
+      "address": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
+      "dex": "PumpSwap",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:02:04.683Z",
+      "entryPriceUsd": 0.0020425213607622957,
+      "entryLiquidityUsd": 251425.4309,
+      "entryScore": 12,
+      "entryBand": "healthier",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:healthier:Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      "kind": "healthier",
+      "name": "CLAUDIA / SOL",
+      "address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      "dex": "PumpSwap",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:02:04.683Z",
+      "entryPriceUsd": 0.011862623484945567,
+      "entryLiquidityUsd": 501575.3446,
+      "entryScore": 15,
+      "entryBand": "healthier",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:riskiest:EPfy42oaZc3Dp7tMyBfXByDsjWaY3HEb4xcMudnKn8Ur",
+      "kind": "riskiest",
+      "name": "DOG / SOL",
+      "address": "EPfy42oaZc3Dp7tMyBfXByDsjWaY3HEb4xcMudnKn8Ur",
+      "dex": "Meteora DAMM V2",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:02:04.683Z",
+      "entryPriceUsd": 0.000033451993775379013,
+      "entryLiquidityUsd": 2.9054,
+      "entryScore": 80,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:riskiest:8B2kPNNZnMBUjv3T2zVjNdw38mjjqGEh4BPdNBERWuPB",
+      "kind": "riskiest",
+      "name": "$cmon! / SOL",
+      "address": "8B2kPNNZnMBUjv3T2zVjNdw38mjjqGEh4BPdNBERWuPB",
+      "dex": "PumpSwap",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:02:04.683Z",
+      "entryPriceUsd": 8.583563733098598e-8,
+      "entryLiquidityUsd": 24.1642,
+      "entryScore": 75,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:riskiest:BjHD8tyUS548U1c1AA8UPgHXHnnzwgBQEyox7tneewUz",
+      "kind": "riskiest",
+      "name": "NUKE / SOL",
+      "address": "BjHD8tyUS548U1c1AA8UPgHXHnnzwgBQEyox7tneewUz",
+      "dex": "Pump.fun",
+      "demo": false,
+      "recordedAt": "2026-12-13T15:02:04.683Z",
+      "entryPriceUsd": 0.0000021617101919070052,
+      "entryLiquidityUsd": 664.3646,
+      "entryScore": 73,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:healthier:legacy-act-sol",
+      "kind": "healthier",
+      "name": "ACT / SOL",
+      "address": null,
+      "dex": null,
+      "demo": false,
+      "recordedAt": "2026-12-13T14:14:28.845Z",
+      "entryPriceUsd": 0.00886,
+      "entryLiquidityUsd": 1040000,
+      "entryScore": 11,
+      "entryBand": "healthier",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:healthier:legacy-triplet-sol",
+      "kind": "healthier",
+      "name": "TripleT / SOL",
+      "address": null,
+      "dex": null,
+      "demo": false,
+      "recordedAt": "2026-12-13T14:14:28.845Z",
+      "entryPriceUsd": 0.00202,
+      "entryLiquidityUsd": 249300,
+      "entryScore": 17,
+      "entryBand": "healthier",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:healthier:legacy-punch-sol",
+      "kind": "healthier",
+      "name": "Punch / SOL",
+      "address": null,
+      "dex": null,
+      "demo": false,
+      "recordedAt": "2026-12-13T14:14:28.845Z",
+      "entryPriceUsd": 0.00157,
+      "entryLiquidityUsd": 273800,
+      "entryScore": 18,
+      "entryBand": "healthier",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:riskiest:legacy-brume-sol",
+      "kind": "riskiest",
+      "name": "BRUME / SOL",
+      "address": null,
+      "dex": null,
+      "demo": false,
+      "recordedAt": "2026-12-13T14:14:28.845Z",
+      "entryPriceUsd": 5.24e-8,
+      "entryLiquidityUsd": 43.66,
+      "entryScore": 75,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:riskiest:legacy-satinu-sol",
+      "kind": "riskiest",
+      "name": "SATINU / SOL",
+      "address": null,
+      "dex": null,
+      "demo": false,
+      "recordedAt": "2026-12-13T14:14:28.845Z",
+      "entryPriceUsd": 7.98e-7,
+      "entryLiquidityUsd": 903.88,
+      "entryScore": 75,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13:riskiest:legacy-bang-sol",
+      "kind": "riskiest",
+      "name": "Bang / SOL",
+      "address": null,
+      "dex": null,
+      "demo": false,
+      "recordedAt": "2026-12-13T14:14:28.845Z",
+      "entryPriceUsd": 9.53e-7,
+      "entryLiquidityUsd": 750.27,
+      "entryScore": 73,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    }
+  ]
+}

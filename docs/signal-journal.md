@@ -1,18 +1,24 @@
 # PoolGuard signal journal — paper tracking
 
 Dogfooding, on the record. Every day the agent's Daily Brief highlights the
-healthier and riskiest Solana long-tail pools it scanned. Those highlights are
-recorded here (and in the app's Track record tab) with the price, liquidity
-and risk score at that moment, then followed up at **1h / 6h / 24h**.
+healthier and riskiest Solana long-tail pools it scanned. Those highlights
+are recorded here with the price, liquidity and risk score at that moment,
+then followed up at **1h / 6h / 24h**.
+
+This file is generated from [`data/journal.json`](../data/journal.json) by
+`scripts/update-journal.mjs`, which runs hourly on GitHub Actions (free)
+and commits every recording and checkpoint fill. The git history is the
+audit trail: entries are never edited after the fact, and a pool that
+disappears is recorded as gone, not quietly dropped.
 
 Rules we hold ourselves to:
 
 - **Paper only.** No real trades, no wallet, no custody. This journal exists
   to measure whether the risk filter has any value before anyone risks money.
-- **First record stands.** Entries are never edited after the fact; follow-up
-  columns are filled with whatever the price actually did, good or bad.
-- **Disappearing counts.** If a pool leaves the scan (liquidity gone, dead),
-  that is recorded as the outcome it is, not quietly dropped.
+- **First record stands.** One signal per pool/kind/day; re-running the job
+  never duplicates or overwrites an entry.
+- **Disappearing counts.** If a pool leaves CoinGecko's index, that is the
+  outcome recorded in its checkpoint columns.
 - **Not financial advice.** A "healthier" flag means "not obviously a trap",
   never "this will go up". Most long-tail tokens go to zero.
 
@@ -22,14 +28,19 @@ The question this journal answers over time: do the pools the agent flags as
 *healthier* actually hold up better than the ones it flags as *riskiest*?
 Until there are dozens of measured signals, treat every row as anecdote.
 
-## Entries
+- Healthier picks recorded: 6 (0 measured at +24h, 0 disappeared)
+- Riskiest flags recorded: 6 (0 measured at +24h, 0 disappeared)
 
-Seeded 2026-12-13 from the live production scan (40 pools,
-median risk 60/100, data by CoinGecko).
-Follow-up columns are filled as checkpoints come due.
+## Entries
 
 | Recorded (UTC) | Kind | Pool | Risk at entry | Price at entry | Liquidity at entry | +1h | +6h | +24h |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-13T15:02:04.683Z | healthier | [ACT / SOL](https://poolguard-theta.vercel.app/?pool=B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX) | 11/100 (healthier) | $0.00912 | $1.05M | — | — | — |
+| 2026-12-13T15:02:04.683Z | healthier | [TripleT / SOL](https://poolguard-theta.vercel.app/?pool=3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD) | 12/100 (healthier) | $0.00204 | $251.4k | — | — | — |
+| 2026-12-13T15:02:04.683Z | healthier | [CLAUDIA / SOL](https://poolguard-theta.vercel.app/?pool=Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr) | 15/100 (healthier) | $0.01186 | $501.6k | — | — | — |
+| 2026-12-13T15:02:04.683Z | riskiest | [DOG / SOL](https://poolguard-theta.vercel.app/?pool=EPfy42oaZc3Dp7tMyBfXByDsjWaY3HEb4xcMudnKn8Ur) | 80/100 (high) | $0.0000335 | $2.91 | — | — | — |
+| 2026-12-13T15:02:04.683Z | riskiest | [$cmon! / SOL](https://poolguard-theta.vercel.app/?pool=8B2kPNNZnMBUjv3T2zVjNdw38mjjqGEh4BPdNBERWuPB) | 75/100 (high) | $8.58e-8 | $24.16 | — | — | — |
+| 2026-12-13T15:02:04.683Z | riskiest | [NUKE / SOL](https://poolguard-theta.vercel.app/?pool=BjHD8tyUS548U1c1AA8UPgHXHnnzwgBQEyox7tneewUz) | 73/100 (high) | $0.00000216 | $664.36 | — | — | — |
 | 2026-12-13T14:14:28.845Z | healthier | ACT / SOL | 11/100 (healthier) | $0.00886 | $1.04M | — | — | — |
 | 2026-12-13T14:14:28.845Z | healthier | TripleT / SOL | 17/100 (healthier) | $0.00202 | $249.3k | — | — | — |
 | 2026-12-13T14:14:28.845Z | healthier | Punch / SOL | 18/100 (healthier) | $0.00157 | $273.8k | — | — | — |
@@ -37,6 +48,8 @@ Follow-up columns are filled as checkpoints come due.
 | 2026-12-13T14:14:28.845Z | riskiest | SATINU / SOL | 75/100 (high) | $7.98e-7 | $903.88 | — | — | — |
 | 2026-12-13T14:14:28.845Z | riskiest | Bang / SOL | 73/100 (high) | $9.53e-7 | $750.27 | — | — | — |
 
-## Agent's takeaway at seeding
+Rows without a link were seeded by hand on 2026-12-13, before the hourly
+job existed; they carry no pool address, so their checkpoints stay blank.
+Every row after that is recorded and followed up automatically.
 
-> Launch season: 5+ pools under 1 hour old in this scan, median risk 60/100. Most will not survive the day — patience is the edge.
+Last updated by the journal job: 2026-12-13T15:02:12.395Z. Data by CoinGecko.
