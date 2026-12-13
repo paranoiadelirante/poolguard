@@ -28,7 +28,7 @@ buy/sell flow), and produces a 0–100 risk score with a band — Healthier,
 Caution, or High risk — plus a written report explaining every factor in
 plain language, in both English and Portuguese.
 
-The dashboard is bilingual (EN/PT toggle), dark, and mobile-friendly, with
+The dashboard is bilingual (EN/PT toggle) and mobile-friendly, with
 search, minimum-liquidity and pool-age filters, and sorting by risk,
 volume, liquidity, or age. It is deliberately read-only: no wallet
 connection, no orders, no custody, and a clear "not investment advice"
@@ -73,10 +73,10 @@ detail view, demo mode, 60-second caching and error handling, and the unit
 test suite. Zero-dependency Node.js (18+) so it runs anywhere with
 `npm start`.
 
-## Links (fill in before submitting)
+## Links
 
-- Live demo: [PASTE LIVE URL OR "runs locally with npm start — see README"]
-- GitHub repo (public): [PASTE GITHUB URL]
+- Live demo: https://poolguard-theta.vercel.app/
+- GitHub repo (public): https://github.com/paranoiadelirante/poolguard
 - Demo video (≤ 3 min): [PASTE YOUTUBE/LOOM URL]
 - X / Twitter: [PASTE HANDLE]
 
