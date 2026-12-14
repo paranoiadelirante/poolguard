@@ -78,10 +78,12 @@ async function main() {
   for (const address of dueAddresses) {
     const res = await getJson(`/api/pool?address=${encodeURIComponent(address)}`);
     if (res.status === 200 && res.body.pool?.priceUsd) {
+      // onlyAddress is essential: without it, authoritative mode would
+      // mark every other due pool as disappeared (bug fixed 2026-12-14).
       signals = applyCheckpoints(
         signals,
         new Map([[address, res.body.pool.priceUsd]]),
-        { now, authoritative: true },
+        { now, authoritative: true, onlyAddress: address },
       );
     } else if (res.status === 404) {
       signals = applyCheckpoints(signals, new Map(), {

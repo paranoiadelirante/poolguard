@@ -51,9 +51,18 @@ tell them what to buy.
 
 The scoring engine is deterministic and auditable: every point in the score
 is explained from the pool's own numbers, with unit tests covering extreme,
-mid, and healthy pools. Responses are cached to respect Demo plan rate
-limits, errors (invalid key, rate limit) are surfaced clearly, and a
-clearly labeled demo mode lets anyone explore the agent without an API key.
+mid, and healthy pools. Each report also states its data confidence (how
+many of the six inputs were actually present; missing inputs are named and
+count as mid-level risk) and a plain exit check — how big a $100/$500 sale
+is next to all the money in the pool — with no price-impact model or false
+precision. The public journal records the real measurement age whenever a
+1h/6h/24h check is filled late, so a late price is never presented as the
+on-time outcome; a journal bug found and fixed on 2026-12-14 (it could mark
+other pools as disappeared while filling one pool) is disclosed in the
+journal itself, with a regression test. Responses are cached to respect
+Demo plan rate limits, errors (invalid key, rate limit) are surfaced
+clearly, and a clearly labeled demo mode lets anyone explore the agent
+without an API key.
 
 ## How it uses the CoinGecko API
 
@@ -83,8 +92,8 @@ Solana pools without custody or order execution.
 Everything: the CoinGecko onchain integration, the six-factor risk agent
 with bilingual report generation, the autonomous Daily Brief, the paper
 signal journal / Track record, the bilingual dashboard with filters and
-detail view, demo mode, 60-second caching and error handling, and the unit
-test suite (16 tests). Zero-dependency Node.js (18+) so it runs anywhere with
+detail view, demo mode, 60-second caching and error handling, data-confidence
+and exit-check reporting, and the unit test suite (31 tests, run in CI). Zero-dependency Node.js (18+) so it runs anywhere with
 `npm start`.
 
 ## Links

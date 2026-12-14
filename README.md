@@ -32,7 +32,11 @@ track, December 2026.
   Nobody has to poke it; the git history is the audit trail.
 - **Verifiable:** every sentence is computed from CoinGecko fields shown
   next to it (no external LLM, nothing invented), reports have shareable
-  links, and the track record includes pools that disappeared.
+  links, and the track record includes pools that disappeared. Each report
+  also states its **data confidence** (how many of the six inputs were
+  actually present) and a plain **exit check** — how big a $100/$500 sale
+  is next to all the money in the pool — so a thin pool reads as a
+  concrete size comparison, not an abstract score.
 - **Safe by design:** read-only. No wallet, no orders, no custody, no
   return promises. It helps people avoid traps; it does not pick winners.
 - **For other agents:** a machine-readable agent card at
@@ -130,11 +134,17 @@ PoolGuard is not just a dashboard you poke — the agent works a daily shift:
   copy-link button; opening it loads that pool's full report directly,
   even if the pool is no longer in the trending/new scan
   (`/api/pool?address=…`, CoinGecko pool-by-address endpoint).
-- **Watch flags**: beyond the six scored factors, the agent flags 1h
-  price spikes, high volume from very few unique traders (a handful of
-  wallets moving or faking the market), wash-trading patterns, and low
-  float (market cap far below FDV). Flags are warnings only — they do
-  not change the 0–100 score, so scores stay comparable over time.
+- **Watch flags**: beyond the six scored factors, the agent flags sudden
+  1h price jumps, high volume from very few unique traders (a handful of
+  wallets moving or faking the market), fake-volume patterns, and few
+  tokens actually circulating (market cap far below the headline value).
+  Flags are warnings only — they do not change the 0–100 score, so scores
+  stay comparable over time.
+- **Data confidence + exit check**: every report says how many of the six
+  score inputs were present (missing inputs count as mid-level risk and
+  are named), and compares a plain $100/$500 sale with the pool's total
+  liquidity. No price-impact model, no false precision — a size
+  comparison a first-time reader can judge.
 
 ## How CoinGecko API is used
 
@@ -223,14 +233,17 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests (25) cover the scoring engine (extreme pool → high risk, deep
+Unit tests (31, run in CI on every push) cover the scoring engine (extreme pool → high risk, deep
 calm pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), watch flags, normalization of a real-shaped
 CoinGecko onchain payload, pool-by-address lookup, the demo dataset,
 Daily Brief generation (dedupe, band counts, ordered/disjoint riskiest vs
 healthier, fresh-launch flags, share text), and the signal journal
 (once-per-day recording, checkpoint filling, disappeared pools, public
-markdown rendering).
+markdown rendering), data-confidence and exit-check honesty, late
+checkpoint labeling (a fill records its real measurement age), and a
+regression test for a journal bug fixed on 2026-12-14 that could mark
+other pools as disappeared while filling one pool by address.
 
 ## Architecture
 

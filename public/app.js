@@ -30,7 +30,7 @@ const I18N = {
     volume24h: "Volume 24h",
     age: "Pool age",
     price: "Price",
-    fdv: "FDV",
+    fdv: "Headline value (FDV)",
     marketCap: "Market cap",
     change24h: "Change 24h",
     buysSells: "Buys / sells 24h",
@@ -47,9 +47,9 @@ const I18N = {
     factors: {
       liquidity: "Liquidity depth",
       age: "Pool age",
-      turnover: "Volume / liquidity churn",
+      turnover: "Trading volume vs money in the pool",
       volatility: "Price volatility (24h)",
-      valuation: "FDV vs liquidity",
+      valuation: "Headline value vs real money in the pool",
       flow: "Buy / sell flow",
     },
     dailyBrief: "Daily brief",
@@ -66,7 +66,7 @@ const I18N = {
     briefLoading: "Agent is writing today's brief…",
     briefError: "Could not load the brief",
     journalTitle: "Track record — paper signals",
-    journalIntro: "Dogfooding, on the record: every day the agent's highlighted pools (healthier + riskiest) are recorded here with price, liquidity and risk score, then followed up at 1h / 6h / 24h. Paper tracking only — no real trades, no wallet, not financial advice. If the filter has no value, this page will show it.",
+    journalIntro: "We test our own filter in public: every day the agent's highlighted pools (healthier + riskiest) are recorded here with price, liquidity and risk score, then followed up at 1h / 6h / 24h. Paper tracking only — no real trades, no wallet, not financial advice. If the filter has no value, this page will show it.",
     journalEmpty: "No signals recorded yet. Open the Daily brief and today's highlights will be recorded automatically.",
     journalRecorded: "recorded",
     journalMeasured: "still in scan",
@@ -83,10 +83,10 @@ const I18N = {
     selectPool: "Select a pool to read the agent's full report.",
     copyLink: "Copy link to this report",
     linkCopied: "Link copied ✓",
-    flagsTitle: "Agent watch flags",
-    flagsNote: "Extra warnings from 1h momentum, trader count and float. Flags do not change the score.",
+    flagsTitle: "Extra warnings from the agent",
+    flagsNote: "Extra warnings from sudden 1h moves, how few traders there are, and how few tokens actually circulate. Warnings do not change the score.",
     journalPublic: "Public record: recorded automatically every day and followed up hourly on GitHub — the git history is the audit trail.",
-    journalCheckpoint: "checkpoints",
+    journalCheckpoint: "follow-up checks",
     poolNotFound: "That pool link could not be loaded",
     errorPrefix: "Could not load pools",
   },
@@ -121,7 +121,7 @@ const I18N = {
     volume24h: "Volume 24h",
     age: "Idade do pool",
     price: "Preço",
-    fdv: "FDV",
+    fdv: "Valor de fachada (FDV)",
     marketCap: "Valor de mercado",
     change24h: "Variação 24h",
     buysSells: "Compras / vendas 24h",
@@ -138,9 +138,9 @@ const I18N = {
     factors: {
       liquidity: "Profundidade da liquidez",
       age: "Idade do pool",
-      turnover: "Giro volume / liquidez",
+      turnover: "Volume negociado vs dinheiro no pool",
       volatility: "Volatilidade do preço (24h)",
-      valuation: "FDV vs liquidez",
+      valuation: "Valor de fachada vs dinheiro real no pool",
       flow: "Fluxo de compras / vendas",
     },
     dailyBrief: "Resumo do dia",
@@ -157,7 +157,7 @@ const I18N = {
     briefLoading: "O agente está escrevendo o resumo de hoje…",
     briefError: "Não foi possível carregar o resumo",
     journalTitle: "Histórico — sinais em papel",
-    journalIntro: "Dogfooding registrado: todo dia as pools destacadas pelo agente (mais saudáveis + mais arriscadas) são gravadas aqui com preço, liquidez e score de risco, e acompanhadas em 1h / 6h / 24h. Só acompanhamento em papel — sem trades reais, sem carteira, não é recomendação financeira. Se o filtro não tiver valor, esta página vai mostrar.",
+    journalIntro: "Testamos nosso próprio filtro em público: todo dia as pools destacadas pelo agente (mais saudáveis + mais arriscadas) são gravadas aqui com preço, liquidez e score de risco, e acompanhadas em 1h / 6h / 24h. Só acompanhamento em papel — sem trades reais, sem carteira, não é recomendação financeira. Se o filtro não tiver valor, esta página vai mostrar.",
     journalEmpty: "Nenhum sinal registrado ainda. Abra o Resumo do dia e os destaques de hoje serão registrados automaticamente.",
     journalRecorded: "registrados",
     journalMeasured: "ainda no scan",
@@ -174,10 +174,10 @@ const I18N = {
     selectPool: "Selecione um pool para ler o relatório completo do agente.",
     copyLink: "Copiar link deste relatório",
     linkCopied: "Link copiado ✓",
-    flagsTitle: "Alertas do agente",
-    flagsNote: "Avisos extras de momentum de 1h, número de traders e float. Alertas não mudam o score.",
+    flagsTitle: "Avisos extras do agente",
+    flagsNote: "Avisos extras de movimentos repentinos em 1h, de quantos traders existem e de quantos tokens realmente circulam. Avisos não mudam a nota.",
     journalPublic: "Registro público: gravado automaticamente todo dia e acompanhado de hora em hora no GitHub — o histórico do git é a auditoria.",
-    journalCheckpoint: "checkpoints",
+    journalCheckpoint: "conferências de acompanhamento",
     poolNotFound: "Não foi possível carregar o pool desse link",
     errorPrefix: "Não foi possível carregar os pools",
   },
@@ -404,6 +404,8 @@ function renderDetail() {
       <span class="band-chip chip-${band}" style="font-size:14px;padding:7px 16px">${t().bands[band]}</span>
     </div>
     <div class="verdict"><strong>${t().agentReport}:</strong> ${escapeHtml(verdict[lang])}</div>
+    ${pool.analysis.dataQuality ? `<div class="verdict">${escapeHtml(pool.analysis.dataQuality[lang])}</div>` : ""}
+    ${pool.analysis.exitCheck ? `<div class="verdict">${escapeHtml(pool.analysis.exitCheck[lang])}</div>` : ""}
     <div class="detail-grid">
       <div class="cell"><div class="k">${t().price}</div><div class="v">${fmtPrice(pool.priceUsd)}</div></div>
       <div class="cell"><div class="k">${t().change24h}</div><div class="v">${fmtChange(pool.priceChange24hPct)}</div></div>
@@ -682,9 +684,10 @@ function checkpointHtml(signal) {
   const cell = (hours) => {
     const cp = signal.checkpoints?.[hours];
     if (!cp || cp.status === "pending") return `+${hours}h —`;
-    if (cp.status === "disappeared") return `+${hours}h gone`;
-    if (cp.status === "not-in-scan") return `+${hours}h left scan`;
-    return `+${hours}h <strong class="${cp.changePct >= 0 ? "up" : "down"}">${fmtChange(cp.changePct)}</strong>`;
+    const late = cp.late ? ` (${state.lang === "pt" ? "medido com atraso, em" : "measured late, at"} +${cp.measuredAgeHours}h)` : "";
+    if (cp.status === "disappeared") return `+${hours}h ${state.lang === "pt" ? "sumiu" : "gone"}${late}`;
+    if (cp.status === "not-in-scan") return `+${hours}h ${state.lang === "pt" ? "saiu do scan" : "left scan"}`;
+    return `+${hours}h <strong class="${cp.changePct >= 0 ? "up" : "down"}">${fmtChange(cp.changePct)}</strong>${late}`;
   };
   return `<span>${t().journalCheckpoint}: ${cell(1)} · ${cell(6)} · ${cell(24)}</span>`;
 }
