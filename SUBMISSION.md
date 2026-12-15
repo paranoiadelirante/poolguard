@@ -93,7 +93,10 @@ Everything: the CoinGecko onchain integration, the six-factor risk agent
 with bilingual report generation, the autonomous Daily Brief, the paper
 signal journal / Track record, the bilingual dashboard with filters and
 detail view, demo mode, 60-second caching and error handling, data-confidence
-and exit-check reporting, and the unit test suite (33 tests). Zero-dependency Node.js (18+) so it runs anywhere with
+and exit-check reporting, a check-any-pool tool on the first screen (paste
+any Solana pool address, get the full risk report), public calibration of
+the score against real +24h outcomes per risk band (small sample labeled),
+and the unit test suite (35 tests). Zero-dependency Node.js (18+) so it runs anywhere with
 `npm start`.
 
 ## Links
