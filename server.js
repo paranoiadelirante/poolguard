@@ -12,7 +12,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPools, fetchPoolByAddress, demoPools, withAnalysis } from "./lib/pools.js";
 import { summarizeJournal } from "./lib/journal-server.js";
@@ -211,7 +211,7 @@ async function handleJournal(res) {
 async function serveStatic(pathname, res) {
   const relative = pathname === "/" ? "index.html" : pathname.slice(1);
   const filePath = normalize(join(PUBLIC_DIR, relative));
-  if (!filePath.startsWith(PUBLIC_DIR)) {
+  if (filePath !== PUBLIC_DIR && !filePath.startsWith(PUBLIC_DIR + sep)) {
     res.writeHead(403).end("Forbidden");
     return;
   }

@@ -93,7 +93,7 @@ Everything: the CoinGecko onchain integration, the six-factor risk agent
 with bilingual report generation, the autonomous Daily Brief, the paper
 signal journal / Track record, the bilingual dashboard with filters and
 detail view, demo mode, 60-second caching and error handling, data-confidence
-and exit-check reporting, and the unit test suite (31 tests). Zero-dependency Node.js (18+) so it runs anywhere with
+and exit-check reporting, and the unit test suite (33 tests). Zero-dependency Node.js (18+) so it runs anywhere with
 `npm start`.
 
 ## Links

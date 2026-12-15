@@ -123,4 +123,5 @@ test("priceChangePct guards bad data", () => {
   assert.equal(priceChangePct(0, 150), null);
   assert.equal(priceChangePct(null, 150), null);
   assert.equal(priceChangePct(100, "x"), null);
+  assert.equal(priceChangePct(100, null), null); // missing later price is not -100%
 });

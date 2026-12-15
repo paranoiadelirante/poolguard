@@ -233,7 +233,7 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests (31) cover the scoring engine (extreme pool → high risk, deep
+Unit tests (33) cover the scoring engine (extreme pool → high risk, deep
 calm pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), watch flags, normalization of a real-shaped
 CoinGecko onchain payload, pool-by-address lookup, the demo dataset,

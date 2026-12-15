@@ -107,3 +107,25 @@ test("public journal markdown discloses late fills and the fixed bug", () => {
   assert.match(markdown, /measured late at \+14h/);
   assert.match(markdown, /Corrections stay visible/);
 });
+
+test("null fields stay missing, never become real zeros", () => {
+  // Regression: Number(null) === 0 made missing liquidity read as $0
+  // (max danger), missing price change as +0.0% (calm), and data
+  // confidence claim 4 of 6 inputs present for an all-null pool.
+  const analysis = analyzePool({
+    poolCreatedAt: null, reserveInUsd: null, volume24hUsd: null,
+    fdvUsd: null, priceChange24hPct: null, buys24h: null, sells24h: null,
+  }, NOW);
+  assert.equal(analysis.score, 50); // every factor at mid-level risk
+  assert.equal(analysis.dataQuality.level, "low");
+  assert.equal(analysis.dataQuality.fieldsPresent, 0);
+  assert.match(analysis.factors[0].en, /could not be read/);
+  assert.match(analysis.factors[3].en, /unavailable/);
+});
+
+test("one-sided buy/sell flow is missing data, not 100% one way", () => {
+  const analysis = analyzePool({ ...fullPool, sells24h: null }, NOW);
+  const flow = analysis.factors.find((f) => f.key === "flow");
+  assert.equal(flow.points, 4);
+  assert.ok(analysis.dataQuality.missing.includes("buy/sell flow"));
+});

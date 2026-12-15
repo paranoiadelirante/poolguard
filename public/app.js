@@ -198,7 +198,7 @@ const I18N = {
 };
 
 const state = {
-  lang: localStorage.getItem("poolguard-lang") || "en",
+  lang: localStorage.getItem("poolguard-lang") === "pt" ? "pt" : "en",
   source: "trending",
   pools: [],
   selectedId: null,
@@ -217,6 +217,7 @@ const $ = (id) => document.getElementById(id);
 const t = () => I18N[state.lang];
 
 function fmtUsd(value) {
+  if (value === null || value === undefined || value === "") return "n/a";
   const n = Number(value);
   if (!Number.isFinite(n)) return "n/a";
   if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(2)}M`;
@@ -225,6 +226,7 @@ function fmtUsd(value) {
 }
 
 function fmtPrice(value) {
+  if (value === null || value === undefined || value === "") return "n/a";
   const n = Number(value);
   if (!Number.isFinite(n)) return "n/a";
   if (n >= 1) return `$${n.toFixed(4)}`;
@@ -240,6 +242,7 @@ function fmtAge(hours) {
 }
 
 function fmtChange(value) {
+  if (value === null || value === undefined || value === "") return "n/a";
   const n = Number(value);
   if (!Number.isFinite(n)) return "n/a";
   return `${n >= 0 ? "+" : ""}${n.toFixed(1)}%`;
@@ -319,7 +322,7 @@ function renderList() {
   }
   list.innerHTML = pools.map((pool) => {
     const { score, band, ageHours } = pool.analysis;
-    const change = Number(pool.priceChange24hPct);
+    const change = pool.priceChange24hPct === null || pool.priceChange24hPct === undefined ? null : Number(pool.priceChange24hPct);
     return `
     <button type="button" class="pool-card ${pool.id === state.selectedId ? "selected" : ""}" data-id="${escapeHtml(pool.id)}">
       <div class="score-ring band-${band}" style="--score:${score}">
@@ -332,7 +335,7 @@ function renderList() {
           <span>${t().liquidity} <strong>${fmtUsd(pool.reserveInUsd)}</strong></span>
           <span>${t().volume24h} <strong>${fmtUsd(pool.volume24hUsd)}</strong></span>
           <span>${t().price} <strong>${fmtPrice(pool.priceUsd)}</strong></span>
-          <span class="${change >= 0 ? "up" : "down"}"><strong>${fmtChange(pool.priceChange24hPct)}</strong> 24h</span>
+          <span class="${change === null || !Number.isFinite(change) ? "" : change >= 0 ? "up" : "down"}"><strong>${fmtChange(pool.priceChange24hPct)}</strong> 24h</span>
         </div>
       </div>
       <span class="band-chip chip-${band}">${t().bands[band]}</span>
@@ -752,8 +755,8 @@ function renderJournal() {
   const now = Date.now();
   const enriched = signals.map((signal) => {
     const cur = signal.address ? current.get(signal.address) : null;
-    const entry = Number(signal.entryPriceUsd);
-    const nowPrice = cur ? Number(cur.priceUsd) : null;
+    const entry = signal.entryPriceUsd === null || signal.entryPriceUsd === undefined ? NaN : Number(signal.entryPriceUsd);
+    const nowPrice = cur && cur.priceUsd !== null && cur.priceUsd !== undefined ? Number(cur.priceUsd) : null;
     const changePct =
       cur && entry > 0 && Number.isFinite(nowPrice)
         ? ((nowPrice - entry) / entry) * 100
