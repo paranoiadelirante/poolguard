@@ -95,6 +95,12 @@ const I18N = {
     journalPublic: "Public record: recorded automatically every day and followed up hourly on GitHub — the git history is the audit trail.",
     journalCheckpoint: "follow-up checks",
     poolNotFound: "That pool link could not be loaded",
+    checkLabel: "Check any Solana pool before you step in",
+    checkPlaceholder: "Paste a Solana pool address…",
+    checkButton: "Check risk",
+    checkHint: "Works for any pool, even one that is not trending. Read-only — we never touch your wallet.",
+    checkInvalid: "That does not look like a Solana pool address. Paste the full pool address (not the token name).",
+    checkLoading: "Checking that pool…",
     errorPrefix: "Could not load pools",
   },
   pt: {
@@ -193,12 +199,22 @@ const I18N = {
     journalPublic: "Registro público: gravado automaticamente todo dia e acompanhado de hora em hora no GitHub — o histórico do git é a auditoria.",
     journalCheckpoint: "conferências de acompanhamento",
     poolNotFound: "Não foi possível carregar o pool desse link",
+    checkLabel: "Confira qualquer pool da Solana antes de entrar",
+    checkPlaceholder: "Cole o endereço de um pool da Solana…",
+    checkButton: "Ver o risco",
+    checkHint: "Funciona pra qualquer pool, mesmo fora dos em tendência. Só leitura — nunca tocamos na sua carteira.",
+    checkInvalid: "Isso não parece um endereço de pool da Solana. Cole o endereço completo do pool (não o nome do token).",
+    checkLoading: "Conferindo esse pool…",
     errorPrefix: "Não foi possível carregar os pools",
   },
 };
 
 const state = {
-  lang: localStorage.getItem("poolguard-lang") === "pt" ? "pt" : "en",
+  lang: (() => {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    if (fromUrl === "pt" || fromUrl === "en") return fromUrl;
+    return localStorage.getItem("poolguard-lang") === "pt" ? "pt" : "en";
+  })(),
   source: "trending",
   pools: [],
   selectedId: null,
@@ -833,6 +849,9 @@ function setView(view) {
   $("tab-new").classList.toggle("active", view === "scanner" && state.source === "new");
   $("tab-brief").classList.toggle("active", view === "brief");
   $("tab-journal").classList.toggle("active", view === "journal");
+  for (const id of ["tab-trending", "tab-new", "tab-brief", "tab-journal"]) {
+    $(id).setAttribute("aria-selected", $(id).classList.contains("active") ? "true" : "false");
+  }
   $("scanner-layout").hidden = view !== "scanner";
   $("control-row").hidden = view !== "scanner";
   $("summary").hidden = view !== "scanner";
@@ -847,6 +866,32 @@ function setView(view) {
   }
 }
 
+
+$("pool-check").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const address = $("pool-check-input").value.trim();
+  const notice = $("notice");
+  // Solana addresses are base58, 32-44 chars. Reject names/URLs early
+  // with a plain explanation instead of a confusing server error.
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)) {
+    notice.hidden = false;
+    notice.className = "notice error";
+    notice.textContent = t().checkInvalid;
+    return;
+  }
+  notice.hidden = false;
+  notice.className = "notice";
+  notice.textContent = t().checkLoading;
+  state.sharedPoolAddress = address;
+  state.sharedPoolTried = false;
+  setView("scanner");
+  await openSharedPool();
+  if (state.pools.some((pool) => pool.address === address)) {
+    notice.hidden = true;
+    history.replaceState(null, "", `?pool=${encodeURIComponent(address)}`);
+    $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
 
 applyI18n();
 load();

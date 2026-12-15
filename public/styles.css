@@ -317,3 +317,36 @@ footer {
 .brand h1 { font-size: 34px; }
 .tab { font-size: 16px; }
 .tab.active { border-bottom-width: 4px; }
+
+/* Check-any-pool — the one action a scared buyer came for */
+.pool-check { margin-top: 26px; max-width: 760px; }
+.pool-check label {
+  display: block; font-size: 13px; font-weight: 800;
+  letter-spacing: 1.4px; text-transform: uppercase; color: #d8c9a3;
+  margin-bottom: 10px;
+}
+.pool-check-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.pool-check-row input {
+  flex: 1 1 320px; min-height: 52px; padding: 12px 14px;
+  font-size: 15px; font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--paper); border-radius: var(--radius);
+}
+.pool-check-row input:focus { outline: 3px solid #ff8a7a; outline-offset: 1px; }
+.btn-check {
+  background: var(--red); border-color: var(--red); color: #fff7ea;
+  font-size: 16px; font-weight: 800; padding: 12px 24px; min-height: 52px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.85);
+}
+.btn-check:hover { background: #8f1d16; }
+.pool-check-hint { margin: 10px 0 0; font-size: 13.5px; color: #cfc2a4; }
+@media (max-width: 640px) {
+  .tabs { overflow-x: auto; gap: 16px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; }
+  .pool-card { grid-template-columns: auto 1fr; }
+  .pool-card .band-chip { display: none; }
+  .pool-check-row input, .btn-check { flex: 1 1 100%; }
+  .summary { grid-template-columns: repeat(2, 1fr); }
+  .detail-grid { grid-template-columns: 1fr 1fr; }
+}

@@ -12,7 +12,10 @@
   <meta property="og:title" content="PoolGuard — A plain-spoken risk check for Solana long-tail pools" />
   <meta property="og:description" content="An agent that scans Solana trending + new pools, scores risk 0–100 and explains why, in English and Portuguese. Daily brief and a public track record. Data by CoinGecko." />
   <meta property="og:url" content="https://poolguard-theta.vercel.app/" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/paranoiadelirante/poolguard/main/docs/screenshots/poolguard-hero.png" />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/paranoiadelirante/poolguard/main/docs/screenshots/poolguard-hero.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%278%27 fill=%27%23211d16%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2715%27 fill=%27none%27 stroke=%27%23f5f0e6%27 stroke-width=%276%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27%23b3261e%27/%3E%3C/svg%3E" />
   <meta name="twitter:title" content="PoolGuard — Solana long-tail risk agent" />
   <meta name="twitter:description" content="Plain-spoken risk scores for Solana long-tail pools, daily brief and public paper-signal track record. Data by CoinGecko." />
   <link rel="stylesheet" href="/styles.css" />
@@ -37,6 +40,14 @@
     <p class="hero-kicker" data-i18n="heroKicker">Solana long-tail · live CoinGecko data · read-only</p>
     <h2 class="hero-headline"><span data-i18n="heroLine1">Most new tokens die within hours.</span> <em data-i18n="heroLine2">See the risk before you step in.</em></h2>
     <p class="hero-sub" data-i18n="howItWorks">The agent scans Solana's trending and newly launched pools on its own, scores each one's risk 0–100 from live CoinGecko data, explains why in plain language, writes a daily brief, and records its highlights in a public track record checked at 1h / 6h / 24h. No wallet, no orders, no custody.</p>
+    <form class="pool-check" id="pool-check">
+      <label for="pool-check-input" data-i18n="checkLabel">Check any Solana pool before you step in</label>
+      <div class="pool-check-row">
+        <input id="pool-check-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="checkPlaceholder" placeholder="Paste a Solana pool address…" />
+        <button class="btn btn-check" type="submit" data-i18n="checkButton">Check risk</button>
+      </div>
+      <p class="pool-check-hint" data-i18n="checkHint">Works for any pool, even one that is not trending. Read-only — we never touch your wallet.</p>
+    </form>
     <div class="hero-legend" aria-hidden="true">
       <span class="band-chip chip-healthier" data-i18n="legendHealthier">Healthier</span>
       <span class="band-chip chip-caution" data-i18n="legendCaution">Caution</span>
@@ -103,7 +114,7 @@
       Read-only research tool. No wallet, no orders, no custody. Risk scores are
       heuristic and this is not investment advice. Most long-tail tokens go to zero.
     </p>
-    <p>Built by Jessey in Brazil. Feedback welcome on GitHub.</p>
+    <p>Built by Jessey in Brazil. Feedback welcome on <a href="https://github.com/paranoiadelirante/poolguard" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://poolguard-theta.vercel.app/api/agent">Agent card (API)</a></p>
     <p class="updated" id="updated"></p>
   </footer>
 

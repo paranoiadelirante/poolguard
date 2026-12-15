@@ -129,6 +129,7 @@ PoolGuard is not just a dashboard you poke — the agent works a daily shift:
   record tab reads the same record via `/api/journal`. Paper only: no real
   trades, no wallet. The journal exists to prove or disprove, in public,
   whether the risk filter has value before anyone risks money.
+- **Check any pool**: paste any Solana pool address on the homepage and get its full risk report, even if it is not trending — the exact moment a buyer needs it, before stepping in.
 - **Shareable pool reports**: every report has a stable link
   (`https://poolguard-theta.vercel.app/?pool=<pool address>`) with a
   copy-link button; opening it loads that pool's full report directly,
@@ -233,7 +234,7 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests (33) cover the scoring engine (extreme pool → high risk, deep
+Unit tests (34) cover the scoring engine (extreme pool → high risk, deep
 calm pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), watch flags, normalization of a real-shaped
 CoinGecko onchain payload, pool-by-address lookup, the demo dataset,

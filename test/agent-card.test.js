@@ -19,3 +19,10 @@ test("agent card declares read-only safety", () => {
   assert.equal(card.safety.wallet, false);
   assert.equal(card.safety.investmentAdvice, false);
 });
+
+test("agent card exposes the scoring model for other agents", () => {
+  const card = agentCard();
+  assert.equal(card.scoring.factors.reduce((sum, f) => sum + f.maxPoints, 0), 100);
+  assert.equal(card.scoring.bands.length, 3);
+  assert.match(card.scoring.missingData, /never become real zeros/);
+});
