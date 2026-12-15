@@ -100,7 +100,7 @@ and exit-check reporting, and the unit test suite (31 tests). Zero-dependency No
 
 - Live demo: https://poolguard-theta.vercel.app/
 - GitHub repo (public): https://github.com/paranoiadelirante/poolguard
-- Demo video (2:31, public): https://youtu.be/UTYa4bsZ9xw
+- Demo video (2:31, public): https://youtu.be/T0-6_DVNMJg
 - X / Twitter: @AugustoJessey
 
 ## Team
@@ -130,7 +130,7 @@ https://poolguard-theta.vercel.app/
 https://github.com/paranoiadelirante/poolguard
 
 **Demo video URL (2:31, public):**
-https://youtu.be/UTYa4bsZ9xw
+https://youtu.be/T0-6_DVNMJg
 
 **X / Twitter handle:**
 @AugustoJessey

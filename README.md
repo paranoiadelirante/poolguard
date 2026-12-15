@@ -18,7 +18,7 @@ track, December 2026.
 
 **Live demo:** https://poolguard-theta.vercel.app/ (live Solana data)
 
-**Demo video (2:31):** https://youtu.be/UTYa4bsZ9xw
+**Demo video (2:31):** https://youtu.be/T0-6_DVNMJg
 
 ## For judges: the 30-second version
 
