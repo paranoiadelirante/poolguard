@@ -94,6 +94,10 @@ const I18N = {
     flagsNote: "Extra warnings from sudden 1h moves, how few traders there are, and how few tokens actually circulate. Warnings do not change the score.",
     journalPublic: "Public record: recorded automatically every day and followed up hourly on GitHub — the git history is the audit trail.",
     journalCheckpoint: "follow-up checks",
+    calibrationTitle: "Does the score work? Measured in public",
+    calibrationIntro: "The score is a fixed rule today. This table measures it against what actually happened 24h later, so the weights can be re-fit on real outcomes — not vibes.",
+    calibrationMeasured: "measured at +24h",
+    calibrationFellHalf: "fell 50% or more",
     poolNotFound: "That pool link could not be loaded",
     checkLabel: "Check any Solana pool before you step in",
     checkPlaceholder: "Paste a Solana pool address…",
@@ -198,6 +202,10 @@ const I18N = {
     flagsNote: "Avisos extras de movimentos repentinos em 1h, de quantos traders existem e de quantos tokens realmente circulam. Avisos não mudam a nota.",
     journalPublic: "Registro público: gravado automaticamente todo dia e acompanhado de hora em hora no GitHub — o histórico do git é a auditoria.",
     journalCheckpoint: "conferências de acompanhamento",
+    calibrationTitle: "O score funciona? Medido em público",
+    calibrationIntro: "Hoje o score é uma regra fixa. Esta tabela mede ele contra o que realmente aconteceu 24h depois, pra reajustar os pesos com resultado real — não com achismo.",
+    calibrationMeasured: "medidos em +24h",
+    calibrationFellHalf: "caíram 50% ou mais",
     poolNotFound: "Não foi possível carregar o pool desse link",
     checkLabel: "Confira qualquer pool da Solana antes de entrar",
     checkPlaceholder: "Cole o endereço de um pool da Solana…",
@@ -725,8 +733,19 @@ function checkpointHtml(signal) {
   return `<span>${t().journalCheckpoint}: ${cell(1)} · ${cell(6)} · ${cell(24)}</span>`;
 }
 
+function calibrationHtml(calibration) {
+  if (!calibration) return "";
+  const rows = ["healthier", "caution", "high"].map((band) => {
+    const b = calibration.bands[band];
+    if (!b || !b.recorded) return "";
+    return `<div class="stat"><div class="value">${b.measured24h}</div><div class="label">${t().bands[band]} · ${t().calibrationMeasured}${b.medianChange24hPct !== null ? ` · ${t().journalMedianChange}: ${fmtChange(b.medianChange24hPct)}` : ""} · ${b.fellHalfOrMore} ${t().calibrationFellHalf} · ${b.disappeared} ${t().journalGone}</div></div>`;
+  }).join("");
+  if (!rows) return "";
+  return `<h3>${t().calibrationTitle}</h3><p class="brief-intro">${t().calibrationIntro}</p><div class="summary brief-summary">${rows}</div>${calibration.smallSample ? `<p class="brief-none">${t().journalSmallSample} (${calibration.totalMeasured24h} +24h)</p>` : ""}`;
+}
+
 function renderServerJournal(view) {
-  const { signals, summary, updatedAt } = state.serverJournal;
+  const { signals, summary, updatedAt, calibration } = state.serverJournal;
   const statLine = (label, g) =>
     `<div class="stat"><div class="value">${g.recorded}</div><div class="label">${label} · ${t().journalRecorded} · ${g.measured24h} +24h${g.medianChange24hPct !== null ? ` · ${t().journalMedianChange}: ${fmtChange(g.medianChange24hPct)}` : ""} · ${g.disappeared} ${t().journalGone}</div></div>`;
   view.innerHTML = `
@@ -741,6 +760,7 @@ function renderServerJournal(view) {
       ${statLine(t().kindHealthier, summary.healthier)}
       ${statLine(t().kindRiskiest, summary.riskiest)}
     </div>
+    ${calibrationHtml(calibration)}
     ${signals.length < 12 ? `<p class="brief-none">${t().journalSmallSample}</p>` : ""}
     ${signals.map((signal) => `
       <article class="brief-entry">

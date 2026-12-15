@@ -15,7 +15,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPools, fetchPoolByAddress, demoPools, withAnalysis } from "./lib/pools.js";
-import { summarizeJournal } from "./lib/journal-server.js";
+import { summarizeJournal, calibrationByBand } from "./lib/journal-server.js";
 import { buildBrief } from "./lib/brief.js";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
@@ -197,6 +197,7 @@ async function handleJournal(res) {
       updatedAt: journal.updatedAt ?? null,
       signals: journal.signals ?? [],
       summary: summarizeJournal(journal.signals ?? []),
+      calibration: calibrationByBand(journal.signals ?? []),
     });
   } catch {
     return sendJson(res, 200, {

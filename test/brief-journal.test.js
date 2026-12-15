@@ -125,3 +125,14 @@ test("priceChangePct guards bad data", () => {
   assert.equal(priceChangePct(100, "x"), null);
   assert.equal(priceChangePct(100, null), null); // missing later price is not -100%
 });
+
+import { calibrationByBand } from "../lib/journal-server.js";
+test("calibration measures bands at +24h without inventing outcomes", () => {
+  const sig = (band, change, status="filled") => ({ entryBand: band, demo:false, checkpoints:{24:{status, changePct:change}} });
+  const cal = calibrationByBand([sig("healthier",-10), sig("healthier",5), sig("high",-80), sig("high",null,"disappeared"), sig("caution",-60)]);
+  assert.equal(cal.bands.healthier.measured24h, 2);
+  assert.equal(cal.bands.high.fellHalfOrMore, 1);
+  assert.equal(cal.bands.high.disappeared, 1);
+  assert.equal(cal.totalMeasured24h, 4);
+  assert.equal(cal.smallSample, true);
+});

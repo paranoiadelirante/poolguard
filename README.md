@@ -129,6 +129,11 @@ PoolGuard is not just a dashboard you poke — the agent works a daily shift:
   record tab reads the same record via `/api/journal`. Paper only: no real
   trades, no wallet. The journal exists to prove or disprove, in public,
   whether the risk filter has value before anyone risks money.
+- **Public calibration**: the Track record tab and `/api/journal` show how
+  each risk band actually did at +24h (measured count, median change, how
+  many fell 50% or more, how many disappeared). The score is a fixed rule
+  today; calibration measures it in public so weights can be re-fit on real
+  outcomes. Small samples are labeled as anecdote, not proof.
 - **Check any pool**: paste any Solana pool address on the homepage and get its full risk report, even if it is not trending — the exact moment a buyer needs it, before stepping in.
 - **Shareable pool reports**: every report has a stable link
   (`https://poolguard-theta.vercel.app/?pool=<pool address>`) with a
@@ -234,7 +239,7 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests (34) cover the scoring engine (extreme pool → high risk, deep
+Unit tests (35) cover the scoring engine (extreme pool → high risk, deep
 calm pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), watch flags, normalization of a real-shaped
 CoinGecko onchain payload, pool-by-address lookup, the demo dataset,
@@ -294,6 +299,16 @@ pools and pool-by-address lookup, the six-factor risk agent with bilingual
 explanations and watch flags, the bilingual dashboard with filters and
 detail reports, shareable pool report links, the autonomous Daily Brief,
 the paper signal journal / Track record with its hourly recording job, demo mode, caching and error handling, and the test suite.
+
+## Roadmap after the hackathon
+
+1. Re-fit score weights on the public journal once it holds dozens of
+   measured +24h outcomes per band (calibration table above), publishing
+   before/after accuracy instead of claiming a trained model early.
+2. Token-contract checks (mint/freeze authority, holder concentration)
+   and alerts for watched pools.
+3. Real usage measurement (privacy-light check counter) and a Telegram
+   bot for check-any-pool; no user or traction numbers are claimed today.
 
 ## Limitations
 
