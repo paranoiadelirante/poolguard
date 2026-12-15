@@ -1,8 +1,104 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T01:53:27.916Z",
+  "updatedAt": "2026-12-15T12:13:11.165Z",
   "note": "Public paper-signal journal. Recorded hourly by GitHub Actions (scripts/update-journal.mjs) from the live Daily Brief; checkpoints filled from CoinGecko data. First record stands, disappearing counts. Paper only, not financial advice.",
   "signals": [
+    {
+      "id": "2026-12-15:healthier:FJk9sajdc2Q4heRPPu3yLzkmf2ZByZkpiHQLv9e2bn5A",
+      "kind": "healthier",
+      "name": "FLOAT / SOL",
+      "address": "FJk9sajdc2Q4heRPPu3yLzkmf2ZByZkpiHQLv9e2bn5A",
+      "dex": "Raydium",
+      "demo": false,
+      "recordedAt": "2026-12-15T12:13:11.638Z",
+      "entryPriceUsd": 0.0013517393451321724,
+      "entryLiquidityUsd": 183746.9276,
+      "entryScore": 15,
+      "entryBand": "healthier",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-15:riskiest:3aXCnHTwMs9QqWsExjSuF4y7TeHpQgWMuWgXNuZF8naA",
+      "kind": "riskiest",
+      "name": "REACHY / SOL",
+      "address": "3aXCnHTwMs9QqWsExjSuF4y7TeHpQgWMuWgXNuZF8naA",
+      "dex": "PumpSwap",
+      "demo": false,
+      "recordedAt": "2026-12-15T12:13:11.638Z",
+      "entryPriceUsd": 2.2645011389021615e-8,
+      "entryLiquidityUsd": 13.583,
+      "entryScore": 81,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-15:riskiest:9D3qjeDHyWGk38pQPjVNnxpEF34yM45LGt7fSD3EeRYG",
+      "kind": "riskiest",
+      "name": "vrl / SOL",
+      "address": "9D3qjeDHyWGk38pQPjVNnxpEF34yM45LGt7fSD3EeRYG",
+      "dex": "Pump.fun",
+      "demo": false,
+      "recordedAt": "2026-12-15T12:13:11.638Z",
+      "entryPriceUsd": 0.000008091847013839178,
+      "entryLiquidityUsd": 7463.9598,
+      "entryScore": 76,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-15:riskiest:B713Vz75KbY7hQDDin5bmH4Mh4T6ecE959ocqrtECNQD",
+      "kind": "riskiest",
+      "name": "GrenCAT / SOL",
+      "address": "B713Vz75KbY7hQDDin5bmH4Mh4T6ecE959ocqrtECNQD",
+      "dex": "Pump.fun",
+      "demo": false,
+      "recordedAt": "2026-12-15T12:13:11.638Z",
+      "entryPriceUsd": 1.5316433915096474e-8,
+      "entryLiquidityUsd": 45.5569,
+      "entryScore": 71,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
     {
       "id": "2026-12-15:healthier:Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
       "kind": "healthier",
@@ -17,10 +113,20 @@
       "entryBand": "healthier",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.08254471436036466,
+          "changePct": 4.949670038656135,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "6": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.08254471436036466,
+          "changePct": 4.949670038656135,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "24": {
           "status": "pending"
@@ -41,10 +147,20 @@
       "entryBand": "healthier",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.7454005397200801,
+          "changePct": 2.323422167386254,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "6": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.7454005397200801,
+          "changePct": 2.323422167386254,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "24": {
           "status": "pending"
@@ -65,10 +181,20 @@
       "entryBand": "healthier",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.0074847937599991955,
+          "changePct": 6.596153614630763,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "6": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.0074847937599991955,
+          "changePct": 6.596153614630763,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "24": {
           "status": "pending"
@@ -89,10 +215,20 @@
       "entryBand": "high",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 3.193573033216174e-8,
+          "changePct": 0,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "6": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 3.193573033216174e-8,
+          "changePct": 0,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "24": {
           "status": "pending"
@@ -113,10 +249,20 @@
       "entryBand": "high",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 6.170559794794512e-7,
+          "changePct": 0,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "6": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 6.170559794794512e-7,
+          "changePct": 0,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "24": {
           "status": "pending"
@@ -137,10 +283,20 @@
       "entryBand": "high",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 2.3187398334253162e-7,
+          "changePct": 115.4879531793454,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "6": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 2.3187398334253162e-7,
+          "changePct": 115.4879531793454,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 10.3,
+          "late": true
         },
         "24": {
           "status": "pending"
@@ -177,7 +333,12 @@
           "late": true
         },
         "24": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.0074847937599991955,
+          "changePct": -32.73936508039538,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 30.5,
+          "late": true
         }
       }
     },
@@ -211,7 +372,12 @@
           "late": true
         },
         "24": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.08254471436036466,
+          "changePct": 4.283116642912709,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 30.5,
+          "late": true
         }
       }
     },
@@ -245,7 +411,12 @@
           "late": true
         },
         "24": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.0012822308206981198,
+          "changePct": -40.34819543445967,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 30.5,
+          "late": true
         }
       }
     },
@@ -279,7 +450,12 @@
           "late": true
         },
         "24": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.00003827512018948644,
+          "changePct": -33.42415118815288,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 30.5,
+          "late": true
         }
       }
     },
@@ -313,7 +489,12 @@
           "late": true
         },
         "24": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.0000016168829724829411,
+          "changePct": -34.225671795222645,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 30.5,
+          "late": true
         }
       }
     },
@@ -347,7 +528,12 @@
           "late": true
         },
         "24": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 2.604901132258421e-11,
+          "changePct": 0,
+          "filledAt": "2026-12-15T12:13:11.165Z",
+          "measuredAgeHours": 30.5,
+          "late": true
         }
       }
     },
