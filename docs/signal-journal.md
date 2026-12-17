@@ -33,22 +33,28 @@ The question this journal answers over time: do the pools the agent flags as
 *healthier* actually hold up better than the ones it flags as *riskiest*?
 Until there are dozens of measured signals, treat every row as anecdote.
 
-- Healthier picks recorded: 18 (12 measured at +24h, median -7.6%, 2 disappeared)
-- Riskiest flags recorded: 27 (18 measured at +24h, median -33.4%, 4 disappeared)
+- Healthier picks recorded: 21 (12 measured at +24h, median -7.6%, 2 disappeared)
+- Riskiest flags recorded: 30 (21 measured at +24h, median -49.9%, 4 disappeared)
 
 ## Entries
 
 | Recorded (UTC) | Kind | Pool | Risk at entry | Price at entry | Liquidity at entry | +1h | +6h | +24h |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-17T01:25:53.368Z | healthier | [jellyjelly / SOL](https://poolguard-theta.vercel.app/?pool=3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq) | 10/100 (healthier) | $0.06796 | $4.06M | — | — | — |
+| 2026-12-17T01:25:53.368Z | healthier | [PENGUIN / SOL](https://poolguard-theta.vercel.app/?pool=DRAf8QxQY86h7yeHdo9GytXAF6GoTTT8oZjknwXV6dCS) | 13/100 (healthier) | $0.000689 | $142.3k | — | — | — |
+| 2026-12-17T01:25:53.368Z | healthier | [TRUMP / USDC](https://poolguard-theta.vercel.app/?pool=3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9) | 14/100 (healthier) | $0.78288 | $3.27M | — | — | — |
+| 2026-12-17T01:25:53.368Z | riskiest | [DOOROC / SOL](https://poolguard-theta.vercel.app/?pool=5Pm46Mp8SYhntDQH7Eb1cGuWmX2mXJmzuB1cde6FFTXi) | 78/100 (high) | $2.48e-7 | $683.83 | — | — | — |
+| 2026-12-17T01:25:53.368Z | riskiest | [X402 moon / SOL](https://poolguard-theta.vercel.app/?pool=p8sdGZyVztjUezgmqV46QJktqohWpMkwSCkDf8QWLyJ) | 71/100 (high) | $3.20e-7 | $331.41 | — | — | — |
+| 2026-12-17T01:25:53.368Z | riskiest | [togi / SOL](https://poolguard-theta.vercel.app/?pool=4rf1P2Geb39vy2CM5jTFjMNrLAHFo9eGFAZK8LYtPywW) | 71/100 (high) | $0.00000251 | $985.93 | — | — | — |
 | 2026-12-16T09:52:21.107Z | healthier | [PENGUIN / SOL](https://poolguard-theta.vercel.app/?pool=DRAf8QxQY86h7yeHdo9GytXAF6GoTTT8oZjknwXV6dCS) | 15/100 (healthier) | $0.000630 | $136.9k | -4.2% ($0.000604, measured late at +10.1h) | -4.2% ($0.000604, measured late at +10.1h) | — |
 | 2026-12-16T09:52:21.107Z | healthier | [Pnut / SOL](https://poolguard-theta.vercel.app/?pool=4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i) | 17/100 (healthier) | $0.01017 | $1.11M | -22.9% ($0.00784, measured late at +10.1h) | -22.9% ($0.00784, measured late at +10.1h) | — |
 | 2026-12-16T09:52:21.107Z | healthier | [GTR / USDC](https://poolguard-theta.vercel.app/?pool=6tgpinsu1Mj5tr6c3HE8BXCGa1jfTtX86jGWYouKwrtV) | 18/100 (healthier) | $0.07212 | $1.00M | +2.3% ($0.07376, measured late at +10.1h) | +2.3% ($0.07376, measured late at +10.1h) | — |
 | 2026-12-16T09:52:21.107Z | riskiest | [HORIZON / SOL](https://poolguard-theta.vercel.app/?pool=GBKguDhwsmTHQcnmFYpwfE1MMKmWuyS79GxM2EKQbSJp) | 86/100 (high) | $0.0000510 | $0.19 | -98.0% ($0.00000100, measured late at +10.1h) | -98.0% ($0.00000100, measured late at +10.1h) | — |
 | 2026-12-16T09:52:21.107Z | riskiest | [dumsday / SOL](https://poolguard-theta.vercel.app/?pool=9H8Ymg1tNQ5KWzWGHgkm9PgXqR8pof1hBh5hcSXsgQNr) | 73/100 (high) | $0.0000460 | $0.01 | -31.3% ($0.0000316, measured late at +10.1h) | -31.3% ($0.0000316, measured late at +10.1h) | — |
 | 2026-12-16T09:52:21.107Z | riskiest | [MADPAN / SOL](https://poolguard-theta.vercel.app/?pool=J3qsdB1C9ePzmNaYfe5rfNcyJa5F7sPK7xf8yvpf4Jck) | 71/100 (high) | $5.90e-8 | $128.70 | -94.1% ($3.48e-9, measured late at +10.1h) | -94.1% ($3.48e-9, measured late at +10.1h) | — |
-| 2026-12-15T21:44:08.549Z | riskiest | [cayenne / SOL](https://poolguard-theta.vercel.app/?pool=oRuhDzQWbEgtZf81Tn7TEb8EVoMze6j3JRoDvn79hok) | 75/100 (high) | $9.03e-8 | $73.06 | -93.5% ($5.86e-9, measured late at +12.1h) | -93.5% ($5.86e-9, measured late at +12.1h) | — |
-| 2026-12-15T21:44:08.549Z | riskiest | [CATIA82 / SOL](https://poolguard-theta.vercel.app/?pool=C4AEMHtACpezqcMeofKhTGgoVV6LzUitqSSK7C1BQkZW) | 74/100 (high) | $0.00000182 | $1.4k | -86.9% ($2.38e-7, measured late at +12.1h) | -86.9% ($2.38e-7, measured late at +12.1h) | — |
-| 2026-12-15T21:44:08.549Z | riskiest | [SOL / SOL](https://poolguard-theta.vercel.app/?pool=9xfNdVVStPHp3kvMrQCJwErasa25YKH25EeDbUeZGvuR) | 73/100 (high) | $9.01e-7 | $713.63 | -89.9% ($9.07e-8, measured late at +12.1h) | -89.9% ($9.07e-8, measured late at +12.1h) | — |
+| 2026-12-15T21:44:08.549Z | riskiest | [cayenne / SOL](https://poolguard-theta.vercel.app/?pool=oRuhDzQWbEgtZf81Tn7TEb8EVoMze6j3JRoDvn79hok) | 75/100 (high) | $9.03e-8 | $73.06 | -93.5% ($5.86e-9, measured late at +12.1h) | -93.5% ($5.86e-9, measured late at +12.1h) | -93.5% ($5.86e-9, measured late at +27.7h) |
+| 2026-12-15T21:44:08.549Z | riskiest | [CATIA82 / SOL](https://poolguard-theta.vercel.app/?pool=C4AEMHtACpezqcMeofKhTGgoVV6LzUitqSSK7C1BQkZW) | 74/100 (high) | $0.00000182 | $1.4k | -86.9% ($2.38e-7, measured late at +12.1h) | -86.9% ($2.38e-7, measured late at +12.1h) | -86.9% ($2.38e-7, measured late at +27.7h) |
+| 2026-12-15T21:44:08.549Z | riskiest | [SOL / SOL](https://poolguard-theta.vercel.app/?pool=9xfNdVVStPHp3kvMrQCJwErasa25YKH25EeDbUeZGvuR) | 73/100 (high) | $9.01e-7 | $713.63 | -89.9% ($9.07e-8, measured late at +12.1h) | -89.9% ($9.07e-8, measured late at +12.1h) | -89.9% ($9.07e-8, measured late at +27.7h) |
 | 2026-12-15T18:47:06.564Z | healthier | [ZEC / SOL](https://poolguard-theta.vercel.app/?pool=2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C) | 13/100 (healthier) | $616.0580 | $2.64M | +2.3% ($629.9396) | -1.5% ($606.7597, measured late at +15.1h) | +2.4% ($630.8223) |
 | 2026-12-15T18:47:06.564Z | healthier | [Punch / SOL](https://poolguard-theta.vercel.app/?pool=A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq) | 15/100 (healthier) | $0.00132 | $253.4k | -3.3% ($0.00127) | -2.8% ($0.00128, measured late at +15.1h) | -22.3% ($0.00102) |
 | 2026-12-15T18:47:06.564Z | riskiest | [$ABU / SOL](https://poolguard-theta.vercel.app/?pool=2LqM5QG25KznMH1p546HgJPz321vt8zMSmZZtdn3qDUo) | 73/100 (high) | $7.92e-7 | $178.05 | -73.1% ($2.13e-7) | -73.1% ($2.13e-7, measured late at +15.1h) | -73.1% ($2.13e-7) |
@@ -90,4 +96,4 @@ Rows without a link were seeded by hand on 2026-12-13, before the hourly
 job existed; they carry no pool address, so their checkpoints stay blank.
 Every row after that is recorded and followed up automatically.
 
-Last updated by the journal job: 2026-12-16T19:56:55.595Z. Data by CoinGecko.
+Last updated by the journal job: 2026-12-17T01:25:52.194Z. Data by CoinGecko.
