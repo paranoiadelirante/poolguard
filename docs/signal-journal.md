@@ -33,17 +33,21 @@ The question this journal answers over time: do the pools the agent flags as
 *healthier* actually hold up better than the ones it flags as *riskiest*?
 Until there are dozens of measured signals, treat every row as anecdote.
 
-- Healthier picks recorded: 23 (15 measured at +24h, median -7.6%, 2 disappeared)
-- Riskiest flags recorded: 36 (24 measured at +24h, median -49.9%, 4 disappeared)
+- Healthier picks recorded: 24 (15 measured at +24h, median -7.6%, 2 disappeared)
+- Riskiest flags recorded: 39 (24 measured at +24h, median -49.9%, 4 disappeared)
 
 ## Entries
 
 | Recorded (UTC) | Kind | Pool | Risk at entry | Price at entry | Liquidity at entry | +1h | +6h | +24h |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-17T15:50:12.689Z | healthier | [Punch / SOL](https://poolguard-theta.vercel.app/?pool=A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq) | 15/100 (healthier) | $0.000891 | $213.0k | — | — | — |
-| 2026-12-17T15:50:12.689Z | riskiest | [QM / SOL](https://poolguard-theta.vercel.app/?pool=4zTctvbPEncgeuZrdncV1w6j1ZpaS5bFtvnGWGDM9MRt) | 75/100 (high) | $8.44e-7 | $670.37 | — | — | — |
-| 2026-12-17T15:50:12.689Z | riskiest | [MCH / SOL](https://poolguard-theta.vercel.app/?pool=FF6VFvETP16bqMg31SZJ41a8w712nBeQqy2NRD3EDNoG) | 71/100 (high) | $3.53e-8 | $29.12 | — | — | — |
-| 2026-12-17T15:50:12.689Z | riskiest | [ANCHR / SOL](https://poolguard-theta.vercel.app/?pool=7pAk7wPFXwZKsUjG2q25nAk83VMo7uBq3K5NRDab7eqj) | 71/100 (high) | $1.20e-7 | $203.62 | — | — | — |
+| 2026-12-17T20:35:37.413Z | healthier | [Pnut / SOL](https://poolguard-theta.vercel.app/?pool=4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i) | 12/100 (healthier) | $0.00701 | $953.7k | — | — | — |
+| 2026-12-17T20:35:37.413Z | riskiest | [appleman / SOL](https://poolguard-theta.vercel.app/?pool=9fP6xBSJJhiFHZFE4AspUgHjALsy8xzeH8zs8d7Cuzz4) | 74/100 (high) | $0.00000166 | $1.3k | — | — | — |
+| 2026-12-17T20:35:37.413Z | riskiest | [QSD / SOL](https://poolguard-theta.vercel.app/?pool=9RTBE1or9hbvA6ek7eJPFGN5fYWQcXsYE8D8C3pxvpTB) | 72/100 (high) | $0.00000433 | $3.4k | — | — | — |
+| 2026-12-17T20:35:37.413Z | riskiest | [Claudia / SOL](https://poolguard-theta.vercel.app/?pool=6LuEUggYDmtu158UToEu4MxJzi17NRXeRUEdU6EQm9QV) | 71/100 (high) | $3.25e-7 | $400.81 | — | — | — |
+| 2026-12-17T15:50:12.689Z | healthier | [Punch / SOL](https://poolguard-theta.vercel.app/?pool=A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq) | 15/100 (healthier) | $0.000891 | $213.0k | -4.3% ($0.000853, measured late at +4.8h) | — | — |
+| 2026-12-17T15:50:12.689Z | riskiest | [QM / SOL](https://poolguard-theta.vercel.app/?pool=4zTctvbPEncgeuZrdncV1w6j1ZpaS5bFtvnGWGDM9MRt) | 75/100 (high) | $8.44e-7 | $670.37 | +0.0% ($8.44e-7, measured late at +4.8h) | — | — |
+| 2026-12-17T15:50:12.689Z | riskiest | [MCH / SOL](https://poolguard-theta.vercel.app/?pool=FF6VFvETP16bqMg31SZJ41a8w712nBeQqy2NRD3EDNoG) | 71/100 (high) | $3.53e-8 | $29.12 | +0.0% ($3.53e-8, measured late at +4.8h) | — | — |
+| 2026-12-17T15:50:12.689Z | riskiest | [ANCHR / SOL](https://poolguard-theta.vercel.app/?pool=7pAk7wPFXwZKsUjG2q25nAk83VMo7uBq3K5NRDab7eqj) | 71/100 (high) | $1.20e-7 | $203.62 | +191.7% ($3.49e-7, measured late at +4.8h) | — | — |
 | 2026-12-17T08:29:42.291Z | healthier | [CLAUDIA / SOL](https://poolguard-theta.vercel.app/?pool=Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr) | 15/100 (healthier) | $0.01073 | $475.7k | +7.4% ($0.01153, measured late at +7.3h) | +7.4% ($0.01153) | — |
 | 2026-12-17T08:29:42.291Z | riskiest | [福咩咩 / SOL](https://poolguard-theta.vercel.app/?pool=EuxbWRg756QtVrwu9bkqM2RLE8a4tnMV9G3WMbMQoQAj) | 86/100 (high) | $0.0000427 | $0.17 | -87.7% ($0.00000526, measured late at +7.3h) | -87.7% ($0.00000526) | — |
 | 2026-12-17T08:29:42.291Z | riskiest | [PS2FEEL / SOL](https://poolguard-theta.vercel.app/?pool=3vcS19m4DnZ7RgpkdBrweqobUqe37HMQ3ZUDWGMgQaZa) | 75/100 (high) | $6.04e-7 | $481.86 | +0.0% ($6.04e-7, measured late at +7.3h) | +0.0% ($6.04e-7) | — |
@@ -104,4 +108,4 @@ Rows without a link were seeded by hand on 2026-12-13, before the hourly
 job existed; they carry no pool address, so their checkpoints stay blank.
 Every row after that is recorded and followed up automatically.
 
-Last updated by the journal job: 2026-12-17T15:50:11.835Z. Data by CoinGecko.
+Last updated by the journal job: 2026-12-17T20:35:36.309Z. Data by CoinGecko.

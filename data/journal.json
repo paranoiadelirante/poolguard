@@ -1,8 +1,104 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T15:50:11.835Z",
+  "updatedAt": "2026-12-17T20:35:36.309Z",
   "note": "Public paper-signal journal. Recorded hourly by GitHub Actions (scripts/update-journal.mjs) from the live Daily Brief; checkpoints filled from CoinGecko data. First record stands, disappearing counts. Paper only, not financial advice.",
   "signals": [
+    {
+      "id": "2026-12-17:healthier:4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i",
+      "kind": "healthier",
+      "name": "Pnut / SOL",
+      "address": "4AZRPNEfCJ7iw28rJu5aUyeQhYcvdcNm8cswyL51AY9i",
+      "dex": "Raydium",
+      "demo": false,
+      "recordedAt": "2026-12-17T20:35:37.413Z",
+      "entryPriceUsd": 0.007007294101536031,
+      "entryLiquidityUsd": 953714.176,
+      "entryScore": 12,
+      "entryBand": "healthier",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-17:riskiest:9fP6xBSJJhiFHZFE4AspUgHjALsy8xzeH8zs8d7Cuzz4",
+      "kind": "riskiest",
+      "name": "appleman / SOL",
+      "address": "9fP6xBSJJhiFHZFE4AspUgHjALsy8xzeH8zs8d7Cuzz4",
+      "dex": "Pump.fun",
+      "demo": false,
+      "recordedAt": "2026-12-17T20:35:37.413Z",
+      "entryPriceUsd": 0.0000016629170948648962,
+      "entryLiquidityUsd": 1318.58826845319,
+      "entryScore": 74,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-17:riskiest:9RTBE1or9hbvA6ek7eJPFGN5fYWQcXsYE8D8C3pxvpTB",
+      "kind": "riskiest",
+      "name": "QSD / SOL",
+      "address": "9RTBE1or9hbvA6ek7eJPFGN5fYWQcXsYE8D8C3pxvpTB",
+      "dex": "Pump.fun",
+      "demo": false,
+      "recordedAt": "2026-12-17T20:35:37.413Z",
+      "entryPriceUsd": 0.000004331599702640265,
+      "entryLiquidityUsd": 3395.62601532409,
+      "entryScore": 72,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "2026-12-17:riskiest:6LuEUggYDmtu158UToEu4MxJzi17NRXeRUEdU6EQm9QV",
+      "kind": "riskiest",
+      "name": "Claudia / SOL",
+      "address": "6LuEUggYDmtu158UToEu4MxJzi17NRXeRUEdU6EQm9QV",
+      "dex": "Pump.fun",
+      "demo": false,
+      "recordedAt": "2026-12-17T20:35:37.413Z",
+      "entryPriceUsd": 3.251650696818087e-7,
+      "entryLiquidityUsd": 400.8075,
+      "entryScore": 71,
+      "entryBand": "high",
+      "checkpoints": {
+        "1": {
+          "status": "pending"
+        },
+        "6": {
+          "status": "pending"
+        },
+        "24": {
+          "status": "pending"
+        }
+      }
+    },
     {
       "id": "2026-12-17:healthier:A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
       "kind": "healthier",
@@ -17,7 +113,12 @@
       "entryBand": "healthier",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 0.0008532471663978624,
+          "changePct": -4.254231846240235,
+          "filledAt": "2026-12-17T20:35:36.309Z",
+          "measuredAgeHours": 4.8,
+          "late": true
         },
         "6": {
           "status": "pending"
@@ -41,7 +142,12 @@
       "entryBand": "high",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 8.437232280847982e-7,
+          "changePct": 0,
+          "filledAt": "2026-12-17T20:35:36.309Z",
+          "measuredAgeHours": 4.8,
+          "late": true
         },
         "6": {
           "status": "pending"
@@ -65,7 +171,12 @@
       "entryBand": "high",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 3.534140369161426e-8,
+          "changePct": 0,
+          "filledAt": "2026-12-17T20:35:36.309Z",
+          "measuredAgeHours": 4.8,
+          "late": true
         },
         "6": {
           "status": "pending"
@@ -89,7 +200,12 @@
       "entryBand": "high",
       "checkpoints": {
         "1": {
-          "status": "pending"
+          "status": "filled",
+          "priceUsd": 3.49423413234753e-7,
+          "changePct": 191.65720909045675,
+          "filledAt": "2026-12-17T20:35:36.309Z",
+          "measuredAgeHours": 4.8,
+          "late": true
         },
         "6": {
           "status": "pending"
