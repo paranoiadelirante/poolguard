@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { fetchPools, fetchPoolByAddress, demoPools, withAnalysis, scoutScan } from "./lib/pools.js";
 import { sellabilityCheck } from "./lib/winner-ideas.js";
 import { summarizeJournal, calibrationByBand } from "./lib/journal-server.js";
+import { summarizePaperBot, calibrationReport, PAPER_RULES } from "./lib/paper-bot.js";
 import { buildBrief } from "./lib/brief.js";
 import { fetchTokenChecks } from "./lib/token-checks.js";
 
@@ -205,6 +206,7 @@ async function handleJournal(res) {
       signals: journal.signals ?? [],
       summary: summarizeJournal(journal.signals ?? []),
       calibration: calibrationByBand(journal.signals ?? []),
+      calibrationReport: calibrationReport(journal.signals ?? []),
     });
   } catch {
     return sendJson(res, 200, {
@@ -214,6 +216,22 @@ async function handleJournal(res) {
       summary: summarizeJournal([]),
     });
   }
+}
+
+async function handlePaperBot(res) {
+  let ledger = { updatedAt: null, positions: [] };
+  let signals = [];
+  try { ledger = JSON.parse(await readFile(join(ROOT, "data", "paper-bot.json"), "utf8")); } catch {}
+  try { signals = JSON.parse(await readFile(join(ROOT, "data", "journal.json"), "utf8")).signals ?? []; } catch {}
+  const positions = ledger.positions ?? [];
+  return sendJson(res, 200, {
+    mode: "paper-only",
+    updatedAt: ledger.updatedAt ?? null,
+    rules: PAPER_RULES,
+    summary: summarizePaperBot(positions),
+    calibration: calibrationReport(signals),
+    positions,
+  });
 }
 
 async function serveStatic(pathname, res) {
@@ -247,6 +265,7 @@ const server = createServer(async (req, res) => {
   if (url.pathname === "/api/brief") return handleBrief(url, req, res);
   if (url.pathname === "/api/pool") return handlePool(url, res);
   if (url.pathname === "/api/journal") return handleJournal(res);
+  if (url.pathname === "/api/paper-bot") return handlePaperBot(res);
   if (url.pathname === "/api/agent") {
     const { agentCard } = await import("./lib/agent-card.js");
     return sendJson(res, 200, agentCard(`http://${req.headers.host}`));

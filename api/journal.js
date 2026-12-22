@@ -4,6 +4,7 @@
 // latest committed version. Read-only, paper tracking, not advice.
 import journalData from "../data/journal.json" with { type: "json" };
 import { summarizeJournal, calibrationByBand } from "../lib/journal-server.js";
+import { calibrationReport } from "../lib/paper-bot.js";
 
 export default function handler(req, res) {
   res.status(200).json({
@@ -12,5 +13,6 @@ export default function handler(req, res) {
     signals: journalData.signals ?? [],
     summary: summarizeJournal(journalData.signals ?? []),
     calibration: calibrationByBand(journalData.signals ?? []),
+    calibrationReport: calibrationReport(journalData.signals ?? []),
   });
 }

@@ -134,6 +134,30 @@ PoolGuard is not just a dashboard you poke — the agent works a daily shift:
   many fell 50% or more, how many disappeared). The score is a fixed rule
   today; calibration measures it in public so weights can be re-fit on real
   outcomes. Small samples are labeled as anecdote, not proof.
+  `/api/paper-bot` adds the richer report: every band at 1h/6h/24h,
+  monotonicity (does higher risk actually mean worse outcomes?), and a
+  hard gate — weights are only re-fit at 30+ measured +24h outcomes
+  per band, published before/after.
+- **Paper bot** (`/api/paper-bot`, Track record tab,
+  [`docs/paper-bot.md`](docs/paper-bot.md)): the dogfooding answer to
+  "would exiting before it dies actually work?" A fictional $1,000
+  bankroll trades $100 simulated positions under two explicit rules —
+  healthier pools, and dip-recovery after a brutal drop only when the
+  exit is still real (deep-enough pool, real volume and sells) — with
+  automatic simulated exits (liquidity −30%, price −25%, risk score
+  +15, take-profit +60%, trailing stop, 24h max hold, disappeared =
+  −100%) and conservative slippage + fees charged on every trade.
+  The hourly job commits every position to
+  [`data/paper-bot.json`](data/paper-bot.json), wins and losses alike,
+  and the published verdict labels insufficient sample (< 30 closed)
+  and negative expectancy instead of spinning them. No wallet, no
+  orders, no real money.
+- **Telegram bot, code ready** ([`docs/telegram-bot.md`](docs/telegram-bot.md)):
+  `/check`, `/brief`, `/paper` via a secret-checked webhook
+  (`api/telegram.js`). Dormant until the owner creates the bot with
+  @BotFather and sets env secrets himself; push exit alerts need a
+  chat-id store that is deliberately not built without an explicit
+  product/privacy decision.
 - **Check any pool**: paste any Solana pool address on the homepage and get its full risk report, even if it is not trending — the exact moment a buyer needs it, before stepping in.
 - **Shareable pool reports**: every report has a stable link
   (`https://poolguard-theta.vercel.app/?pool=<pool address>`) with a
@@ -251,7 +275,7 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests (50) cover the scoring engine (extreme pool → high risk, deep
+Unit tests (62) cover the scoring engine (extreme pool → high risk, deep
 calm pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), watch flags, normalization of a real-shaped
 CoinGecko onchain payload, pool-by-address lookup, the demo dataset,
@@ -275,6 +299,10 @@ lib/winner-ideas.js  Exit alerts/watchlist triggers, reasoning trail, liquidity 
 lib/brief.js       Daily Brief generation (deterministic, grounded in data)
 lib/journal.js     Paper signal journal: recording, follow-up, summary
 lib/journal-server.js  Public journal: checkpoints, summary, markdown
+lib/paper-bot.js    Paper bot: entry rules, automatic exits, costs, calibration
+lib/telegram.js     Telegram bot commands/formatting (dormant until owner setup)
+data/paper-bot.json   The public paper-bot ledger (committed by the job)
+scripts/update-paper-bot.mjs  Hourly paper-bot job (mark, exit, open)
 data/journal.json  The public paper-signal record (committed by the job)
 scripts/update-journal.mjs  Hourly journal job (record + fill checkpoints)
 docs/journal-automation.md  How the hourly journal job is scheduled
@@ -304,6 +332,8 @@ curl "https://poolguard-theta.vercel.app/api/pool?address=<pool address>"
   report by address (shareable `?pool=` links, journal follow-up)
 - `GET /api/journal` → the public paper-signal record with checkpoints
   and summary (same data as `data/journal.json`)
+- `GET /api/paper-bot` → paper-bot rules, positions, expectancy,
+  verdict and rich calibration (same data as `data/paper-bot.json`)
 
 ## What was built for the hackathon
 
@@ -326,8 +356,10 @@ the paper signal journal / Track record with its hourly recording job, demo mode
    step-by-step reasoning trail, read-only liquidity range guidance,
    survival/sellability checks, and signal-scout triage. Still
    read-only: no wallet, no orders, no custody, no liquidity provided.
-3. Real usage measurement (privacy-light check counter) and a Telegram
-   bot for check-any-pool; no user or traction numbers are claimed today.
+3. Real usage measurement (privacy-light check counter); Telegram bot
+   code is ready and waiting on owner switch-on
+   ([`docs/telegram-bot.md`](docs/telegram-bot.md)); no user or
+   traction numbers are claimed today.
 
 ## Limitations
 

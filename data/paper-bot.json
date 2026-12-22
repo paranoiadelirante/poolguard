@@ -1,0 +1,132 @@
+{
+  "note": "Public paper-bot ledger. Fictional $1,000 bankroll, $100 simulated positions, automatic exits, slippage and fees charged. Updated hourly by GitHub Actions (scripts/update-paper-bot.mjs) from live CoinGecko data via the PoolGuard deployment. No wallet, no orders, no real money. Not financial advice.",
+  "positions": [
+    {
+      "id": "2026-12-22T18:healthy:CpsMssqi3P9VMvNqxrdWVbSBCwyUHbGgNcrw7MorBq3g",
+      "strategy": "healthy",
+      "name": "GRIFFAIN / SOL",
+      "address": "CpsMssqi3P9VMvNqxrdWVbSBCwyUHbGgNcrw7MorBq3g",
+      "dex": "Raydium",
+      "status": "open",
+      "openedAt": "2026-12-22T18:50:22.749Z",
+      "entryPriceUsd": 0.009625876217529803,
+      "entryReserveUsd": 1183652.4667,
+      "entryScore": 6,
+      "positionUsd": 100,
+      "entrySlippagePct": 0.016896851535957685,
+      "entryFeePct": 0.25,
+      "peakPriceUsd": 0.009625876217529803,
+      "lastPriceUsd": 0.009625876217529803,
+      "lastReserveUsd": 1183652.4667,
+      "lastScore": 6,
+      "lastCheckedAt": "2026-12-22T18:50:22.749Z",
+      "exit": null,
+      "entryNote": {
+        "en": "Paper entry (healthy): score 6/100, $1,183,652 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
+        "pt": "Entrada no papel (saudável): nota 6/100, US$ 1.183.652 no pool, sobreviveu ao primeiro dia, volume real. Testando se a faixa saudável com saída automática vence segurar."
+      }
+    },
+    {
+      "id": "2026-12-22T18:healthy:Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      "strategy": "healthy",
+      "name": "CLAUDIA / SOL",
+      "address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      "dex": "PumpSwap",
+      "status": "open",
+      "openedAt": "2026-12-22T18:50:22.749Z",
+      "entryPriceUsd": 0.009266045450859378,
+      "entryReserveUsd": 455526.9745,
+      "entryScore": 12,
+      "positionUsd": 100,
+      "entrySlippagePct": 0.04390519358804733,
+      "entryFeePct": 0.25,
+      "peakPriceUsd": 0.009266045450859378,
+      "lastPriceUsd": 0.009266045450859378,
+      "lastReserveUsd": 455526.9745,
+      "lastScore": 12,
+      "lastCheckedAt": "2026-12-22T18:50:22.749Z",
+      "exit": null,
+      "entryNote": {
+        "en": "Paper entry (healthy): score 12/100, $455,527 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
+        "pt": "Entrada no papel (saudável): nota 12/100, US$ 455.527 no pool, sobreviveu ao primeiro dia, volume real. Testando se a faixa saudável com saída automática vence segurar."
+      }
+    },
+    {
+      "id": "2026-12-22T18:healthy:Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+      "strategy": "healthy",
+      "name": "USELESS / SOL",
+      "address": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+      "dex": "Raydium",
+      "status": "open",
+      "openedAt": "2026-12-22T18:50:22.749Z",
+      "entryPriceUsd": 0.10548555858381552,
+      "entryReserveUsd": 2575052.9277,
+      "entryScore": 15,
+      "positionUsd": 100,
+      "entrySlippagePct": 0.0077668306483563085,
+      "entryFeePct": 0.25,
+      "peakPriceUsd": 0.10548555858381552,
+      "lastPriceUsd": 0.10548555858381552,
+      "lastReserveUsd": 2575052.9277,
+      "lastScore": 15,
+      "lastCheckedAt": "2026-12-22T18:50:22.749Z",
+      "exit": null,
+      "entryNote": {
+        "en": "Paper entry (healthy): score 15/100, $2,575,053 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
+        "pt": "Entrada no papel (saudável): nota 15/100, US$ 2.575.053 no pool, sobreviveu ao primeiro dia, volume real. Testando se a faixa saudável com saída automática vence segurar."
+      }
+    },
+    {
+      "id": "2026-12-22T18:healthy:E616WShkSjxnyToCExYLhNWxyYraFqs1RTQz1gZ9ZDUk",
+      "strategy": "healthy",
+      "name": "testicle / SOL",
+      "address": "E616WShkSjxnyToCExYLhNWxyYraFqs1RTQz1gZ9ZDUk",
+      "dex": "PumpSwap",
+      "status": "open",
+      "openedAt": "2026-12-22T18:50:22.749Z",
+      "entryPriceUsd": 0.0003697512546940315,
+      "entryReserveUsd": 125547.377,
+      "entryScore": 16,
+      "positionUsd": 100,
+      "entrySlippagePct": 0.15930241218818933,
+      "entryFeePct": 0.25,
+      "peakPriceUsd": 0.0003697512546940315,
+      "lastPriceUsd": 0.0003697512546940315,
+      "lastReserveUsd": 125547.377,
+      "lastScore": 16,
+      "lastCheckedAt": "2026-12-22T18:50:22.749Z",
+      "exit": null,
+      "entryNote": {
+        "en": "Paper entry (healthy): score 16/100, $125,547 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
+        "pt": "Entrada no papel (saudável): nota 16/100, US$ 125.547 no pool, sobreviveu ao primeiro dia, volume real. Testando se a faixa saudável com saída automática vence segurar."
+      }
+    },
+    {
+      "id": "2026-12-22T18:healthy:Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+      "strategy": "healthy",
+      "name": "mihao / SOL",
+      "address": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+      "dex": "PumpSwap",
+      "status": "open",
+      "openedAt": "2026-12-22T18:50:22.749Z",
+      "entryPriceUsd": 0.0046943861560777705,
+      "entryReserveUsd": 264768.8639,
+      "entryScore": 17,
+      "positionUsd": 100,
+      "entrySlippagePct": 0.07553758287663975,
+      "entryFeePct": 0.25,
+      "peakPriceUsd": 0.0046943861560777705,
+      "lastPriceUsd": 0.0046943861560777705,
+      "lastReserveUsd": 264768.8639,
+      "lastScore": 17,
+      "lastCheckedAt": "2026-12-22T18:50:22.749Z",
+      "exit": null,
+      "entryNote": {
+        "en": "Paper entry (healthy): score 17/100, $264,769 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
+        "pt": "Entrada no papel (saudável): nota 17/100, US$ 264.769 no pool, sobreviveu ao primeiro dia, volume real. Testando se a faixa saudável com saída automática vence segurar."
+      }
+    }
+  ],
+  "updatedAt": "2026-12-22T18:50:22.749Z",
+  "version": 1
+}

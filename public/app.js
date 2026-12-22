@@ -130,6 +130,10 @@ const I18N = {
     scoutAvoid: "Avoid", scoutWatch: "Watch", scoutInteresting: "Worth a look",
     scanNow: "The scan, right now", lastCheck: "Last check",
     qCanSell: "Can you sell?", qSurvived: "Did it survive?", qLiquidity: "If you provide liquidity", qExitPlan: "Your exit plan",
+    paperTitle: "Paper bot — simulated trading, public ledger",
+    paperIntro: "Fictional $1,000 bankroll, $100 simulated positions, automatic exits (liquidity -30%, price -25%, risk +15, trailing stop, 24h max), slippage and fees charged. Two rules tested: healthier pools, and dip-recovery after a brutal drop only when the exit is still real. No wallet, no real money — if the rules lose, this page shows it.",
+    paperOpen: "open", paperClosed: "closed", paperWins: "wins", paperPnl: "paper PnL", paperExpectancy: "expectancy/trade",
+    paperEmpty: "No paper positions yet — the bot opens only when a pool meets the rules. It runs hourly.",
   },
   pt: {
     tagline: "Uma checagem de risco direta, sem enrolação, pras pools long-tail da Solana",
@@ -262,6 +266,10 @@ const I18N = {
     scoutAvoid: "Evitar", scoutWatch: "Observar", scoutInteresting: "Vale olhar",
     scanNow: "A varredura, agora", lastCheck: "Última conferência",
     qCanSell: "Dá pra vender?", qSurvived: "Sobreviveu?", qLiquidity: "Se você fornecer liquidez", qExitPlan: "Seu plano de saída",
+    paperTitle: "Bot papel — operação simulada, registro público",
+    paperIntro: "Banca fictícia de US$ 1.000, posições simuladas de US$ 100, saídas automáticas (liquidez -30%, preço -25%, risco +15, stop móvel, máx. 24h), slippage e taxas cobrados. Duas regras testadas: pools mais saudáveis e recuperação após queda brutal só quando a saída ainda é real. Sem carteira, sem dinheiro real — se as regras perderem, esta página mostra.",
+    paperOpen: "abertas", paperClosed: "fechadas", paperWins: "vitórias", paperPnl: "resultado no papel", paperExpectancy: "expectativa/operação",
+    paperEmpty: "Nenhuma posição no papel ainda — o bot só abre quando um pool cumpre as regras. Ele roda de hora em hora.",
   },
 };
 
@@ -281,6 +289,7 @@ const state = {
   brief: null,
   briefMode: null,
   serverJournal: null,
+  paperBot: null,
   scout: null,
   watchCurrent: {},
   sharedPoolAddress: new URLSearchParams(location.search).get("pool"),
@@ -803,6 +812,43 @@ function currentPoolIndex() {
   return index;
 }
 
+async function loadPaperBot() {
+  try {
+    const response = await fetch("/api/paper-bot");
+    const body = await response.json();
+    if (response.ok && body.summary) {
+      state.paperBot = body;
+      if (state.view === "journal") renderJournal();
+    }
+  } catch { /* older deployment: section simply stays absent */ }
+}
+
+function paperBotHtml() {
+  const bot = state.paperBot;
+  if (!bot) return "";
+  const s = bot.summary;
+  const money = (v) => `${v < 0 ? "-" : ""}$${Math.abs(v).toFixed(2)}`;
+  const verdict = state.lang === "pt" ? s.verdict.pt : s.verdict.en;
+  const positions = (bot.positions ?? []).slice(0, 10).map((p) => `
+      <article class="brief-entry">
+        <div class="score-ring band-${p.entryScore >= 65 ? "high" : p.entryScore >= 40 ? "caution" : "healthier"}"><div>${p.entryScore ?? "—"}<small>${t().riskScore}</small></div></div>
+        <div class="brief-entry-main">
+          <div class="pool-name">${p.address ? `<a href="?pool=${encodeURIComponent(p.address)}">${escapeHtml(p.name)}</a>` : escapeHtml(p.name)}</div>
+          <div class="pool-meta">${escapeHtml(p.strategy)} · ${new Date(p.openedAt).toLocaleString(state.lang === "pt" ? "pt-BR" : "en-US")} · ${escapeHtml(p.status)}${p.exit ? ` · ${escapeHtml(p.exit.reason)}` : ""}</div>
+          <div class="pool-numbers"><span>${t().journalEntry} <strong>${fmtPrice(p.entryPriceUsd)}</strong></span>${p.exit ? `<span class="${p.exit.netChangePct >= 0 ? "up" : "down"}"><strong>${fmtChange(p.exit.netChangePct)} (${money(p.exit.pnlUsd)})</strong></span>` : ""}</div>
+        </div>
+      </article>`).join("");
+  return `<h3>${t().paperTitle}</h3><p class="brief-intro">${t().paperIntro}</p>
+    <div class="summary brief-summary">
+      <div class="stat"><div class="value">${s.open}</div><div class="label">${t().paperOpen}</div></div>
+      <div class="stat"><div class="value">${s.closed}</div><div class="label">${t().paperClosed} · ${s.wins} ${t().paperWins}</div></div>
+      <div class="stat"><div class="value">${money(s.totalPnlUsd)}</div><div class="label">${t().paperPnl}</div></div>
+      <div class="stat"><div class="value">${s.expectancyUsdPerTrade === null ? "n/a" : money(s.expectancyUsdPerTrade)}</div><div class="label">${t().paperExpectancy}</div></div>
+    </div>
+    <p class="brief-none">${escapeHtml(verdict)}</p>
+    ${positions || `<p class="brief-none">${t().paperEmpty}</p>`}`;
+}
+
 async function loadServerJournal() {
   try {
     const response = await fetch("/api/journal");
@@ -855,6 +901,7 @@ function renderServerJournal(view) {
       ${statLine(t().kindHealthier, summary.healthier)}
       ${statLine(t().kindRiskiest, summary.riskiest)}
     </div>
+    ${paperBotHtml()}
     ${calibrationHtml(calibration)}
     ${signals.length < 12 ? `<p class="brief-none">${t().journalSmallSample}</p>` : ""}
     ${signals.map((signal) => `
@@ -980,6 +1027,7 @@ function setView(view) {
   if (view === "journal") {
     renderJournal();
     loadServerJournal();
+    loadPaperBot();
     if (!state.brief) loadBrief();
   }
 }
