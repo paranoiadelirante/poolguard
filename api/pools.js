@@ -1,5 +1,5 @@
 // Vercel serverless version of GET /api/pools (same logic as server.js).
-import { fetchPools, demoPools, withAnalysis } from "../lib/pools.js";
+import { fetchPools, demoPools, withAnalysis, scoutScan } from "../lib/pools.js";
 
 const CACHE_MS = 60_000;
 const cache = new Map();
@@ -18,6 +18,7 @@ export default async function handler(req, res) {
       notice:
         "DEMO MODE: sample data, not real pools. Add COINGECKO_API_KEY for live Solana data from CoinGecko.",
       pools: withAnalysis(demoPools(source)),
+      scout: scoutScan(withAnalysis(demoPools(source))),
     });
   }
 
@@ -28,7 +29,7 @@ export default async function handler(req, res) {
 
   try {
     const pools = withAnalysis(await fetchPools(source, apiKey));
-    const body = { mode: "live", source, fetchedAt: new Date().toISOString(), pools };
+    const body = { mode: "live", source, fetchedAt: new Date().toISOString(), pools, scout: scoutScan(pools) };
     cache.set(source, { at: Date.now(), body });
     return res.status(200).json(body);
   } catch (error) {

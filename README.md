@@ -251,7 +251,7 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests (41) cover the scoring engine (extreme pool → high risk, deep
+Unit tests (50) cover the scoring engine (extreme pool → high risk, deep
 calm pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), watch flags, normalization of a real-shaped
 CoinGecko onchain payload, pool-by-address lookup, the demo dataset,
@@ -271,6 +271,7 @@ api/               Vercel serverless versions of the API endpoints
 lib/pools.js       CoinGecko Onchain client, response normalization, demo data
 lib/agent.js       Risk-scoring engine + bilingual report generation
 lib/token-checks.js  Token contract checks via read-only Solana RPC
+lib/winner-ideas.js  Exit alerts/watchlist triggers, reasoning trail, liquidity range guidance, survival/sellability, signal scout (read-only)
 lib/brief.js       Daily Brief generation (deterministic, grounded in data)
 lib/journal.js     Paper signal journal: recording, follow-up, summary
 lib/journal-server.js  Public journal: checkpoints, summary, markdown
@@ -318,8 +319,13 @@ the paper signal journal / Track record with its hourly recording job, demo mode
 1. Re-fit score weights on the public journal once it holds dozens of
    measured +24h outcomes per band (calibration table above), publishing
    before/after accuracy instead of claiming a trained model early.
-2. Alerts for watched pools (token-contract checks — mint/freeze
-   authority and holder concentration — shipped after the hackathon).
+2. ~~Alerts for watched pools~~ — shipped after the hackathon, together
+   with token-contract checks (mint/freeze authority, holder
+   concentration, drain test) and an original implementation of the
+   winning track's ideas: browser watchlist with exit alerts,
+   step-by-step reasoning trail, read-only liquidity range guidance,
+   survival/sellability checks, and signal-scout triage. Still
+   read-only: no wallet, no orders, no custody, no liquidity provided.
 3. Real usage measurement (privacy-light check counter) and a Telegram
    bot for check-any-pool; no user or traction numbers are claimed today.
 

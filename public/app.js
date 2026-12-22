@@ -109,6 +109,18 @@ const I18N = {
     tokenChecksNote: "Read straight from Solana (read-only): can someone create more tokens, freeze accounts, or do a few accounts hold most of the supply? These warnings do not change the score.",
     tokenChecksLoading: "Checking the token contract on Solana…",
     errorPrefix: "Could not load pools",
+    watchlist: "Watchlist · exit alerts",
+    watchTitle: "Watchlist — exit alerts",
+    watchIntro: "Pools you chose to watch, saved only in this browser. On every refresh we compare each one with the snapshot from when you added it and alert you here if the money in the pool drops 30%, the price falls 25%, or the risk score rises 15 points. No wallet, no orders — the alert tells you, the decision stays yours. No alert does not mean safe.",
+    watchEmpty: "Nothing watched yet. Open a pool report and tap “Watch this pool”.",
+    watchAdd: "Watch this pool",
+    watchRemove: "Stop watching",
+    watchSince: "watching since",
+    watchNoAlert: "No exit trigger fired since you added it. That is not a safety guarantee.",
+    watchNotify: "Enable browser notifications",
+    reasoningTitle: "How the agent reached this score",
+    winnerTitle: "Exit, survival and liquidity — plain checks",
+    scoutTitle: "Signal scout",
   },
   pt: {
     tagline: "Uma checagem de risco direta, sem enrolação, pras pools long-tail da Solana",
@@ -220,6 +232,18 @@ const I18N = {
     tokenChecksNote: "Lido direto da Solana (só leitura): alguém pode criar mais tokens, congelar contas, ou poucas contas detêm a maior parte da oferta? Esses avisos não mudam a nota.",
     tokenChecksLoading: "Conferindo o contrato do token na Solana…",
     errorPrefix: "Não foi possível carregar os pools",
+    watchlist: "Vigiados · alertas de saída",
+    watchTitle: "Vigiados — alertas de saída",
+    watchIntro: "Pools que você escolheu vigiar, salvos só neste navegador. A cada atualização comparamos cada um com a foto de quando você adicionou e alertamos aqui se o dinheiro no pool cair 30%, o preço cair 25%, ou a nota de risco subir 15 pontos. Sem carteira, sem ordens — o alerta avisa, a decisão continua sua. Sem alerta não significa seguro.",
+    watchEmpty: "Nada vigiado ainda. Abra o relatório de um pool e toque em “Vigiar este pool”.",
+    watchAdd: "Vigiar este pool",
+    watchRemove: "Parar de vigiar",
+    watchSince: "vigiando desde",
+    watchNoAlert: "Nenhum gatilho de saída disparou desde que você adicionou. Isso não é garantia de segurança.",
+    watchNotify: "Ativar notificações do navegador",
+    reasoningTitle: "Como o agente chegou a esta nota",
+    winnerTitle: "Saída, sobrevivência e liquidez — checagens diretas",
+    scoutTitle: "Scout de sinais",
   },
 };
 
@@ -239,6 +263,8 @@ const state = {
   brief: null,
   briefMode: null,
   serverJournal: null,
+  scout: null,
+  watchCurrent: {},
   sharedPoolAddress: new URLSearchParams(location.search).get("pool"),
   sharedPoolTried: false,
 };
@@ -340,7 +366,8 @@ function renderSummary() {
     <div class="stat"><div class="value danger">${counts.high}</div><div class="label">${t().highRisk}</div></div>
     <div class="stat"><div class="value warn">${counts.caution}</div><div class="label">${t().caution}</div></div>
     <div class="stat"><div class="value ok">${counts.healthier}</div><div class="label">${t().healthier}</div></div>
-    <div class="stat"><div class="value">${median}</div><div class="label">${t().medianScore} (0–100)</div></div>`;
+    <div class="stat"><div class="value">${median}</div><div class="label">${t().medianScore} (0–100)</div></div>
+    ${state.scout ? `<div class="stat"><div class="value">${state.scout.counts.interesting}</div><div class="label">${t().scoutTitle}: ${escapeHtml(state.scout[state.lang])}</div></div>` : ""}`;
 }
 
 function renderList() {
@@ -469,6 +496,12 @@ function renderDetail() {
     <div class="verdict"><strong>${t().agentReport}:</strong> ${escapeHtml(verdict[lang])}</div>
     ${pool.analysis.dataQuality ? `<div class="verdict">${escapeHtml(pool.analysis.dataQuality[lang])}</div>` : ""}
     ${pool.analysis.exitCheck ? `<div class="verdict">${escapeHtml(pool.analysis.exitCheck[lang])}</div>` : ""}
+    ${pool.analysis.signal ? `<h3 class="brief-h3">${t().winnerTitle}</h3>
+    <div class="verdict">${escapeHtml(pool.analysis.signal[lang])}</div>
+    <div class="verdict">${escapeHtml(pool.analysis.survival[lang])}</div>
+    <div class="verdict">${escapeHtml(pool.analysis.sellability[lang])}</div>
+    <div class="verdict">${escapeHtml(pool.analysis.liquidityGuide[lang])}</div>
+    <div class="verdict">${escapeHtml(pool.analysis.exitPlan[lang])}</div>` : ""}
     <div class="detail-grid">
       <div class="cell"><div class="k">${t().price}</div><div class="v">${fmtPrice(pool.priceUsd)}</div></div>
       <div class="cell"><div class="k">${t().change24h}</div><div class="v">${fmtChange(pool.priceChange24hPct)}</div></div>
@@ -498,15 +531,21 @@ function renderDetail() {
       ? `<div class="verdict">${escapeHtml(pool.tokenChecks[lang])}</div>
          ${(pool.tokenChecks.checks ?? []).map((check) => `<div class="verdict flag-${check.severity}">${escapeHtml(check[lang])}</div>`).join("")}`
       : `<div class="verdict">${pool.demo ? escapeHtml(lang === "pt" ? "Dado de demonstração: sem contrato real pra conferir." : "Demo data: no real contract to check.") : t().tokenChecksLoading}</div>`}
+    ${pool.analysis.reasoning ? `<h3 class="brief-h3">${t().reasoningTitle}</h3>
+    <p class="brief-none">${escapeHtml(pool.analysis.reasoning[lang])}</p>
+    ${pool.analysis.reasoning.steps.map((step) => `<div class="verdict flag-${step.severity}">${step.step}. ${escapeHtml(step[lang])}</div>`).join("")}
+    <div class="verdict">${escapeHtml(pool.analysis.reasoning.counterfactual[lang])}</div>` : ""}
     ${flags.length ? `
     <h3 class="brief-h3">${t().flagsTitle}</h3>
     <p class="brief-none">${t().flagsNote}</p>
     ${flags.map((flag) => `<div class="verdict flag-${flag.severity}">${escapeHtml(flag[lang])}</div>`).join("")}` : ""}
     <p class="detail-actions">
       <button id="copy-pool-link" class="btn" type="button">${t().copyLink}</button>
+      <button id="watch-pool" class="btn" type="button">${isWatched(pool.address) ? t().watchRemove : t().watchAdd}</button>
       ${geckoUrl ? `<a href="${geckoUrl}" target="_blank" rel="noreferrer">${t().viewOnGeckoTerminal}</a>` : ""}
     </p>
   `;
+  $("watch-pool").addEventListener("click", () => { toggleWatch(pool); renderDetail(); });
   $("copy-pool-link").addEventListener("click", async (event) => {
     const link = poolShareUrl(pool);
     try {
@@ -539,6 +578,7 @@ async function load(force = false) {
     const body = await response.json();
     if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
     state.pools = body.pools;
+    state.scout = body.scout ?? null;
     state.mode = body.mode;
     state.fetchedAt = body.fetchedAt;
     state.cached = Boolean(body.cached);
@@ -569,6 +609,7 @@ $("tab-trending").addEventListener("click", () => setSource("trending"));
 $("tab-new").addEventListener("click", () => setSource("new"));
 $("tab-brief").addEventListener("click", () => setView("brief"));
 $("tab-journal").addEventListener("click", () => setView("journal"));
+$("tab-watch").addEventListener("click", () => setView("watch"));
 $("refresh").addEventListener("click", () => {
   if (state.view === "journal") { loadServerJournal(); loadBrief(true); }
   else if (state.view === "brief") loadBrief(true);
@@ -581,6 +622,7 @@ $("lang-toggle").addEventListener("click", () => {
   renderAll();
   if (state.view === "brief") renderBrief();
   if (state.view === "journal") renderJournal();
+  if (state.view === "watch") renderWatch();
 });
 for (const id of ["search", "min-liquidity", "sort", "only-new"]) {
   $(id).addEventListener("input", () => { renderList(); renderDetail(); });
@@ -897,7 +939,8 @@ function setView(view) {
   $("tab-new").classList.toggle("active", view === "scanner" && state.source === "new");
   $("tab-brief").classList.toggle("active", view === "brief");
   $("tab-journal").classList.toggle("active", view === "journal");
-  for (const id of ["tab-trending", "tab-new", "tab-brief", "tab-journal"]) {
+  $("tab-watch").classList.toggle("active", view === "watch");
+  for (const id of ["tab-trending", "tab-new", "tab-brief", "tab-journal", "tab-watch"]) {
     $(id).setAttribute("aria-selected", $(id).classList.contains("active") ? "true" : "false");
   }
   $("scanner-layout").hidden = view !== "scanner";
@@ -905,6 +948,8 @@ function setView(view) {
   $("summary").hidden = view !== "scanner";
   $("brief-view").hidden = view !== "brief";
   $("journal-view").hidden = view !== "journal";
+  $("watch-view").hidden = view !== "watch";
+  if (view === "watch") renderWatch();
   if (view === "brief" && !state.brief) loadBrief();
   if (view === "brief") renderBrief();
   if (view === "journal") {
@@ -940,6 +985,108 @@ $("pool-check").addEventListener("submit", async (event) => {
     $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 });
+
+// ---------------------------------------------------------------------------
+// Watchlist + exit alerts (winner idea: act, don't just inform).
+// Saved only in this browser (localStorage). Snapshot at add time;
+// compared on every render/refresh with the same thresholds the
+// server publishes in analysis.exitPlan.triggers. In-page alerts,
+// optional browser Notification. No wallet, no orders.
+// ---------------------------------------------------------------------------
+const WATCH_KEY = "poolguard-watchlist-v1";
+function loadWatch() {
+  try { const v = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]"); return Array.isArray(v) ? v : []; }
+  catch { return []; }
+}
+function saveWatch(list) { localStorage.setItem(WATCH_KEY, JSON.stringify(list.slice(0, 50))); }
+function isWatched(address) { return loadWatch().some((w) => w.address === address); }
+function toggleWatch(pool) {
+  const list = loadWatch();
+  if (list.some((w) => w.address === pool.address)) {
+    saveWatch(list.filter((w) => w.address !== pool.address));
+  } else {
+    list.unshift({
+      address: pool.address, name: pool.name, demo: Boolean(pool.demo),
+      addedAt: new Date().toISOString(),
+      snapshot: pool.analysis.exitPlan?.snapshot ?? {
+        priceUsd: Number(pool.priceUsd) || null,
+        reserveInUsd: Number(pool.reserveInUsd) || null,
+        score: pool.analysis.score, band: pool.analysis.band,
+      },
+      triggers: pool.analysis.exitPlan?.triggers ?? { liquidityDropPct: 30, priceDropPct: 25, scoreRisePoints: 15 },
+    });
+    saveWatch(list);
+  }
+}
+function exitAlertsFor(watched, current) {
+  // Same rules as lib/winner-ideas.js evaluateExitAlerts (tested there).
+  const alerts = [];
+  if (!current) return alerts;
+  const lang = state.lang;
+  const drop = (from, to) => (from > 0 && to !== null && to !== undefined ? ((from - to) / from) * 100 : null);
+  const liq = drop(watched.snapshot.reserveInUsd, Number(current.reserveInUsd));
+  if (liq !== null && liq >= watched.triggers.liquidityDropPct) {
+    alerts.push(lang === "pt"
+      ? `Alerta de saída: o dinheiro no pool caiu ${liq.toFixed(0)}% desde que você começou a vigiar. A saída está encolhendo — decida agora, não depois.`
+      : `Exit alert: money in the pool fell ${liq.toFixed(0)}% since you started watching. The exit is getting smaller — decide now, not later.`);
+  }
+  const price = drop(watched.snapshot.priceUsd, Number(current.priceUsd));
+  if (price !== null && price >= watched.triggers.priceDropPct) {
+    alerts.push(lang === "pt"
+      ? `Alerta de saída: o preço caiu ${price.toFixed(0)}% desde que você começou a vigiar.`
+      : `Exit alert: price fell ${price.toFixed(0)}% since you started watching.`);
+  }
+  if (current.analysis.score - watched.snapshot.score >= watched.triggers.scoreRisePoints) {
+    alerts.push(lang === "pt"
+      ? `Alerta de saída: a nota de risco subiu de ${watched.snapshot.score} pra ${current.analysis.score}/100.`
+      : `Exit alert: risk score rose from ${watched.snapshot.score} to ${current.analysis.score}/100.`);
+  }
+  return alerts;
+}
+async function refreshWatchCurrent(list) {
+  for (const w of list) {
+    if (state.pools.some((p) => p.address === w.address) || state.watchCurrent[w.address]) continue;
+    try {
+      const r = await fetch(`/api/pool?address=${encodeURIComponent(w.address)}`);
+      if (r.ok) { const body = await r.json(); state.watchCurrent[w.address] = body.pool; }
+    } catch { /* offline: show snapshot only, no invented current */ }
+  }
+  if (state.view === "watch") renderWatch(false);
+}
+function renderWatch(fetchMissing = true) {
+  const view = $("watch-view");
+  const list = loadWatch();
+  if (fetchMissing && list.length) refreshWatchCurrent(list);
+  view.innerHTML = `
+    <div class="brief-head"><div>
+      <h2>${t().watchTitle}</h2><p class="brief-intro">${t().watchIntro}</p>
+    </div>
+    ${"Notification" in window && Notification.permission === "default" ? `<button id="watch-notify" class="btn" type="button">${t().watchNotify}</button>` : ""}
+    </div>
+    ${list.length ? list.map((w) => {
+      const current = state.pools.find((p) => p.address === w.address) ?? state.watchCurrent[w.address] ?? null;
+      const alerts = exitAlertsFor(w, current);
+      if (alerts.length && "Notification" in window && Notification.permission === "granted") {
+        new Notification(`PoolGuard — ${w.name}`, { body: alerts[0] });
+      }
+      return `<article class="brief-entry">
+        <div class="score-ring band-${current?.analysis.band ?? w.snapshot.band}"><div>${current?.analysis.score ?? w.snapshot.score}<small>${t().riskScore}</small></div></div>
+        <div class="brief-entry-main">
+          <div class="pool-name"><a href="?pool=${encodeURIComponent(w.address)}">${escapeHtml(w.name)}</a>${w.demo ? " · DEMO" : ""}</div>
+          <div class="pool-meta">${t().watchSince} ${new Date(w.addedAt).toLocaleString(state.lang === "pt" ? "pt-BR" : "en-US")} · ${t().liquidity} ${fmtUsd(w.snapshot.reserveInUsd)} → ${current ? fmtUsd(current.reserveInUsd) : "n/a"} · ${t().price} ${fmtPrice(w.snapshot.priceUsd)} → ${current ? fmtPrice(current.priceUsd) : "n/a"}</div>
+          ${alerts.length ? alerts.map((a) => `<div class="verdict flag-danger">${escapeHtml(a)}</div>`).join("") : `<p class="brief-none">${t().watchNoAlert}</p>`}
+          <button class="btn btn-ghost" type="button" data-unwatch="${escapeHtml(w.address)}">${t().watchRemove}</button>
+        </div>
+      </article>`;
+    }).join("") : `<div class="empty">${t().watchEmpty}</div>`}`;
+  view.querySelectorAll("[data-unwatch]").forEach((btn) => btn.addEventListener("click", () => {
+    saveWatch(loadWatch().filter((w) => w.address !== btn.dataset.unwatch));
+    renderWatch(false);
+  }));
+  const notifyBtn = $("watch-notify");
+  if (notifyBtn) notifyBtn.addEventListener("click", () => Notification.requestPermission().then(() => renderWatch(false)));
+}
+
 
 applyI18n();
 load();

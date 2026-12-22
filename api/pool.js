@@ -3,6 +3,7 @@
 // (?pool=<address>) and the journal job's checkpoint follow-up.
 import { fetchPoolByAddress, demoPools, withAnalysis } from "../lib/pools.js";
 import { fetchTokenChecks } from "../lib/token-checks.js";
+import { sellabilityCheck } from "../lib/winner-ideas.js";
 
 const CACHE_MS = 60_000;
 const cache = new Map();
@@ -41,6 +42,7 @@ export default async function handler(req, res) {
   try {
     const pool = withAnalysis([await fetchPoolByAddress(address, apiKey)])[0];
     pool.tokenChecks = await fetchTokenChecks(pool.baseToken?.address, fetch, undefined, pool);
+    pool.analysis.sellability = sellabilityCheck(pool, pool.tokenChecks);
     const body = { mode: "live", fetchedAt: new Date().toISOString(), pool };
     cache.set(address, { at: Date.now(), body });
     return res.status(200).json(body);
