@@ -140,6 +140,42 @@ test("concentration falls back to the next endpoint when the first rate-limits",
   assert.ok(seen.some((s) => s.includes("publicnode") && s.includes("getTokenLargestAccounts")));
 });
 
+test("concentration falls back to getProgramAccounts when largest-accounts is rate-limited everywhere", async () => {
+  const amountB64 = (n) => {
+    const bytes = new Uint8Array(8);
+    new DataView(bytes.buffer).setBigUint64(0, BigInt(n), true);
+    return Buffer.from(bytes).toString("base64");
+  };
+  const fakeFetch = async (url, options) => {
+    const { method } = JSON.parse(options.body);
+    if (method === "getAccountInfo") {
+      return {
+        ok: true,
+        json: async () => ({
+          result: { value: { ...mintAccount(), owner: "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb" } },
+        }),
+      };
+    }
+    if (method === "getTokenLargestAccounts") return { ok: false, status: 429 };
+    assert.equal(method, "getProgramAccounts");
+    return {
+      ok: true,
+      json: async () => ({
+        result: [600000, 300000, 100000].map((n) => ({
+          account: { data: [amountB64(n), "base64"] },
+        })),
+      }),
+    };
+  };
+  const result = await fetchTokenChecks(MINT, fakeFetch, undefined, {
+    reserveInUsd: "10000", fdvUsd: "100000",
+  });
+  assert.equal(result.concentration.top1Pct, 60);
+  assert.equal(result.concentration.top10Pct, 100);
+  const drain = result.checks.find((c) => c.key === "drain-test");
+  assert.equal(drain.multiple, 6);
+});
+
 test("drain test compares largest account paper value with pool liquidity", () => {
   const concentration = { top1Pct: 60, top10Pct: 90, accountsChecked: 2 };
   const drain = drainTest(concentration, { reserveInUsd: "10000", fdvUsd: "100000" });
