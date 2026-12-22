@@ -2,10 +2,11 @@ name: Signal journal
 
 # Hourly paper-signal journal: records the Daily Brief highlights and
 # fills +1h/+6h/+24h checkpoints into data/journal.json +
-# docs/signal-journal.md, committing the result so the history is
-# public and auditable. Free on public repositories. No secrets: the
-# job reads the live PoolGuard deployment, which holds the CoinGecko
-# key server-side.
+# docs/signal-journal.md, and runs the paper bot into
+# data/paper-bot.json + docs/paper-bot.md, committing the result so
+# the history is public and auditable. Free on public repositories.
+# No secrets: the job reads the live PoolGuard deployment, which
+# holds the CoinGecko key server-side.
 
 on:
   schedule:
@@ -29,14 +30,16 @@ jobs:
           node-version: 20
       - name: Record signals and fill checkpoints
         run: node scripts/update-journal.mjs
-      - name: Commit journal update
+      - name: Run paper bot
+        run: node scripts/update-paper-bot.mjs
+      - name: Commit journal and paper bot update
         run: |
-          if git diff --quiet -- data/journal.json docs/signal-journal.md; then
-            echo "No journal changes."
+          if git diff --quiet -- data/journal.json docs/signal-journal.md data/paper-bot.json docs/paper-bot.md; then
+            echo "No journal or paper bot changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/journal.json docs/signal-journal.md
-          git commit -m "journal: record signals and fill checkpoints"
+          git add data/journal.json docs/signal-journal.md data/paper-bot.json docs/paper-bot.md
+          git commit -m "journal: record signals, fill checkpoints, run paper bot"
           git push
