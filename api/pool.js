@@ -40,7 +40,7 @@ export default async function handler(req, res) {
 
   try {
     const pool = withAnalysis([await fetchPoolByAddress(address, apiKey)])[0];
-    pool.tokenChecks = await fetchTokenChecks(pool.baseToken?.address);
+    pool.tokenChecks = await fetchTokenChecks(pool.baseToken?.address, fetch, undefined, pool);
     const body = { mode: "live", fetchedAt: new Date().toISOString(), pool };
     cache.set(address, { at: Date.now(), body });
     return res.status(200).json(body);

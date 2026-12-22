@@ -151,7 +151,10 @@ PoolGuard is not just a dashboard you poke — the agent works a daily shift:
   more tokens (mint authority), can someone freeze accounts so they
   cannot sell (freeze authority), and how much of the supply the 10
   largest token accounts hold (accounts, not people — a pool vault
-  counts as one, and the report says so). If the RPC cannot answer a
+  counts as one, and the report says so), plus a drain test: the largest
+  account's paper value next to the money actually in the pool. Each
+  check falls back across public RPC endpoints when one rate-limits.
+  If the RPC cannot answer a
   check, the report says "could not check"; unknown is never shown as
   safe. Checks are warnings next to the report and do not change the
   0–100 score.

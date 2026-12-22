@@ -5,6 +5,7 @@ import {
   holderConcentration,
   buildTokenChecks,
   fetchTokenChecks,
+  drainTest,
 } from "../lib/token-checks.js";
 
 const MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
@@ -91,7 +92,6 @@ test("fetchTokenChecks calls RPC per method and builds checks", async () => {
   assert.deepEqual(methods, [
     "getAccountInfo",
     "getTokenLargestAccounts",
-    "getTokenSupply",
   ]);
   assert.equal(result.status, "checked");
   assert.equal(result.mintAddress, MINT);
@@ -118,4 +118,48 @@ test("fetchTokenChecks never throws and never calls unknown safe", async () => {
   const invalid = await fetchTokenChecks("not an address!", async () => { called = true; });
   assert.equal(invalid.status, "unavailable");
   assert.equal(called, false);
+});
+
+test("concentration falls back to the next endpoint when the first rate-limits", async () => {
+  const seen = [];
+  const fakeFetch = async (url, options) => {
+    const { method } = JSON.parse(options.body);
+    seen.push(`${url} ${method}`);
+    if (method === "getAccountInfo") {
+      return { ok: true, json: async () => ({ result: { value: mintAccount() } }) };
+    }
+    if (url.includes("mainnet-beta")) return { ok: false, status: 429 };
+    return { ok: true, json: async () => ({ result: { value: [{ amount: "600000" }] } }) };
+  };
+  const result = await fetchTokenChecks(MINT, fakeFetch);
+  const check = result.checks.find((c) => c.key === "holder-concentration");
+  assert.equal(check.severity, "danger");
+  assert.equal(check.top1Pct, 60);
+  assert.ok(seen.some((s) => s.includes("publicnode") && s.includes("getTokenLargestAccounts")));
+});
+
+test("drain test compares largest account paper value with pool liquidity", () => {
+  const concentration = { top1Pct: 60, top10Pct: 90, accountsChecked: 2 };
+  const drain = drainTest(concentration, { reserveInUsd: "10000", fdvUsd: "100000" });
+  assert.equal(drain.top1PaperUsd, 60000);
+  assert.equal(drain.multiple, 6);
+  assert.equal(drainTest(concentration, { reserveInUsd: null, fdvUsd: 100 }), null);
+  assert.equal(drainTest(null, { reserveInUsd: 100, fdvUsd: 100 }), null);
+
+  const built = buildTokenChecks({
+    mint: parseMintAccount(mintAccount()),
+    largestAccounts: [{ amount: "600000" }, { amount: "300000" }],
+    poolContext: { reserveInUsd: "10000", fdvUsd: "100000" },
+  });
+  const check = built.checks.find((c) => c.key === "drain-test");
+  assert.equal(check.severity, "danger");
+  assert.match(check.en, /Drain test/);
+  assert.match(check.pt, /Teste de drenagem/);
+  assert.match(check.pt, /cofre do próprio pool/);
+
+  const noContext = buildTokenChecks({
+    mint: parseMintAccount(mintAccount()),
+    largestAccounts: [{ amount: "1000" }],
+  });
+  assert.equal(noContext.checks.find((c) => c.key === "drain-test"), undefined);
 });

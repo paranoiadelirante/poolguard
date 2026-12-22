@@ -173,7 +173,7 @@ async function handlePool(url, res) {
   }
   try {
     const pool = withAnalysis([await fetchPoolByAddress(address, API_KEY)])[0];
-    pool.tokenChecks = await fetchTokenChecks(pool.baseToken?.address);
+    pool.tokenChecks = await fetchTokenChecks(pool.baseToken?.address, fetch, undefined, pool);
     const body = { mode: "live", fetchedAt: new Date().toISOString(), pool };
     poolCache.set(address, { at: Date.now(), body });
     return sendJson(res, 200, body);
