@@ -128,6 +128,7 @@ test("concentration falls back to the next endpoint when the first rate-limits",
     if (method === "getAccountInfo") {
       return { ok: true, json: async () => ({ result: { value: mintAccount() } }) };
     }
+    if (url.includes("magicblock")) return { ok: false, status: 403 };
     if (url.includes("mainnet-beta")) return { ok: false, status: 429 };
     return { ok: true, json: async () => ({ result: { value: [{ amount: "600000" }] } }) };
   };
@@ -135,6 +136,7 @@ test("concentration falls back to the next endpoint when the first rate-limits",
   const check = result.checks.find((c) => c.key === "holder-concentration");
   assert.equal(check.severity, "danger");
   assert.equal(check.top1Pct, 60);
+  assert.ok(seen.some((s) => s.includes("magicblock") && s.includes("getTokenLargestAccounts")));
   assert.ok(seen.some((s) => s.includes("publicnode") && s.includes("getTokenLargestAccounts")));
 });
 
