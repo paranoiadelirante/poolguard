@@ -146,6 +146,15 @@ PoolGuard is not just a dashboard you poke — the agent works a daily shift:
   tokens actually circulating (market cap far below the headline value).
   Flags are warnings only — they do not change the 0–100 score, so scores
   stay comparable over time.
+- **Token contract checks** (single-pool report, `/api/pool`): read
+  straight from Solana mainnet RPC, read-only — can someone still create
+  more tokens (mint authority), can someone freeze accounts so they
+  cannot sell (freeze authority), and how much of the supply the 10
+  largest token accounts hold (accounts, not people — a pool vault
+  counts as one, and the report says so). If the RPC cannot answer a
+  check, the report says "could not check"; unknown is never shown as
+  safe. Checks are warnings next to the report and do not change the
+  0–100 score.
 - **Data confidence + exit check**: every report says how many of the six
   score inputs were present (missing inputs count as mid-level risk and
   are named), and compares a plain $100/$500 sale with the pool's total
@@ -239,7 +248,7 @@ data — the badge in the header switches from "DEMO DATA" to
 npm test
 ```
 
-Unit tests (35) cover the scoring engine (extreme pool → high risk, deep
+Unit tests (41) cover the scoring engine (extreme pool → high risk, deep
 calm pool → healthier, mid pool → caution, missing data, monotonicity in
 liquidity, band thresholds), watch flags, normalization of a real-shaped
 CoinGecko onchain payload, pool-by-address lookup, the demo dataset,
@@ -258,6 +267,7 @@ server.js          Zero-dependency Node HTTP server: static UI + API
 api/               Vercel serverless versions of the API endpoints
 lib/pools.js       CoinGecko Onchain client, response normalization, demo data
 lib/agent.js       Risk-scoring engine + bilingual report generation
+lib/token-checks.js  Token contract checks via read-only Solana RPC
 lib/brief.js       Daily Brief generation (deterministic, grounded in data)
 lib/journal.js     Paper signal journal: recording, follow-up, summary
 lib/journal-server.js  Public journal: checkpoints, summary, markdown
@@ -305,16 +315,18 @@ the paper signal journal / Track record with its hourly recording job, demo mode
 1. Re-fit score weights on the public journal once it holds dozens of
    measured +24h outcomes per band (calibration table above), publishing
    before/after accuracy instead of claiming a trained model early.
-2. Token-contract checks (mint/freeze authority, holder concentration)
-   and alerts for watched pools.
+2. Alerts for watched pools (token-contract checks — mint/freeze
+   authority and holder concentration — shipped after the hackathon).
 3. Real usage measurement (privacy-light check counter) and a Telegram
    bot for check-any-pool; no user or traction numbers are claimed today.
 
 ## Limitations
 
-- The score is a heuristic, not a prediction. It does not inspect token
-  contracts (mint/freeze authority, holder concentration, bundled wallets) —
-  that is the natural next step, along with alerts.
+- The score is a heuristic, not a prediction. Token contract checks
+  (mint/freeze authority, holder concentration) run on the single-pool
+  report via public Solana RPC; that endpoint rate-limits the
+  largest-accounts call, so concentration sometimes reads "could not
+  check" instead of a number. Bundled-wallet detection is not included.
 - Demo plan rate limits mean data refreshes at most once per minute.
 - `market_cap_usd` is often null for long-tail pools; the agent relies on
   FDV and liquidity instead.

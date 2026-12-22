@@ -1,0 +1,121 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  parseMintAccount,
+  holderConcentration,
+  buildTokenChecks,
+  fetchTokenChecks,
+} from "../lib/token-checks.js";
+
+const MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+
+function mintAccount({ mintAuthority = null, freezeAuthority = null, supply = "1000000" } = {}) {
+  return {
+    data: {
+      parsed: {
+        type: "mint",
+        info: { mintAuthority, freezeAuthority, supply, decimals: 6, isInitialized: true },
+      },
+    },
+  };
+}
+
+test("parseMintAccount reads authorities and supply", () => {
+  const mint = parseMintAccount(mintAccount({ mintAuthority: "Auth111" }));
+  assert.equal(mint.mintAuthority, "Auth111");
+  assert.equal(mint.freezeAuthority, null);
+  assert.equal(mint.supplyRaw, "1000000");
+  assert.equal(parseMintAccount(null), null);
+  assert.equal(parseMintAccount({ data: { parsed: { type: "account", info: {} } } }), null);
+});
+
+test("active mint/freeze authority are danger, revoked are ok", () => {
+  const risky = buildTokenChecks({
+    mint: parseMintAccount(mintAccount({ mintAuthority: "A", freezeAuthority: "B" })),
+    largestAccounts: [{ amount: "1000" }],
+  });
+  assert.equal(risky.checks.find((c) => c.key === "mint-authority").severity, "danger");
+  assert.equal(risky.checks.find((c) => c.key === "freeze-authority").severity, "danger");
+  assert.match(risky.en, /red flags/);
+  assert.match(risky.pt, /sinais de alerta/);
+
+  const clean = buildTokenChecks({
+    mint: parseMintAccount(mintAccount()),
+    largestAccounts: Array.from({ length: 20 }, () => ({ amount: "1000" })),
+  });
+  assert.ok(clean.checks.every((c) => c.severity === "ok"));
+  assert.match(clean.en, /does not make the token safe/);
+});
+
+test("holder concentration thresholds and account caveat", () => {
+  const concentrated = holderConcentration(
+    [{ amount: "600000" }, { amount: "300000" }],
+    "1000000",
+  );
+  assert.equal(concentrated.top1Pct, 60);
+  assert.equal(concentrated.top10Pct, 90);
+
+  const built = buildTokenChecks({
+    mint: parseMintAccount(mintAccount()),
+    largestAccounts: [{ amount: "600000" }, { amount: "300000" }],
+  });
+  const check = built.checks.find((c) => c.key === "holder-concentration");
+  assert.equal(check.severity, "danger");
+  assert.match(check.en, /accounts, not people/);
+  assert.match(check.pt, /contas, não pessoas/);
+
+  assert.equal(holderConcentration(null, "100"), null);
+  assert.equal(holderConcentration([{ amount: "1" }], "0"), null);
+  assert.equal(holderConcentration([{ amount: "x" }], "100"), null);
+});
+
+test("missing concentration data is a warning, never ok", () => {
+  const built = buildTokenChecks({ mint: parseMintAccount(mintAccount()), largestAccounts: null });
+  const check = built.checks.find((c) => c.key === "holder-concentration");
+  assert.equal(check.severity, "warn");
+  assert.match(check.en, /could not be read/);
+});
+
+test("fetchTokenChecks calls RPC per method and builds checks", async () => {
+  const methods = [];
+  const fakeFetch = async (url, options) => {
+    const { method } = JSON.parse(options.body);
+    methods.push(method);
+    const value = method === "getAccountInfo"
+      ? mintAccount({ freezeAuthority: "Freezer" })
+      : method === "getTokenLargestAccounts" ? [{ amount: "10000" }]
+      : { amount: "1000000", decimals: 6 };
+    return { ok: true, json: async () => ({ result: { value } }) };
+  };
+  const result = await fetchTokenChecks(MINT, fakeFetch);
+  assert.deepEqual(methods, [
+    "getAccountInfo",
+    "getTokenLargestAccounts",
+    "getTokenSupply",
+  ]);
+  assert.equal(result.status, "checked");
+  assert.equal(result.mintAddress, MINT);
+  assert.equal(result.checks.find((c) => c.key === "freeze-authority").severity, "danger");
+});
+
+test("fetchTokenChecks never throws and never calls unknown safe", async () => {
+  const down = await fetchTokenChecks(MINT, async () => { throw new Error("boom"); });
+  assert.equal(down.status, "unavailable");
+  assert.match(down.en, /could not check/);
+  assert.match(down.en, /not the same as safe/);
+
+  const http = await fetchTokenChecks(MINT, async () => ({ ok: false, status: 429 }));
+  assert.equal(http.status, "unavailable");
+  assert.match(http.en, /could not check/);
+
+  const missing = await fetchTokenChecks(MINT, async () => ({
+    ok: true,
+    json: async () => ({ result: { value: null } }),
+  }));
+  assert.equal(missing.status, "unavailable");
+
+  let called = false;
+  const invalid = await fetchTokenChecks("not an address!", async () => { called = true; });
+  assert.equal(invalid.status, "unavailable");
+  assert.equal(called, false);
+});

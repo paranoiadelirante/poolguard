@@ -105,6 +105,9 @@ const I18N = {
     checkHint: "Works for any pool, even one that is not trending. Read-only — we never touch your wallet.",
     checkInvalid: "That does not look like a Solana pool address. Paste the full pool address (not the token name).",
     checkLoading: "Checking that pool…",
+    tokenChecksTitle: "Token contract checks",
+    tokenChecksNote: "Read straight from Solana (read-only): can someone create more tokens, freeze accounts, or do a few accounts hold most of the supply? These warnings do not change the score.",
+    tokenChecksLoading: "Checking the token contract on Solana…",
     errorPrefix: "Could not load pools",
   },
   pt: {
@@ -213,6 +216,9 @@ const I18N = {
     checkHint: "Funciona pra qualquer pool, mesmo fora dos em tendência. Só leitura — nunca tocamos na sua carteira.",
     checkInvalid: "Isso não parece um endereço de pool da Solana. Cole o endereço completo do pool (não o nome do token).",
     checkLoading: "Conferindo esse pool…",
+    tokenChecksTitle: "Checagem do contrato do token",
+    tokenChecksNote: "Lido direto da Solana (só leitura): alguém pode criar mais tokens, congelar contas, ou poucas contas detêm a maior parte da oferta? Esses avisos não mudam a nota.",
+    tokenChecksLoading: "Conferindo o contrato do token na Solana…",
     errorPrefix: "Não foi possível carregar os pools",
   },
 };
@@ -416,6 +422,21 @@ async function openSharedPool() {
   }
 }
 
+const tokenChecksRequested = new Set();
+function ensureTokenChecks(pool) {
+  if (!pool || pool.demo || pool.tokenChecks || tokenChecksRequested.has(pool.id)) return;
+  tokenChecksRequested.add(pool.id);
+  fetch(`/api/pool?address=${encodeURIComponent(pool.address)}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((body) => {
+      if (!body?.pool) return;
+      const idx = state.pools.findIndex((p) => p.id === pool.id);
+      if (idx >= 0) state.pools[idx] = { ...state.pools[idx], tokenChecks: body.pool.tokenChecks };
+      if (state.selectedId === pool.id) renderDetail();
+    })
+    .catch(() => {});
+}
+
 function renderDetail() {
   const pool = state.pools.find((p) => p.id === state.selectedId) ?? visiblePools()[0];
   const detail = $("detail");
@@ -424,6 +445,7 @@ function renderDetail() {
     return;
   }
   state.selectedId = pool.id;
+  ensureTokenChecks(pool);
   const { score, band, factors, verdict, ageHours, flags = [] } = pool.analysis;
   document.title = `${pool.name} — risk ${score}/100 · PoolGuard`;
   const metaDesc = document.querySelector('meta[name="description"]');
@@ -470,6 +492,12 @@ function renderDetail() {
       <div class="cell"><div class="k">${t().poolAddress}</div><div class="v" style="font-size:11px">${escapeHtml(pool.address)}</div></div>
       <div class="cell"><div class="k">${t().baseToken}</div><div class="v" style="font-size:11px">${escapeHtml(pool.baseToken?.address ?? "n/a")}</div></div>
     </div>
+    <h3 class="brief-h3">${t().tokenChecksTitle}</h3>
+    <p class="brief-none">${t().tokenChecksNote}</p>
+    ${pool.tokenChecks
+      ? `<div class="verdict">${escapeHtml(pool.tokenChecks[lang])}</div>
+         ${(pool.tokenChecks.checks ?? []).map((check) => `<div class="verdict flag-${check.severity}">${escapeHtml(check[lang])}</div>`).join("")}`
+      : `<div class="verdict">${pool.demo ? escapeHtml(lang === "pt" ? "Dado de demonstração: sem contrato real pra conferir." : "Demo data: no real contract to check.") : t().tokenChecksLoading}</div>`}
     ${flags.length ? `
     <h3 class="brief-h3">${t().flagsTitle}</h3>
     <p class="brief-none">${t().flagsNote}</p>

@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { fetchPools, fetchPoolByAddress, demoPools, withAnalysis } from "./lib/pools.js";
 import { summarizeJournal, calibrationByBand } from "./lib/journal-server.js";
 import { buildBrief } from "./lib/brief.js";
+import { fetchTokenChecks } from "./lib/token-checks.js";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
 const PUBLIC_DIR = join(ROOT, "public");
@@ -172,6 +173,7 @@ async function handlePool(url, res) {
   }
   try {
     const pool = withAnalysis([await fetchPoolByAddress(address, API_KEY)])[0];
+    pool.tokenChecks = await fetchTokenChecks(pool.baseToken?.address);
     const body = { mode: "live", fetchedAt: new Date().toISOString(), pool };
     poolCache.set(address, { at: Date.now(), body });
     return sendJson(res, 200, body);
