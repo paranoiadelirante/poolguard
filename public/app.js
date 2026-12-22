@@ -8,7 +8,7 @@ const I18N = {
     legendCaution: "Caution",
     legendHigh: "High risk",
     legendNote: "0 = calmer · 100 = trap territory",
-    howItWorks: "The agent scans Solana's trending and newly launched pools on its own, scores each one's risk 0–100 from live CoinGecko data, explains why in plain language, writes a daily brief, and records its highlights in a public track record checked at 1h / 6h / 24h. No wallet, no orders, no custody.",
+    howItWorks: "Check before you step in. Know when to get out. Evidence in plain language — never a buy signal, never your wallet.",
     refresh: "Refresh",
     trending: "Trending pools",
     newPools: "New pools",
@@ -121,6 +121,15 @@ const I18N = {
     reasoningTitle: "How the agent reached this score",
     winnerTitle: "Exit, survival and liquidity — plain checks",
     scoutTitle: "Signal scout",
+    door1Step: "1 · Before you buy", door2Step: "2 · While you hold",
+    door2Title: "Know when to get out",
+    door2Text: "Watch a pool and get an exit alert here if the money in it drops 30%, the price falls 25%, or risk jumps 15 points.",
+    door2Button: "Open exit alerts",
+    qFreeze: "Can someone freeze it?", qSell: "Could you actually sell?",
+    qSurvive: "Did it survive day two?", qExit: "Is the exit shrinking?",
+    scoutAvoid: "Avoid", scoutWatch: "Watch", scoutInteresting: "Worth a look",
+    scanNow: "The scan, right now", lastCheck: "Last check",
+    qCanSell: "Can you sell?", qSurvived: "Did it survive?", qLiquidity: "If you provide liquidity", qExitPlan: "Your exit plan",
   },
   pt: {
     tagline: "Uma checagem de risco direta, sem enrolação, pras pools long-tail da Solana",
@@ -131,7 +140,7 @@ const I18N = {
     legendCaution: "Cautela",
     legendHigh: "Risco alto",
     legendNote: "0 = mais calmo · 100 = território de armadilha",
-    howItWorks: "O agente varre sozinho as pools em alta e recém-lançadas da Solana, dá nota de risco 0–100 com dados ao vivo da CoinGecko, explica o porquê em linguagem simples, escreve um resumo diário e registra os destaques num histórico público conferido em 1h / 6h / 24h. Sem carteira, sem ordens, sem custódia.",
+    howItWorks: "Confira antes de entrar. Saiba quando sair. Evidência em linguagem simples — nunca sinal de compra, nunca sua carteira.",
     refresh: "Atualizar",
     trending: "Pools em tendência",
     newPools: "Pools novos",
@@ -244,6 +253,15 @@ const I18N = {
     reasoningTitle: "Como o agente chegou a esta nota",
     winnerTitle: "Saída, sobrevivência e liquidez — checagens diretas",
     scoutTitle: "Scout de sinais",
+    door1Step: "1 · Antes de comprar", door2Step: "2 · Enquanto você segura",
+    door2Title: "Saiba quando sair",
+    door2Text: "Vigie um pool e receba alerta de saída aqui se o dinheiro nele cair 30%, o preço cair 25% ou o risco subir 15 pontos.",
+    door2Button: "Abrir alertas de saída",
+    qFreeze: "Alguém pode congelar?", qSell: "Dá pra vender de verdade?",
+    qSurvive: "Sobreviveu ao segundo dia?", qExit: "A saída está encolhendo?",
+    scoutAvoid: "Evitar", scoutWatch: "Observar", scoutInteresting: "Vale olhar",
+    scanNow: "A varredura, agora", lastCheck: "Última conferência",
+    qCanSell: "Dá pra vender?", qSurvived: "Sobreviveu?", qLiquidity: "Se você fornecer liquidez", qExitPlan: "Seu plano de saída",
   },
 };
 
@@ -362,12 +380,14 @@ function renderSummary() {
   const scores = pools.map((p) => p.analysis.score).sort((a, b) => a - b);
   const median = scores.length ? scores[Math.floor(scores.length / 2)] : "—";
   $("summary").innerHTML = `
+    <div class="summary-head"><strong>${t().scanNow}</strong>${state.fetchedAt ? `<span>${t().lastCheck}: ${new Date(state.fetchedAt).toLocaleTimeString(state.lang === "pt" ? "pt-BR" : "en-US", { hour: "2-digit", minute: "2-digit" })}</span>` : ""}</div>
+    ${state.scout ? `<div class="stat stat-scout"><div class="value">${state.scout.counts.interesting}</div><div class="label">${t().scoutTitle} · ${t().scoutInteresting}<br>${state.scout.counts.watch} ${t().scoutWatch.toLowerCase()} · ${state.scout.counts.avoid} ${t().scoutAvoid.toLowerCase()}</div></div>` : ""}
     <div class="stat"><div class="value">${pools.length}</div><div class="label">${t().poolsScanned}</div></div>
     <div class="stat"><div class="value danger">${counts.high}</div><div class="label">${t().highRisk}</div></div>
     <div class="stat"><div class="value warn">${counts.caution}</div><div class="label">${t().caution}</div></div>
     <div class="stat"><div class="value ok">${counts.healthier}</div><div class="label">${t().healthier}</div></div>
     <div class="stat"><div class="value">${median}</div><div class="label">${t().medianScore} (0–100)</div></div>
-    ${state.scout ? `<div class="stat"><div class="value">${state.scout.counts.interesting}</div><div class="label">${t().scoutTitle}: ${escapeHtml(state.scout[state.lang])}</div></div>` : ""}`;
+`;
 }
 
 function renderList() {
@@ -395,7 +415,7 @@ function renderList() {
           <span class="${change === null || !Number.isFinite(change) ? "" : change >= 0 ? "up" : "down"}"><strong>${fmtChange(pool.priceChange24hPct)}</strong> 24h</span>
         </div>
       </div>
-      <span class="band-chip chip-${band}">${t().bands[band]}</span>
+      <span class="card-chips"><span class="band-chip chip-${band}">${t().bands[band]}</span>${pool.analysis.signal ? `<span class="scout-chip scout-${pool.analysis.signal.signal}">${pool.analysis.signal.signal === "avoid" ? t().scoutAvoid : pool.analysis.signal.signal === "interesting" ? t().scoutInteresting : t().scoutWatch}</span>` : ""}</span>
     </button>`;
   }).join("");
 
@@ -492,16 +512,19 @@ function renderDetail() {
         <div>${score}<small>${t().riskScore}</small></div>
       </div>
       <span class="band-chip chip-${band}" style="font-size:14px;padding:7px 16px">${t().bands[band]}</span>
+      <button id="watch-pool-top" class="btn btn-exit" type="button">${isWatched(pool.address) ? t().watchRemove : t().watchAdd}</button>
     </div>
     <div class="verdict"><strong>${t().agentReport}:</strong> ${escapeHtml(verdict[lang])}</div>
     ${pool.analysis.dataQuality ? `<div class="verdict">${escapeHtml(pool.analysis.dataQuality[lang])}</div>` : ""}
     ${pool.analysis.exitCheck ? `<div class="verdict">${escapeHtml(pool.analysis.exitCheck[lang])}</div>` : ""}
     ${pool.analysis.signal ? `<h3 class="brief-h3">${t().winnerTitle}</h3>
-    <div class="verdict">${escapeHtml(pool.analysis.signal[lang])}</div>
-    <div class="verdict">${escapeHtml(pool.analysis.survival[lang])}</div>
-    <div class="verdict">${escapeHtml(pool.analysis.sellability[lang])}</div>
-    <div class="verdict">${escapeHtml(pool.analysis.liquidityGuide[lang])}</div>
-    <div class="verdict">${escapeHtml(pool.analysis.exitPlan[lang])}</div>` : ""}
+    <div class="verdict verdict-scout">${escapeHtml(pool.analysis.signal[lang])}</div>
+    <div class="question-grid">
+      <div class="question-card"><h4>${t().qCanSell}</h4><p>${escapeHtml(pool.analysis.sellability[lang])}</p></div>
+      <div class="question-card"><h4>${t().qSurvived}</h4><p>${escapeHtml(pool.analysis.survival[lang])}</p></div>
+      <div class="question-card"><h4>${t().qExitPlan}</h4><p>${escapeHtml(pool.analysis.exitPlan[lang])}</p></div>
+      <div class="question-card"><h4>${t().qLiquidity}</h4><p>${escapeHtml(pool.analysis.liquidityGuide[lang])}</p></div>
+    </div>` : ""}
     <div class="detail-grid">
       <div class="cell"><div class="k">${t().price}</div><div class="v">${fmtPrice(pool.priceUsd)}</div></div>
       <div class="cell"><div class="k">${t().change24h}</div><div class="v">${fmtChange(pool.priceChange24hPct)}</div></div>
@@ -546,6 +569,7 @@ function renderDetail() {
     </p>
   `;
   $("watch-pool").addEventListener("click", () => { toggleWatch(pool); renderDetail(); });
+  $("watch-pool-top")?.addEventListener("click", () => { toggleWatch(pool); renderDetail(); });
   $("copy-pool-link").addEventListener("click", async (event) => {
     const link = poolShareUrl(pool);
     try {
@@ -610,6 +634,7 @@ $("tab-new").addEventListener("click", () => setSource("new"));
 $("tab-brief").addEventListener("click", () => setView("brief"));
 $("tab-journal").addEventListener("click", () => setView("journal"));
 $("tab-watch").addEventListener("click", () => setView("watch"));
+$("hero-watch")?.addEventListener("click", () => { setView("watch"); $("watch-view").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("refresh").addEventListener("click", () => {
   if (state.view === "journal") { loadServerJournal(); loadBrief(true); }
   else if (state.view === "brief") loadBrief(true);

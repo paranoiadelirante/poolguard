@@ -39,15 +39,30 @@
   <section class="hero" aria-label="PoolGuard">
     <p class="hero-kicker" data-i18n="heroKicker">Solana long-tail · live CoinGecko data · read-only</p>
     <h2 class="hero-headline"><span data-i18n="heroLine1">Most new tokens die within hours.</span> <em data-i18n="heroLine2">See the risk before you step in.</em></h2>
-    <p class="hero-sub" data-i18n="howItWorks">The agent scans Solana's trending and newly launched pools on its own, scores each one's risk 0–100 from live CoinGecko data, explains why in plain language, writes a daily brief, and records its highlights in a public track record checked at 1h / 6h / 24h. No wallet, no orders, no custody.</p>
-    <form class="pool-check" id="pool-check">
-      <label for="pool-check-input" data-i18n="checkLabel">Check any Solana pool before you step in</label>
-      <div class="pool-check-row">
-        <input id="pool-check-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="checkPlaceholder" placeholder="Paste a Solana pool address…" />
-        <button class="btn btn-check" type="submit" data-i18n="checkButton">Check risk</button>
+    <p class="hero-sub" data-i18n="howItWorks">Check before you step in. Know when to get out. Evidence in plain language — never a buy signal, never your wallet.</p>
+    <div class="hero-doors">
+      <form class="pool-check hero-door" id="pool-check">
+        <p class="door-step" data-i18n="door1Step">1 · Before you buy</p>
+        <label for="pool-check-input" data-i18n="checkLabel">Check any Solana pool before you step in</label>
+        <div class="pool-check-row">
+          <input id="pool-check-input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="checkPlaceholder" placeholder="Paste a Solana pool address…" />
+          <button class="btn btn-check" type="submit" data-i18n="checkButton">Check risk</button>
+        </div>
+        <p class="pool-check-hint" data-i18n="checkHint">Works for any pool, even one that is not trending. Read-only — we never touch your wallet.</p>
+      </form>
+      <div class="hero-door hero-door-exit">
+        <p class="door-step" data-i18n="door2Step">2 · While you hold</p>
+        <p class="door-title" data-i18n="door2Title">Know when to get out</p>
+        <p class="pool-check-hint" data-i18n="door2Text">Watch a pool and get an exit alert here if the money in it drops 30%, the price falls 25%, or risk jumps 15 points.</p>
+        <button class="btn btn-exit" id="hero-watch" type="button" data-i18n="door2Button">Open exit alerts</button>
       </div>
-      <p class="pool-check-hint" data-i18n="checkHint">Works for any pool, even one that is not trending. Read-only — we never touch your wallet.</p>
-    </form>
+    </div>
+    <ul class="hero-questions" aria-label="What PoolGuard checks">
+      <li data-i18n="qFreeze">Can someone freeze it?</li>
+      <li data-i18n="qSell">Could you actually sell?</li>
+      <li data-i18n="qSurvive">Did it survive day two?</li>
+      <li data-i18n="qExit">Is the exit shrinking?</li>
+    </ul>
     <div class="hero-legend" aria-hidden="true">
       <span class="band-chip chip-healthier" data-i18n="legendHealthier">Healthier</span>
       <span class="band-chip chip-caution" data-i18n="legendCaution">Caution</span>
@@ -64,9 +79,9 @@
     <div class="tabs" role="tablist">
       <button id="tab-trending" class="tab active" type="button" data-i18n="trending">Trending pools</button>
       <button id="tab-new" class="tab" type="button" data-i18n="newPools">New pools</button>
+      <button id="tab-watch" class="tab tab-exit" type="button" data-i18n="watchlist">Watchlist · exit alerts</button>
       <button id="tab-brief" class="tab" type="button" data-i18n="dailyBrief">Daily brief</button>
       <button id="tab-journal" class="tab" type="button" data-i18n="trackRecord">Track record</button>
-      <button id="tab-watch" class="tab" type="button" data-i18n="watchlist">Watchlist · exit alerts</button>
     </div>
     <div class="control-row" id="control-row">
       <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search token or pool…" />
