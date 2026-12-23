@@ -22,17 +22,19 @@ result measures the rules; real fills in thin pools are usually worse.
 
 ## Scoreboard
 
-- Open: 5 · Closed: 0 · Wins: 0
-- Total paper PnL: $0.00 on a $1000 fictional bankroll
-- Expectancy: n/a yet
-- Verdict: Only 0 closed paper trades so far — anecdote, not proof. The bot needs 30+ closed trades before anyone should read anything into the result, and real money needs a positive expectancy after costs on top of that.
+- Open: 5 · Closed: 2 · Wins: 0
+- Total paper PnL: $-52.50 on a $1000 fictional bankroll
+- Expectancy: $-26.25/trade
+- Verdict: Only 2 closed paper trades so far — anecdote, not proof. The bot needs 30+ closed trades before anyone should read anything into the result, and real money needs a positive expectancy after costs on top of that.
 
 ## Positions
 
 | Opened (UTC) | Pool | Strategy | Entry score | Status | Exit | Net |
 |---|---|---|---:|---|---|---:|
+| 2026-12-23 17:22 | ZEC / SOL | healthy | 21 | open | — | — |
+| 2026-12-23 17:22 | 67 / SOL | healthy | 23 | open | — | — |
 | 2026-12-22 18:50 | GRIFFAIN / SOL | healthy | 6 | open | — | — |
 | 2026-12-22 18:50 | CLAUDIA / SOL | healthy | 12 | open | — | — |
 | 2026-12-22 18:50 | USELESS / SOL | healthy | 15 | open | — | — |
-| 2026-12-22 18:50 | testicle / SOL | healthy | 16 | open | — | — |
-| 2026-12-22 18:50 | mihao / SOL | healthy | 17 | open | — | — |
+| 2026-12-22 18:50 | testicle / SOL | healthy | 16 | closed | price-drop-25 | -26.2% ($-26.21) |
+| 2026-12-22 18:50 | mihao / SOL | healthy | 17 | closed | price-drop-25 | -26.3% ($-26.29) |
