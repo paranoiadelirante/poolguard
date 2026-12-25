@@ -22,20 +22,23 @@ result measures the rules; real fills in thin pools are usually worse.
 
 ## Scoreboard
 
-- Open: 5 · Closed: 10 · Wins: 5
-- Total paper PnL: $-52.52 on a $1000 fictional bankroll
-- Expectancy: $-5.25/trade
-- Verdict: Only 10 closed paper trades so far — anecdote, not proof. The bot needs 30+ closed trades before anyone should read anything into the result, and real money needs a positive expectancy after costs on top of that.
+- Open: 5 · Closed: 13 · Wins: 7
+- Total paper PnL: $-80.05 on a $1000 fictional bankroll
+- Expectancy: $-6.16/trade
+- Verdict: Only 13 closed paper trades so far — anecdote, not proof. The bot needs 30+ closed trades before anyone should read anything into the result, and real money needs a positive expectancy after costs on top of that.
 
 ## Positions
 
 | Opened (UTC) | Pool | Strategy | Entry score | Status | Exit | Net |
 |---|---|---|---:|---|---|---:|
+| 2026-12-25 19:52 | jellyjelly / SOL | healthy | 8 | open | — | — |
+| 2026-12-25 19:52 | ZEC / SOL | healthy | 11 | open | — | — |
+| 2026-12-25 19:52 | three / SOL | healthy | 18 | open | — | — |
 | 2026-12-24 23:29 | CLAUDIA / SOL | healthy | 14 | open | — | — |
 | 2026-12-24 23:29 | BIRB / USDC | healthy | 19 | open | — | — |
-| 2026-12-24 23:29 | JOB / SOL | healthy | 22 | open | — | — |
-| 2026-12-24 18:48 | ZEC / SOL | healthy | 11 | open | — | — |
-| 2026-12-24 18:48 | USELESS / SOL | healthy | 17 | open | — | — |
+| 2026-12-24 23:29 | JOB / SOL | healthy | 22 | closed | price-drop-25 | -42.5% ($-42.45) |
+| 2026-12-24 18:48 | ZEC / SOL | healthy | 11 | closed | max-hold-24h | +5.6% ($5.57) |
+| 2026-12-24 18:48 | USELESS / SOL | healthy | 17 | closed | max-hold-24h | +9.4% ($9.36) |
 | 2026-12-23 23:00 | CLAUDIA / SOL | healthy | 12 | closed | max-hold-24h | -10.3% ($-10.32) |
 | 2026-12-23 23:00 | GRIFFAIN / SOL | healthy | 14 | closed | max-hold-24h | +7.3% ($7.26) |
 | 2026-12-23 23:00 | ZEC / ZCAT | healthy | 20 | closed | max-hold-24h | +10.9% ($10.90) |
