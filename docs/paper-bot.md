@@ -22,21 +22,23 @@ result measures the rules; real fills in thin pools are usually worse.
 
 ## Scoreboard
 
-- Open: 5 · Closed: 41 · Wins: 19
-- Total paper PnL: $-90.60 on a $1000 fictional bankroll
-- Expectancy: $-2.21/trade
-- Verdict: Paper expectancy is not positive after slippage and fees (-2.21 USD/trade over 41 trades). The honest conclusion is that these rules do not earn real money — that is exactly what the paper bot exists to find out cheaply.
+- Open: 5 · Closed: 43 · Wins: 20
+- Total paper PnL: $-103.80 on a $1000 fictional bankroll
+- Expectancy: $-2.41/trade
+- Verdict: Paper expectancy is not positive after slippage and fees (-2.41 USD/trade over 43 trades). The honest conclusion is that these rules do not earn real money — that is exactly what the paper bot exists to find out cheaply.
 
 ## Positions
 
 | Opened (UTC) | Pool | Strategy | Entry score | Status | Exit | Net |
 |---|---|---|---:|---|---|---:|
+| 2027-01-01 17:29 | CLAUDIA / SOL | healthy | 12 | open | — | — |
+| 2027-01-01 17:29 | Fartcoin / SOL | healthy | 12 | open | — | — |
 | 2026-12-31 18:49 | $1 / SOL | healthy | 8 | open | — | — |
 | 2026-12-31 18:49 | POPCAT / SOL | healthy | 11 | open | — | — |
 | 2026-12-31 18:49 | ZEC / SOL | healthy | 11 | open | — | — |
-| 2026-12-31 11:02 | TROLL / SOL | healthy | 10 | open | — | — |
+| 2026-12-31 11:02 | TROLL / SOL | healthy | 10 | closed | max-hold-24h | +2.5% ($2.54) |
 | 2026-12-31 11:02 | ZEC / SOL | healthy | 10 | closed | liquidity-drop-30 | -3.3% ($-3.27) |
-| 2026-12-31 11:02 | CLAUDIA / SOL | healthy | 12 | open | — | — |
+| 2026-12-31 11:02 | CLAUDIA / SOL | healthy | 12 | closed | max-hold-24h | -15.7% ($-15.74) |
 | 2026-12-30 16:11 | $1 / SOL | healthy | 10 | closed | max-hold-24h | +12.7% ($12.69) |
 | 2026-12-30 16:11 | STONK / SOL | healthy | 14 | closed | max-hold-24h | -11.4% ($-11.38) |
 | 2026-12-30 07:57 | TROLL / SOL | healthy | 10 | closed | max-hold-24h | -7.3% ($-7.27) |
