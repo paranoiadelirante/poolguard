@@ -1456,10 +1456,10 @@
       "entrySlippagePct": 0.010202174860746123,
       "entryFeePct": 0.25,
       "peakPriceUsd": 0.028420297024922842,
-      "lastPriceUsd": 0.026524502871774804,
-      "lastReserveUsd": 1879696.2862,
+      "lastPriceUsd": 0.027502262937204664,
+      "lastReserveUsd": 1921945.3794,
       "lastScore": 10,
-      "lastCheckedAt": "2026-12-31T18:49:28.424Z",
+      "lastCheckedAt": "2027-01-01T00:42:43.069Z",
       "exit": null,
       "entryNote": {
         "en": "Paper entry (healthy): score 10/100, $1,960,366 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
@@ -1517,10 +1517,10 @@
       "entrySlippagePct": 0.04896833581117112,
       "entryFeePct": 0.25,
       "peakPriceUsd": 0.006898579317182108,
-      "lastPriceUsd": 0.00623822251536887,
-      "lastReserveUsd": 384184.6878,
+      "lastPriceUsd": 0.005529379834743523,
+      "lastReserveUsd": 364194.4864,
       "lastScore": 14,
-      "lastCheckedAt": "2026-12-31T18:49:28.424Z",
+      "lastCheckedAt": "2027-01-01T00:42:43.069Z",
       "exit": null,
       "entryNote": {
         "en": "Paper entry (healthy): score 12/100, $408,427 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
@@ -1542,10 +1542,10 @@
       "entrySlippagePct": 0.06349714201363957,
       "entryFeePct": 0.25,
       "peakPriceUsd": 0.0010987884484859078,
-      "lastPriceUsd": 0.0010987884484859078,
-      "lastReserveUsd": 314974.8062,
-      "lastScore": 8,
-      "lastCheckedAt": "2026-12-31T18:49:28.424Z",
+      "lastPriceUsd": 0.0010579188159582872,
+      "lastReserveUsd": 311298.3435,
+      "lastScore": 10,
+      "lastCheckedAt": "2027-01-01T00:42:43.069Z",
       "exit": null,
       "entryNote": {
         "en": "Paper entry (healthy): score 8/100, $314,975 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
@@ -1567,10 +1567,10 @@
       "entrySlippagePct": 0.00973795087432061,
       "entryFeePct": 0.25,
       "peakPriceUsd": 0.026109549827784583,
-      "lastPriceUsd": 0.026109549827784583,
-      "lastReserveUsd": 2053820.1782,
+      "lastPriceUsd": 0.02582720710667561,
+      "lastReserveUsd": 2062213.7422,
       "lastScore": 11,
-      "lastCheckedAt": "2026-12-31T18:49:28.424Z",
+      "lastCheckedAt": "2027-01-01T00:42:43.069Z",
       "exit": null,
       "entryNote": {
         "en": "Paper entry (healthy): score 11/100, $2,053,820 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
@@ -1592,10 +1592,10 @@
       "entrySlippagePct": 0.005662735983385983,
       "entryFeePct": 0.25,
       "peakPriceUsd": 1021.3088064446074,
-      "lastPriceUsd": 1021.3088064446074,
-      "lastReserveUsd": 3531861.6405,
+      "lastPriceUsd": 1006.5700101215986,
+      "lastReserveUsd": 3543903.4864,
       "lastScore": 11,
-      "lastCheckedAt": "2026-12-31T18:49:28.424Z",
+      "lastCheckedAt": "2027-01-01T00:42:43.069Z",
       "exit": null,
       "entryNote": {
         "en": "Paper entry (healthy): score 11/100, $3,531,862 in the pool, survived its first day, real volume. Testing whether the healthier band plus automatic exits beats holding.",
@@ -1603,6 +1603,6 @@
       }
     }
   ],
-  "updatedAt": "2026-12-31T18:49:28.424Z",
+  "updatedAt": "2027-01-01T00:42:43.069Z",
   "version": 1
 }
