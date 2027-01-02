@@ -22,18 +22,19 @@ result measures the rules; real fills in thin pools are usually worse.
 
 ## Scoreboard
 
-- Open: 5 · Closed: 46 · Wins: 21
-- Total paper PnL: $-108.30 on a $1000 fictional bankroll
-- Expectancy: $-2.35/trade
-- Verdict: Paper expectancy is not positive after slippage and fees (-2.35 USD/trade over 46 trades). The honest conclusion is that these rules do not earn real money — that is exactly what the paper bot exists to find out cheaply.
+- Open: 5 · Closed: 47 · Wins: 21
+- Total paper PnL: $-134.05 on a $1000 fictional bankroll
+- Expectancy: $-2.85/trade
+- Verdict: Paper expectancy is not positive after slippage and fees (-2.85 USD/trade over 47 trades). The honest conclusion is that these rules do not earn real money — that is exactly what the paper bot exists to find out cheaply.
 
 ## Positions
 
 | Opened (UTC) | Pool | Strategy | Entry score | Status | Exit | Net |
 |---|---|---|---:|---|---|---:|
+| 2027-01-02 14:33 | KINS / SOL | healthy | 27 | open | — | — |
 | 2027-01-01 23:43 | POPCAT / SOL | healthy | 10 | open | — | — |
 | 2027-01-01 23:43 | TROLL / SOL | healthy | 15 | open | — | — |
-| 2027-01-01 23:43 | SOLC / SOL | healthy | 33 | open | — | — |
+| 2027-01-01 23:43 | SOLC / SOL | healthy | 33 | closed | price-drop-25 | -25.7% ($-25.75) |
 | 2027-01-01 17:29 | CLAUDIA / SOL | healthy | 12 | open | — | — |
 | 2027-01-01 17:29 | Fartcoin / SOL | healthy | 12 | open | — | — |
 | 2026-12-31 18:49 | $1 / SOL | healthy | 8 | closed | max-hold-24h | -19.2% ($-19.19) |
